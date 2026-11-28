@@ -1,191 +1,188 @@
--- ==========================================
--- 1. TABEL MASTER (REFERENSI)
--- ==========================================
+-- =====================================================================
+--  UNSYSAR - Skema database Supabase (PostgreSQL)
+--  Disinkronkan dengan ERD + laporan db_perpustakaan (9 tabel).
+--  Jalankan SEKALI di Supabase SQL Editor pada project baru/kosong.
+--
+--  Catatan: kolom bertanda [APP] bukan bagian ERD laporan; ditambahkan
+--  hanya karena dibutuhkan fitur web (login, loker, denda, perpanjangan).
+-- =====================================================================
 
-CREATE TABLE kategori (
-    id_kategori SERIAL PRIMARY KEY,
-    nama_kategori VARCHAR(100) NOT NULL
-);
+DROP TABLE IF EXISTS akses_loker, loker, buku_pengarang, detail_peminjaman,
+                     peminjaman, buku, petugas, mahasiswa,
+                     pengarang, kategori, penerbit CASCADE;
 
-CREATE TABLE penerbit (
-    id_penerbit SERIAL PRIMARY KEY,
-    nama_penerbit VARCHAR(150) NOT NULL,
-    kota VARCHAR(100)
-);
-
-CREATE TABLE pengarang (
-    id_pengarang SERIAL PRIMARY KEY,
-    nama_pengarang VARCHAR(150) NOT NULL
-);
-
--- ==========================================
--- 2. TABEL BUKU & RELASI M:N PENGARANG
--- ==========================================
-
-CREATE TABLE buku (
-    id_buku SERIAL PRIMARY KEY,
-    isbn VARCHAR(20) UNIQUE NOT NULL,
-    judul VARCHAR(255) NOT NULL,
-    id_kategori INT REFERENCES kategori(id_kategori) ON DELETE SET NULL,
-    id_penerbit INT REFERENCES penerbit(id_penerbit) ON DELETE SET NULL,
-    tahun_terbit INT,
-    stok_total INT NOT NULL DEFAULT 1,
-    stok_tersedia INT NOT NULL DEFAULT 1,
-    lokasi_rak VARCHAR(50)
-);
-
-CREATE TABLE buku_pengarang (
-    id_buku INT REFERENCES buku(id_buku) ON DELETE CASCADE,
-    id_pengarang INT REFERENCES pengarang(id_pengarang) ON DELETE CASCADE,
-    PRIMARY KEY (id_buku, id_pengarang)
-);
-
--- ==========================================
--- 3. TABEL PENGGUNA (MAHASISWA & PETUGAS)
--- ==========================================
-
+-- ---------------------------------------------------------------------
+-- 1. TABEL MASTER
+-- ---------------------------------------------------------------------
 CREATE TABLE mahasiswa (
-    id_mahasiswa SERIAL PRIMARY KEY,
-    nim VARCHAR(20) UNIQUE NOT NULL,
-    nama VARCHAR(150) NOT NULL,
-    prodi VARCHAR(100) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    status_akun VARCHAR(20) DEFAULT 'Aktif'
+    nim            VARCHAR(15)  PRIMARY KEY,
+    nama           VARCHAR(100) NOT NULL,
+    program_studi  VARCHAR(50)  NOT NULL,
+    alamat         VARCHAR(200),
+    nomor_telepon  VARCHAR(15),
+    email          VARCHAR(150) UNIQUE,                 -- [APP]
+    password       VARCHAR(255) NOT NULL DEFAULT 'mhs123', -- [APP]
+    pin_loker      VARCHAR(6),                          -- [APP]
+    status_akun    VARCHAR(20)  NOT NULL DEFAULT 'Aktif'   -- [APP]
 );
 
 CREATE TABLE petugas (
-    id_petugas SERIAL PRIMARY KEY,
-    nip VARCHAR(30) UNIQUE NOT NULL,
-    nama_petugas VARCHAR(150) NOT NULL,
-    email VARCHAR(150) UNIQUE NOT NULL,
-    password VARCHAR(255) NOT NULL,
-    jabatan VARCHAR(100) DEFAULT 'Staf Sirkulasi'
+    id_petugas    SERIAL       PRIMARY KEY,
+    nama_petugas  VARCHAR(100) NOT NULL,
+    username      VARCHAR(30)  NOT NULL UNIQUE,
+    password      VARCHAR(255) NOT NULL DEFAULT 'admin123', -- [APP]
+    jabatan       VARCHAR(100) NOT NULL DEFAULT 'Staf Sirkulasi' -- [APP]
 );
 
--- Registration profile fields. Run these ALTER statements on an existing project.
-ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS telepon VARCHAR(30);
-ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS alamat TEXT;
-ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS pin_loker VARCHAR(6);
+CREATE TABLE penerbit (
+    id_penerbit      SERIAL       PRIMARY KEY,
+    nama_penerbit    VARCHAR(100) NOT NULL,
+    alamat_penerbit  VARCHAR(200)
+);
 
--- ==========================================
--- 4. TABEL TRANSAKSI PEMINJAMAN & DETAIL
--- ==========================================
+CREATE TABLE kategori (
+    id_kategori    SERIAL      PRIMARY KEY,
+    nama_kategori  VARCHAR(50) NOT NULL
+);
 
+CREATE TABLE pengarang (
+    id_pengarang    SERIAL       PRIMARY KEY,
+    nama_pengarang  VARCHAR(100) NOT NULL
+);
+
+-- ---------------------------------------------------------------------
+-- 2. BUKU & RELASI M:N PENGARANG
+-- ---------------------------------------------------------------------
+CREATE TABLE buku (
+    id_buku        SERIAL       PRIMARY KEY,
+    id_kategori    INT          NOT NULL REFERENCES kategori(id_kategori),
+    id_penerbit    INT          NOT NULL REFERENCES penerbit(id_penerbit),
+    judul          VARCHAR(200) NOT NULL,
+    isbn           VARCHAR(20)  NOT NULL UNIQUE,
+    tahun_terbit   INT          NOT NULL,
+    jumlah_stok    INT          NOT NULL DEFAULT 0,
+    stok_tersedia  INT          NOT NULL DEFAULT 0,   -- [APP] = jumlah_stok - buku yang sedang dipinjam
+    lokasi_rak     VARCHAR(50)                        -- [APP]
+);
+
+CREATE TABLE buku_pengarang (
+    id_buku       INT NOT NULL REFERENCES buku(id_buku)           ON DELETE CASCADE,
+    id_pengarang  INT NOT NULL REFERENCES pengarang(id_pengarang) ON DELETE CASCADE,
+    PRIMARY KEY (id_buku, id_pengarang)
+);
+
+-- ---------------------------------------------------------------------
+-- 3. TRANSAKSI PEMINJAMAN
+-- ---------------------------------------------------------------------
 CREATE TABLE peminjaman (
-    id_peminjaman SERIAL PRIMARY KEY,
-    kode_transaksi VARCHAR(30) UNIQUE NOT NULL,
-    id_mahasiswa INT REFERENCES mahasiswa(id_mahasiswa) ON DELETE CASCADE,
-    id_petugas INT REFERENCES petugas(id_petugas) ON DELETE SET NULL,
-    tanggal_pinjam DATE NOT NULL,
-    tanggal_jatuh_tempo DATE NOT NULL,
-    tanggal_kembali DATE,
-    status_pinjam VARCHAR(30) NOT NULL DEFAULT 'Dipinjam', -- 'Dipinjam', 'Dikembalikan', 'Terlambat'
-    denda INT NOT NULL DEFAULT 0,
-    jumlah_perpanjangan INT NOT NULL DEFAULT 0 CHECK (jumlah_perpanjangan BETWEEN 0 AND 1)
+    id_peminjaman        SERIAL      PRIMARY KEY,
+    nim                  VARCHAR(15) NOT NULL REFERENCES mahasiswa(nim),
+    id_petugas           INT         NOT NULL REFERENCES petugas(id_petugas),
+    tanggal_peminjaman   DATE        NOT NULL,
+    tanggal_jatuh_tempo  DATE        NOT NULL,
+    status               VARCHAR(20) NOT NULL DEFAULT 'Dipinjam'
+                         CHECK (status IN ('Dipinjam', 'Kembali')),
+    kode_transaksi       VARCHAR(30) UNIQUE,                    -- [APP]
+    tanggal_kembali      DATE,                                  -- [APP] ringkasan header
+    denda                INT         NOT NULL DEFAULT 0,        -- [APP] ringkasan header
+    jumlah_perpanjangan  INT         NOT NULL DEFAULT 0
+                         CHECK (jumlah_perpanjangan BETWEEN 0 AND 1) -- [APP]
 );
-
-ALTER TABLE peminjaman ADD COLUMN IF NOT EXISTS jumlah_perpanjangan INT NOT NULL DEFAULT 0;
 
 CREATE TABLE detail_peminjaman (
-    id_detail SERIAL PRIMARY KEY,
-    id_peminjaman INT REFERENCES peminjaman(id_peminjaman) ON DELETE CASCADE,
-    id_buku INT REFERENCES buku(id_buku) ON DELETE RESTRICT,
-    jumlah INT NOT NULL DEFAULT 1,
-    kondisi_kembali VARCHAR(50) DEFAULT 'Baik'
+    id_detail                    SERIAL        PRIMARY KEY,
+    id_peminjaman                INT           NOT NULL REFERENCES peminjaman(id_peminjaman) ON DELETE CASCADE,
+    id_buku                      INT           NOT NULL REFERENCES buku(id_buku),
+    tanggal_pengembalian_aktual  DATE,
+    jumlah_denda                 DECIMAL(10,0) NOT NULL DEFAULT 0,
+    jumlah                       INT           NOT NULL DEFAULT 1,      -- [APP]
+    kondisi_kembali              VARCHAR(50)   DEFAULT 'Baik'          -- [APP]
 );
 
--- ==========================================
--- 5. SMART LOCKER & ACCESS LOG
--- ==========================================
-
-CREATE TABLE IF NOT EXISTS loker (
-    id_loker VARCHAR(10) PRIMARY KEY,
-    is_occupied BOOLEAN NOT NULL DEFAULT FALSE,
-    nim_mahasiswa VARCHAR(20) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+-- ---------------------------------------------------------------------
+-- 4. SMART LOCKER (fitur tambahan web, di luar 9 tabel ERD)
+-- ---------------------------------------------------------------------
+CREATE TABLE loker (
+    id_loker     VARCHAR(10) PRIMARY KEY,
+    is_occupied  BOOLEAN     NOT NULL DEFAULT FALSE,
+    nim          VARCHAR(15) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
+    updated_at   TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE IF NOT EXISTS akses_loker (
-    id_akses BIGSERIAL PRIMARY KEY,
-    nim_mahasiswa VARCHAR(20) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
-    id_loker VARCHAR(10) REFERENCES loker(id_loker) ON DELETE SET NULL,
-    waktu_akses TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+CREATE TABLE akses_loker (
+    id_akses     BIGSERIAL   PRIMARY KEY,
+    nim          VARCHAR(15) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
+    id_loker     VARCHAR(10) REFERENCES loker(id_loker) ON DELETE SET NULL,
+    waktu_akses  TIMESTAMPTZ NOT NULL DEFAULT NOW(),
     status_akses VARCHAR(30) NOT NULL
 );
 
 INSERT INTO loker (id_loker)
-SELECT 'L-' || LPAD(slot::TEXT, 2, '0')
-FROM GENERATE_SERIES(1, 80) AS slots(slot)
-ON CONFLICT (id_loker) DO NOTHING;
+SELECT 'L-' || LPAD(n::TEXT, 2, '0') FROM GENERATE_SERIES(1, 80) AS n;
 
--- ==========================================
--- 6. DATA AWAL (SEED DATA SINKRON UNSYSAR)
--- ==========================================
+-- =====================================================================
+-- 5. DATA AWAL (sama dengan data pada laporan db_perpustakaan)
+-- =====================================================================
+INSERT INTO mahasiswa (nim, nama, program_studi, alamat, nomor_telepon, email, pin_loker) VALUES
+('2211101234','Budi Santoso',   'Teknik Informatika','Jl. Merdeka No. 12', '081234567801','budi.santoso@student.walisongo.ac.id',  '123456'),
+('2211101235','Siti Nurhaliza', 'Sistem Informasi',  'Jl. Kenanga No. 5',  '081234567802','siti.nurhaliza@student.walisongo.ac.id','123456'),
+('2211202101','Ahmad Fauzi',    'Manajemen',         'Jl. Melati No. 8',   '081234567803','ahmad.fauzi@student.walisongo.ac.id',   '123456'),
+('2211303015','Dewi Lestari',   'Akuntansi',         'Jl. Anggrek No. 20', '081234567804','dewi.lestari@student.walisongo.ac.id',  '123456'),
+('2311101002','Rizky Pratama',  'Teknik Informatika','Jl. Cendana No. 3',  '081234567805','rizky.pratama@student.walisongo.ac.id', '123456'),
+('2311102007','Putri Maharani', 'Sistem Informasi',  'Jl. Dahlia No. 15',  '081234567806','putri.maharani@student.walisongo.ac.id','123456');
+
+INSERT INTO petugas (nama_petugas, username, jabatan) VALUES
+('Rina Wulandini',    'rina.w',    'Kepala Sirkulasi'),
+('Andi Saputra',      'andi.s',    'Pustakawan Layanan'),
+('Maya Sari',         'maya.s',    'Staf Sirkulasi'),
+('Hendra Gunawan',    'hendra.g',  'Staf Sirkulasi'),
+('Lestari Handayani', 'lestari.h', 'Staf Sirkulasi');
+
+INSERT INTO penerbit (nama_penerbit, alamat_penerbit) VALUES
+('Penerbit Informatika','Bandung'),('Erlangga','Jakarta'),
+('Gramedia Pustaka Utama','Jakarta'),('Andi Offset','Yogyakarta'),
+('Salemba Teknika','Jakarta');
 
 INSERT INTO kategori (nama_kategori) VALUES
-('Basis Data'),
-('Pemrograman'),
-('Jaringan Komputer'),
-('Sistem Operasi'),
-('Matematika & Logika'),
-('Sistem Informasi');
-
-INSERT INTO penerbit (nama_penerbit, kota) VALUES
-('Informatika Bandung', 'Bandung'),
-('Andi Offset', 'Yogyakarta'),
-('Erlangga', 'Jakarta'),
-('Gramedia Pustaka Utama', 'Jakarta');
+('Basis Data'),('Pemrograman'),('Jaringan Komputer'),
+('Matematika dan Statistika'),('Bisnis dan Manajemen');
 
 INSERT INTO pengarang (nama_pengarang) VALUES
-('Fathansyah'),
-('Abdul Kadir'),
-('Andrew S. Tanenbaum'),
-('Herbert Bos'),
-('Rinaldi Munir'),
-('Jogiyanto HM'),
-('Onno W. Purbo');
+('Andi Kurniawan'),('Sinta Dewi'),('Bambang Prasetyo'),
+('Ratna Puspitasari'),('Agus Setiawan'),('Yuni Astuti');
 
-INSERT INTO buku (isbn, judul, id_kategori, id_penerbit, tahun_terbit, stok_total, stok_tersedia, lokasi_rak) VALUES
-('978-602-1514-91-7', 'Konsep dan Implementasi Basis Data', 1, 1, 2022, 10, 10, 'Rak A-01'),
-('978-979-29-5123-4', 'Pemrograman Web Modern', 2, 2, 2023, 12, 11, 'Rak A-02'),
-('978-602-6232-11-3', 'Matematika Diskrit', 5, 1, 2021, 7, 6, 'Rak B-01'),
-('978-0-13-359162-0', 'Sistem Operasi Modern', 4, 3, 2022, 5, 5, 'Rak A-03'),
-('978-979-29-6789-1', 'Analisis dan Desain Sistem Informasi', 6, 2, 2021, 8, 8, 'Rak C-01'),
-('978-602-04-8912-5', 'Jaringan Komputer dan Keamanan Siber', 3, 4, 2023, 6, 6, 'Rak A-04');
+-- stok_tersedia = jumlah_stok - buku yang masih dipinjam (buku 3, 7, 9, 10)
+INSERT INTO buku (id_kategori, id_penerbit, judul, isbn, tahun_terbit, jumlah_stok, stok_tersedia, lokasi_rak) VALUES
+(1,1,'Basis Data Relasional',                   '978-602-6232-001-1',2018,10,10,'Rak A-01'),
+(1,1,'Konsep dan Implementasi Basis Data',      '978-602-6232-002-8',2020, 8, 8,'Rak A-01'),
+(2,1,'Pemrograman Web dengan PHP dan MySQL',    '978-602-6232-003-5',2019,12,11,'Rak A-02'),
+(2,4,'Algoritma dan Pemrograman dalam Bahasa C','978-979-731-501-2',2017, 6, 6,'Rak A-02'),
+(3,5,'Jaringan Komputer',                       '978-979-678-801-9',2016, 3, 3,'Rak A-03'),
+(3,5,'Sistem Operasi Modern',                   '978-979-678-802-6',2018, 4, 4,'Rak A-03'),
+(4,2,'Matematika Diskrit',                      '978-602-298-101-6',2019, 7, 6,'Rak B-01'),
+(4,2,'Statistika untuk Bisnis',                 '978-602-298-102-3',2020, 6, 6,'Rak B-01'),
+(5,3,'Pengantar Manajemen',                     '978-602-038-101-4',2018, 9, 8,'Rak C-01'),
+(5,3,'Sistem Informasi Manajemen',              '978-602-038-102-1',2021, 5, 4,'Rak C-01');
 
-SELECT setval(pg_get_serial_sequence('buku', 'id_buku'), COALESCE(MAX(id_buku), 1), COUNT(*) > 0) FROM buku;
-
--- Relasi M:N Buku - Pengarang (termasuk multi-pengarang)
 INSERT INTO buku_pengarang (id_buku, id_pengarang) VALUES
-(1, 1), (1, 2), -- Konsep dan Implementasi Basis Data (2 pengarang)
-(2, 2),         -- Pemrograman Web Modern
-(3, 5),         -- Matematika Diskrit
-(4, 3), (4, 4), -- Sistem Operasi Modern (2 pengarang)
-(5, 6),         -- Analisis dan Desain Sistem Informasi
-(6, 7);         -- Jaringan Komputer
+(1,1),(2,1),(2,2),(3,2),(4,3),(5,5),(6,5),(6,3),(7,6),(8,6),(9,4),(10,4);
 
-INSERT INTO mahasiswa (nim, nama, prodi, email, password) VALUES
-('2211101234', 'Budi Santoso', 'Teknik Informatika', 'budi.santoso@student.walisongo.ac.id', 'mhs123'),
-('2211202101', 'Ahmad Fauzi', 'Manajemen', 'ahmad.fauzi@student.walisongo.ac.id', 'mhs123'),
-('2211303015', 'Dewi Lestari', 'Akuntansi', 'dewi.lestari@student.walisongo.ac.id', 'mhs123'),
-('2311102007', 'Putri Maharani', 'Sistem Informasi', 'putri.maharani@student.walisongo.ac.id', 'mhs123');
+INSERT INTO peminjaman (nim, id_petugas, tanggal_peminjaman, tanggal_jatuh_tempo, status, kode_transaksi, tanggal_kembali, denda) VALUES
+('2211101234',1,'2026-09-05','2026-09-12','Kembali', 'TR-2026-001','2026-09-14',4000),
+('2211101235',2,'2026-09-10','2026-09-17','Kembali', 'TR-2026-002','2026-09-16',0),
+('2211202101',1,'2026-09-20','2026-09-27','Kembali', 'TR-2026-003','2026-10-01',12000),
+('2211303015',3,'2026-10-01','2026-10-08','Kembali', 'TR-2026-004','2026-10-08',0),
+('2311101002',2,'2026-10-10','2026-10-17','Kembali', 'TR-2026-005','2026-10-19',4000),
+('2211101234',1,'2026-10-15','2026-10-22','Kembali', 'TR-2026-006','2026-10-21',0),
+('2311102007',4,'2026-10-25','2026-11-01','Dipinjam','TR-2026-007',NULL,0),
+('2211303015',5,'2026-10-28','2026-11-04','Dipinjam','TR-2026-008',NULL,0);
 
-INSERT INTO petugas (nip, nama_petugas, email, password, jabatan) VALUES
-('198805122015031002', 'Hendra Wijaya, S.Kom.', 'hendra.petugas@walisongo.ac.id', 'admin123', 'Kepala Sirkulasi'),
-('199211082019032005', 'Siti Aminah, S.I.Pust.', 'siti.petugas@walisongo.ac.id', 'admin123', 'Pustakawan Layanan');
-
--- Transaksi Peminjaman (termasuk riwayat denda Rp24.000 & pinjaman aktif Putri Maharani)
-INSERT INTO peminjaman (id_peminjaman, kode_transaksi, id_mahasiswa, id_petugas, tanggal_pinjam, tanggal_jatuh_tempo, tanggal_kembali, status_pinjam, denda) VALUES
-(1, 'TR-2026-001', 1, 1, '2026-09-01', '2026-09-08', '2026-09-16', 'Dikembalikan', 16000),
-(2, 'TR-2026-002', 2, 2, '2026-10-02', '2026-10-09', '2026-10-13', 'Dikembalikan', 8000),
-(7, 'TR-2026-007', 4, 1, '2026-10-25', '2026-11-01', NULL, 'Dipinjam', 0);
-
--- Reset sequence id_peminjaman agar insert berikutnya mulai dari 8
-SELECT setval('peminjaman_id_peminjaman_seq', (SELECT MAX(id_peminjaman) FROM peminjaman));
-
-INSERT INTO detail_peminjaman (id_peminjaman, id_buku, jumlah, kondisi_kembali) VALUES
-(1, 1, 1, 'Baik'),
-(2, 5, 1, 'Baik'),
-(7, 2, 1, 'Baik'), -- Pemrograman Web Modern (stok jadi 11/12)
-(7, 3, 1, 'Baik'); -- Matematika Diskrit (stok jadi 6/7)
+INSERT INTO detail_peminjaman (id_peminjaman, id_buku, tanggal_pengembalian_aktual, jumlah_denda) VALUES
+(1,1,'2026-09-14',2000),(1,7,'2026-09-14',2000),
+(2,1,'2026-09-16',0),
+(3,2,'2026-10-01',4000),(3,7,'2026-10-01',4000),(3,9,'2026-10-01',4000),
+(4,4,'2026-10-07',0),(4,8,'2026-10-08',0),
+(5,1,'2026-10-19',2000),(5,10,'2026-10-19',2000),
+(6,6,'2026-10-21',0),
+(7,3,NULL,0),(7,7,NULL,0),
+(8,9,NULL,0),(8,10,NULL,0);

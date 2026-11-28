@@ -1,730 +1,1402 @@
-<!DOCTYPE html><html lang="id"><head><script>try{if(sessionStorage.getItem('unsysar_role')!=='petugas'){location.replace('../index.html');}}catch(e){}</script><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary":"#008d5a","on-surface":"#27314f","on-primary":"#ffffff","surface":"#f5f7f6","background":"#f5f7f6","on-surface-variant":"#5b6176","surface-container-lowest":"#ffffff","outline-variant":"#d3dad6","on-background":"#27314f","secondary-fixed-dim":"#cdd8d2","surface-container-low":"#f1f4f2","on-secondary-fixed":"#1b2237","tertiary-fixed-dim":"#ecd27a","tertiary-container":"#d9b94a","surface-tint":"#008d5a","outline":"#7a808d","error-container":"#ffdad8","primary-container":"#1fa672","on-error-container":"#690005","secondary-container":"#e3ebe7","surface-bright":"#fafcfb","tertiary-fixed":"#fbe9a6","on-secondary-fixed-variant":"#3b4360","inverse-surface":"#203731","secondary":"#5b6176","on-secondary-container":"#27314f","tertiary":"#8a6a12","surface-container-high":"#e4eae6","on-tertiary-fixed":"#231a00","secondary-fixed":"#e3ebe7","error":"#b83230","surface-container":"#ebf0ed","surface-dim":"#d3dad6","on-primary-fixed-variant":"#006b44","surface-variant":"#e2e8e4","on-primary-container":"#ffffff","on-tertiary-fixed-variant":"#5b4500","primary-fixed":"#d3f0e3","on-tertiary-container":"#4d3a00","on-error":"#ffffff","on-secondary":"#ffffff","surface-container-highest":"#dce3df","on-primary-fixed":"#00311e","on-tertiary":"#ffffff","inverse-on-surface":"#eef3f0","inverse-primary":"#7fd9ae","primary-fixed-dim":"#8fd6b4"},""borderRadius":{"DEFAULT":"0.375rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["DM Sans"],"display":["DM Sans"],"body":["DM Sans"],"label":["DM Sans"]},"fontSize":{}}}}</script><style id="uin-theme">
-/* Tema UIN Walisongo: hijau #008d5a, biru tua #27314f, footer #203731 */
-body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{letter-spacing:-.01em}
-:focus-visible{outline:2px solid #008d5a;outline-offset:2px}
-</style><style id="dark-green-sidebar">aside{background:#064e3b!important;color:#ecfdf5}aside h1,aside .font-headline{color:#f0fdf4!important}aside .text-secondary,aside .text-on-surface-variant{color:#d1fae5!important}aside nav a:not([aria-current="page"]){color:#ecfdf5!important}aside nav a:not([aria-current="page"]):hover{background:rgba(255,255,255,.12)!important;color:#fff!important}aside nav a[aria-current="page"]{background:#fff!important;color:#065f46!important}aside nav a[aria-current="page"] span{color:inherit!important}aside>div:last-child{background:rgba(255,255,255,.1)!important}</style>
-</head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="p-6 flex items-center gap-3.5"><img alt="UNSYSAR Logo" class="h-10 w-auto object-contain flex-shrink-0" src="../assets/logo.png"><div><h1 class="font-headline text-lg font-bold tracking-tight text-primary leading-tight">UNSYSAR</h1><p class="text-xs text-on-surface-variant font-medium leading-none mt-1">Perpustakaan UIN Walisongo</p></div></div><div class="px-4 py-2"><p class="px-3 text-[11px] font-bold uppercase tracking-wider text-secondary">Menu Utama</p></div><nav class="flex-1 px-3 space-y-1.5 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span>Dashboard &amp; Ringkasan</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="katalog-buku" href="katalog-buku.html"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Katalog &amp; Inventaris</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="sirkulasi" href="sirkulasi.html"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span>Sirkulasi &amp; Peminjaman</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 rounded-lg transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]" data-path="data-master" href="data-master.html"><span class="material-symbols-outlined text-[22px]">group</span><span>Data Master &amp; Anggota</span></a>
-<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">Supabase API</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-error-container text-secondary hover:text-error transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg><span>Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
-<!-- Top Action & Context Banner -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
-<div>
-<div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-tertiary mb-2">
-<span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
-        Direktori Data Pokok Kampus
-      </div>
-<h1 class="font-headline text-3xl md:text-4xl font-bold tracking-tight text-on-surface">
-        Data Master Perpustakaan &amp; Anggota
-      </h1>
-<p class="text-sm text-secondary mt-1.5 max-w-2xl leading-relaxed">Manajemen direktori mahasiswa terdaftar, petugas perpustakaan, pengarang, dan penerbit mitra UIN Walisongo yang tersinkronisasi dengan basis data sirkulasi UNSYSAR.</p>
-</div>
-<div class="flex items-center gap-3 flex-wrap">
-<button class="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold flex items-center gap-2 transition-all shadow-sm" onclick="document.getElementById('card-preview-modal').classList.remove('hidden')">
-<span class="material-symbols-outlined text-[18px] text-secondary">badge</span>
-<span>Cetak Kartu Digital</span>
-</button>
-<button class="px-4 py-2.5 rounded-lg bg-secondary-container hover:bg-surface-container-high text-on-secondary-container text-xs font-semibold flex items-center gap-2 transition-all shadow-sm">
-<span class="material-symbols-outlined text-[18px]">download</span>
-<span>Export Data</span>
-</button>
-<button class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm" onclick="document.getElementById('add-student-modal').classList.remove('hidden')">
-<span class="material-symbols-outlined text-[18px]">person_add</span>
-<span>+ Daftarkan Mahasiswa</span>
-</button>
-</div>
-</div>
-<!-- Metric Badges Summary Strip -->
-<div class="flex items-center gap-6 sm:gap-10 py-3.5 px-6 rounded-xl bg-surface-container-low shadow-sm mb-6 flex-wrap"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-[20px]">school</span><div class="flex items-baseline gap-1.5"><span class="text-xs text-secondary font-medium">Mahasiswa Aktif:</span><span class="font-headline text-base font-bold text-on-surface">6</span></div></div><div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div><div class="flex items-center gap-3"><span class="material-symbols-outlined text-tertiary text-[20px]">badge</span><div class="flex items-baseline gap-1.5"><span class="text-xs text-secondary font-medium">Petugas Sirkulasi:</span><span class="font-headline text-base font-bold text-on-surface">5</span></div></div><div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div><div class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">history_edu</span><div class="flex items-baseline gap-1.5"><span class="text-xs text-secondary font-medium">Pengarang:</span><span class="font-headline text-base font-bold text-on-surface">6</span></div></div><div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div><div class="flex items-center gap-3"><span class="material-symbols-outlined text-secondary text-[20px]">domain</span><div class="flex items-baseline gap-1.5"><span class="text-xs text-secondary font-medium">Penerbit:</span><span class="font-headline text-base font-bold text-on-surface">5</span></div></div></div>
-<!-- Interactive Entity Segment Tabs -->
-<div class="flex items-center gap-2 p-1.5 bg-surface-container rounded-xl w-fit mb-6 shadow-sm overflow-x-auto max-w-full">
-<button class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center gap-2 whitespace-nowrap" onclick="switchTab('tab-mahasiswa', this)">
-<span class="material-symbols-outlined text-[18px]">school</span>
-<span>Mahasiswa (6 Anggota)</span>
-</button>
-<button class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap" onclick="switchTab('tab-petugas', this)">
-<span class="material-symbols-outlined text-[18px]">support_agent</span>
-<span>Petugas Sirkulasi (5 Akun)</span>
-</button>
-<button class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap" onclick="switchTab('tab-pengarang', this)">
-<span class="material-symbols-outlined text-[18px]">draw</span>
-<span>Pengarang (6 Penulis)</span>
-</button>
-<button class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap" onclick="switchTab('tab-penerbit', this)">
-<span class="material-symbols-outlined text-[18px]">corporate_fare</span>
-<span>Penerbit (5 Penerbit)</span>
-</button>
-</div>
-<!-- TAB CONTENT 1: MAHASISWA (PRIMARY DATA MASTER) -->
-<div class="entity-tab-content flex flex-col gap-6" id="tab-mahasiswa">
-<div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-5">
-<!-- Search & Filter Bar -->
-<div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-<div class="relative w-full sm:w-80">
-<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
-<input class="w-full pl-10 pr-4 py-2 text-xs rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40" id="search-student" onkeyup="filterStudentTable()" placeholder="Cari nama mahasiswa, NIM, atau prodi..." type="text">
-</div>
-<div class="flex items-center gap-2 w-full sm:w-auto justify-end text-xs text-secondary">
-<span class="material-symbols-outlined text-[18px]">tune</span>
-<span>Filter Prodi:</span>
-<select class="bg-surface-container-low text-on-surface px-3 py-1.5 rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary/40" id="filter-prodi" onchange="filterStudentProdi()">
-<option value="ALL">Semua Program Studi</option>
-<option value="Teknik Informatika">Teknik Informatika</option>
-<option value="Sistem Informasi">Sistem Informasi</option>
-<option value="Manajemen">Manajemen</option>
-<option value="Akuntansi">Akuntansi</option>
-</select>
-</div>
-</div>
-<!-- Main Responsive Table -->
-<div class="overflow-x-auto">
-<table class="w-full text-left text-xs" id="students-table">
-<thead><tr class="bg-surface-container-low text-secondary uppercase tracking-wider font-semibold text-[11px]"><th class="py-3 px-4 rounded-l-lg">Mahasiswa &amp; NIM</th><th class="py-3 px-4">Program Studi</th><th class="py-3 px-4">Kontak</th><th class="py-3 px-4">Status</th><th class="py-3 px-4">Pinjaman &amp; Denda</th><th class="py-3 px-4 text-right rounded-r-lg">Aksi</th></tr></thead>
-<tbody class="divide-y-0 space-y-2"><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2211101234 Budi Santoso" data-prodi="Teknik Informatika"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs flex-shrink-0">BS</div><div><p class="font-bold text-sm text-on-surface leading-tight">Budi Santoso</p><p class="font-mono text-xs text-secondary mt-0.5">2211101234</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Teknik Informatika</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081234567801</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Merdeka No. 12</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">2x Pinjam</p><p class="text-[11px] text-error font-medium">Denda: Rp4.000</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Budi Santoso', '2211101234', 'Teknik Informatika', 'Jl. Merdeka No. 12', '081234567801', '2x Pinjam', 'Rp4.000 (Telah Lunas)')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Budi Santoso', '2211101234', 'Teknik Informatika')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2211101235 Siti Nurhaliza" data-prodi="Sistem Informasi"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center font-bold text-xs flex-shrink-0">SN</div><div><p class="font-bold text-sm text-on-surface leading-tight">Siti Nurhaliza</p><p class="font-mono text-xs text-secondary mt-0.5">2211101235</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Sistem Informasi</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081234567802</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Kenanga No. 5</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">1x Pinjam</p><p class="text-[11px] text-secondary">Denda: Rp0</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Siti Nurhaliza', '2211101235', 'Sistem Informasi', 'Jl. Kenanga No. 5', '081234567802', '1x Pinjam', 'Rp0')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Siti Nurhaliza', '2211101235', 'Sistem Informasi')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2211202101 Ahmad Fauzi" data-prodi="Manajemen"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs flex-shrink-0">AF</div><div><p class="font-bold text-sm text-on-surface leading-tight">Ahmad Fauzi</p><p class="font-mono text-xs text-secondary mt-0.5">2211202101</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Manajemen</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081298765432</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Melati No. 99</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">1x Pinjam</p><p class="text-[11px] text-error font-medium">Denda: Rp12.000</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Ahmad Fauzi', '2211202101', 'Manajemen', 'Jl. Melati No. 99', '081298765432', '1x Pinjam', 'Rp12.000 (Denda Telat 6 Hari)')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Ahmad Fauzi', '2211202101', 'Manajemen')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2211303015 Dewi Lestari" data-prodi="Akuntansi"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center font-bold text-xs flex-shrink-0">DL</div><div><p class="font-bold text-sm text-on-surface leading-tight">Dewi Lestari</p><p class="font-mono text-xs text-secondary mt-0.5">2211303015</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Akuntansi</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081234567804</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Anggrek No. 20</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Sedang Pinjam</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">2x Pinjam</p><p class="text-[11px] text-secondary">Buku Aktif: 1 judul</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Dewi Lestari', '2211303015', 'Akuntansi', 'Jl. Anggrek No. 20', '081234567804', '2x Pinjam (1 Aktif Berjalan)', 'Rp0')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Dewi Lestari', '2211303015', 'Akuntansi')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2311101002 Rizky Pratama" data-prodi="Teknik Informatika"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs flex-shrink-0">RP</div><div><p class="font-bold text-sm text-on-surface leading-tight">Rizky Pratama</p><p class="font-mono text-xs text-secondary mt-0.5">2311101002</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Teknik Informatika</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081234567805</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Cendana No. 3</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">1x Pinjam</p><p class="text-[11px] text-error font-medium">Denda: Rp4.000</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Rizky Pratama', '2311101002', 'Teknik Informatika', 'Jl. Cendana No. 3', '081234567805', '1x Pinjam', 'Rp4.000 (Telah Lunas)')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Rizky Pratama', '2311101002', 'Teknik Informatika')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr><tr class="hover:bg-surface-container-low/60 transition-colors student-row" data-keywords="2311102007 Putri Maharani" data-prodi="Sistem Informasi"><td class="py-3 px-4 font-medium text-on-surface"><div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs flex-shrink-0">PM</div><div><p class="font-bold text-sm text-on-surface leading-tight">Putri Maharani</p><p class="font-mono text-xs text-secondary mt-0.5">2311102007</p></div></div></td><td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Sistem Informasi</span></td><td class="py-3 px-4"><p class="text-xs text-on-surface font-medium">081234567806</p><p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Dahlia No. 15</p></td><td class="py-3 px-4"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Sedang Pinjam</span></td><td class="py-3 px-4"><p class="font-medium text-xs text-on-surface">1x Pinjam</p><p class="text-[11px] text-secondary">Buku Aktif: 1 judul</p></td><td class="py-3 px-4 text-right"><div class="flex items-center justify-end gap-1"><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="openStudentDetail('Putri Maharani', '2311102007', 'Sistem Informasi', 'Jl. Dahlia No. 15', '081234567806', '1x Pinjam (Aktif)', 'Rp0')" title="Detail Profil"><span class="material-symbols-outlined text-[18px]">visibility</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors" onclick="printSingleCard('Putri Maharani', '2311102007', 'Sistem Informasi')" title="Cetak Kartu"><span class="material-symbols-outlined text-[18px]">badge</span></button><button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors" title="Ubah Data"><span class="material-symbols-outlined text-[18px]">edit</span></button></div></td></tr></tbody>
-</table>
-</div>
-<!-- Table Footer Indicator -->
-<div class="flex items-center justify-between pt-2 text-xs text-secondary">
-<p>Menampilkan <span class="font-bold text-on-surface">6 data mahasiswa</span> aktif semester ini.</p>
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-primary"></span>
-<span>Tersinkron dengan Supabase UIN Walisongo</span>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT 2: PETUGAS SIRKULASI -->
-<div class="entity-tab-content hidden flex flex-col gap-6" id="tab-petugas">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-<!-- Petugas 1: Rina -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
-<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"></div>
-<div>
-<div class="flex items-center gap-4 mb-4">
-<img alt="Rina Wulandini" class="w-12 h-12 rounded-full object-cover shadow-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA">
-<div>
-<h2 class="font-headline text-base font-bold text-on-surface">Rina Wulandini</h2>
-<span class="inline-block text-[11px] font-mono text-primary font-semibold">@rina.w</span>
-</div>
-</div>
-<div class="space-y-1.5 text-xs text-secondary mb-4">
-<div class="flex items-center justify-between">
-<span>Peran:</span>
-<span class="font-bold text-on-surface">Petugas Sirkulasi Utama</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Akses Sistem:</span>
-<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px]">Super Petugas</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Status Login:</span>
-<span class="text-primary font-semibold flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Sesi Aktif</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t-0 flex items-center justify-between">
-<span class="text-[11px] text-secondary">NIP: 19940212003</span>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors">Kelola Izin</button>
-</div>
-</div>
-<!-- Petugas 2: Andi -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
-<div>
-<div class="flex items-center gap-4 mb-4">
-<div class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface font-headline font-bold text-base flex items-center justify-center">
-              AS
-            </div>
-<div>
-<h2 class="font-headline text-base font-bold text-on-surface">Andi Saputra</h2>
-<span class="inline-block text-[11px] font-mono text-secondary font-semibold">@andi.s</span>
-</div>
-</div>
-<div class="space-y-1.5 text-xs text-secondary mb-4">
-<div class="flex items-center justify-between">
-<span>Peran:</span>
-<span class="font-bold text-on-surface">Petugas Inventaris</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Akses Sistem:</span>
-<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]">Katalog &amp; Stok</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Status:</span>
-<span class="text-secondary font-semibold">Offline</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t-0 flex items-center justify-between">
-<span class="text-[11px] text-secondary">NIP: 19910515002</span>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors">Kelola Izin</button>
-</div>
-</div>
-<!-- Petugas 3: Maya -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
-<div>
-<div class="flex items-center gap-4 mb-4">
-<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-headline font-bold text-base flex items-center justify-center">
-              MS
-            </div>
-<div>
-<h2 class="font-headline text-base font-bold text-on-surface">Maya Sari</h2>
-<span class="inline-block text-[11px] font-mono text-secondary font-semibold">@maya.s</span>
-</div>
-</div>
-<div class="space-y-1.5 text-xs text-secondary mb-4">
-<div class="flex items-center justify-between">
-<span>Peran:</span>
-<span class="font-bold text-on-surface">Petugas Pengadaan</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Akses Sistem:</span>
-<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]">Master Mitra</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Status:</span>
-<span class="text-secondary font-semibold">Offline</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t-0 flex items-center justify-between">
-<span class="text-[11px] text-secondary">NIP: 19950821008</span>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors">Kelola Izin</button>
-</div>
-</div>
-<!-- Petugas 4: Hendra -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
-<div>
-<div class="flex items-center gap-4 mb-4">
-<div class="w-12 h-12 rounded-full bg-primary/15 text-primary font-headline font-bold text-base flex items-center justify-center">
-              HG
-            </div>
-<div>
-<h2 class="font-headline text-base font-bold text-on-surface">Hendra Gunawan</h2>
-<span class="inline-block text-[11px] font-mono text-secondary font-semibold">@hendra.g</span>
-</div>
-</div>
-<div class="space-y-1.5 text-xs text-secondary mb-4">
-<div class="flex items-center justify-between">
-<span>Peran:</span>
-<span class="font-bold text-on-surface">Petugas Sirkulasi</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Akses Sistem:</span>
-<span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px]">Loket Pinjam</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Status:</span>
-<span class="text-secondary font-semibold">Offline</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t-0 flex items-center justify-between">
-<span class="text-[11px] text-secondary">NIP: 19930704005</span>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors">Kelola Izin</button>
-</div>
-</div>
-<!-- Petugas 5: Lestari -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
-<div>
-<div class="flex items-center gap-4 mb-4">
-<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
-<span class="material-symbols-outlined text-[24px]">person_add</span>
-</div>
-<div>
-<h2 class="font-headline text-base font-bold text-on-surface">Lestari Handayani</h2>
-<span class="inline-block text-[11px] font-mono text-secondary font-semibold">@lestari.h</span>
-</div>
-</div>
-<div class="space-y-1.5 text-xs text-secondary mb-4">
-<div class="flex items-center justify-between">
-<span>Peran:</span>
-<span class="font-bold text-on-surface">Petugas Administrasi</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Akses Sistem:</span>
-<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]">Arsip &amp; Denda</span>
-</div>
-<div class="flex items-center justify-between">
-<span>Status:</span>
-<span class="text-secondary font-semibold">Offline</span>
-</div>
-</div>
-</div>
-<div class="pt-4 border-t-0 flex items-center justify-between">
-<span class="text-[11px] text-secondary">NIP: 19961130009</span>
-<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors">Kelola Izin</button>
-</div>
-</div>
-<!-- Card Tambah Petugas Baru -->
-<div class="border-2 border-dashed border-outline-variant/60 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-surface-container-low/40 transition-colors cursor-pointer">
-<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
-<span class="material-symbols-outlined text-[24px]">person_add</span>
-</div>
-<p class="font-bold text-sm text-on-surface">Tambah Akun Petugas</p>
-<p class="text-xs text-secondary mt-1">Daftarkan operator loket atau staf inventaris baru</p>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT 3: PENGARANG BUKU -->
-<div class="entity-tab-content hidden flex flex-col gap-6" id="tab-pengarang">
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-<!-- 6 Pengarang Riil -->
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-headline font-bold text-lg">
-          AK
+<!doctype html>
+<html lang="id">
+  <head>
+    <script>
+      try {
+        if (sessionStorage.getItem("unsysar_role") !== "petugas") {
+          location.replace("../index.html");
+        }
+      } catch (e) {}
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link href="../css/theme.css" rel="stylesheet" />
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased min-h-screen">
+    <aside id="app-sidebar" data-active="data-master"></aside>
+    <div class="pl-72">
+      <header
+        class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"
+      >
+        <div class="flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span
+            ><input
+              class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+              placeholder="Cari buku, NIM, transaksi sirkulasi..."
+              type="text"
+            />
+          </div>
         </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Andi Kurniawan</h3>
-<p class="text-xs text-secondary">Spesialisasi: Pemrograman Web &amp; Basis Data</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 2 Judul</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center font-headline font-bold text-lg">
-          SD
-        </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Sinta Dewi</h3>
-<p class="text-xs text-secondary">Spesialisasi: Algoritma &amp; Struktur Data</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 2 Judul</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center font-headline font-bold text-lg">
-          BP
-        </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Bambang Prasetyo</h3>
-<p class="text-xs text-secondary">Spesialisasi: Jaringan Komputer &amp; Keamanan</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center font-headline font-bold text-lg">
-          RP
-        </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Ratna Puspitasari</h3>
-<p class="text-xs text-secondary">Spesialisasi: Rekayasa Perangkat Lunak</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-headline font-bold text-lg">
-          AS
-        </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Agus Setiawan</h3>
-<p class="text-xs text-secondary">Spesialisasi: Kecerdasan Buatan &amp; ML</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
-</div>
-</div>
-<div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
-<div class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center font-headline font-bold text-lg">
-          YA
-        </div>
-<div class="flex-1 min-w-0">
-<h3 class="font-bold text-sm text-on-surface truncate">Yuni Astuti</h3>
-<p class="text-xs text-secondary">Spesialisasi: Sistem Informasi Manajemen</p>
-<span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
-</div>
-</div>
-</div>
-</div>
-<!-- TAB CONTENT 4: PENERBIT MITRA -->
-<div class="entity-tab-content hidden flex flex-col gap-6" id="tab-penerbit">
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-<!-- 1. Penerbit Informatika -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-3">
-<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
-<span class="text-xs font-mono text-secondary">ID: PNB-01</span>
-</div>
-<h3 class="font-headline text-lg font-bold text-on-surface">Penerbit Informatika</h3>
-<p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
-            Bandung, Jawa Barat
-          </p>
-<p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
-            Penyedia utama buku teks informatika, pemrograman, basis data, dan rekayasa piranti lunak.
-          </p>
-</div>
-<div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
-<span>Pasokan: 12 Eksemplar</span>
-<button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
-</div>
-</div>
-<!-- 2. Erlangga -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-3">
-<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
-<span class="text-xs font-mono text-secondary">ID: PNB-02</span>
-</div>
-<h3 class="font-headline text-lg font-bold text-on-surface">Erlangga</h3>
-<p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
-            Jakarta Timur, DKI Jakarta
-          </p>
-<p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
-            Penerbit nasional untuk buku ajar perguruan tinggi, matematika diskrit, dan manajemen bisnis.
-          </p>
-</div>
-<div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
-<span>Pasokan: 8 Eksemplar</span>
-<button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
-</div>
-</div>
-<!-- 3. Gramedia Pustaka Utama -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-3">
-<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
-<span class="text-xs font-mono text-secondary">ID: PNB-03</span>
-</div>
-<h3 class="font-headline text-lg font-bold text-on-surface">Gramedia Pustaka Utama</h3>
-<p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
-            Jakarta Pusat, DKI Jakarta
-          </p>
-<p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
-            Distributor pustaka ilmiah terapan, riset interdisipliner, serta literatur umum perguruan tinggi.
-          </p>
-</div>
-<div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
-<span>Pasokan: 10 Eksemplar</span>
-<button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
-</div>
-</div>
-<!-- 4. Andi Offset -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-3">
-<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
-<span class="text-xs font-mono text-secondary">ID: PNB-04</span>
-</div>
-<h3 class="font-headline text-lg font-bold text-on-surface">Andi Offset</h3>
-<p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
-            Yogyakarta, D.I Yogyakarta
-          </p>
-<p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
-            Spesialis buku teknis komputer praktis, jaringan nirkabel, IoT, dan elektronika dasar.
-          </p>
-</div>
-<div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
-<span>Pasokan: 9 Eksemplar</span>
-<button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
-</div>
-</div>
-<!-- 5. Salemba Teknika -->
-<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between mb-3">
-<span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
-<span class="text-xs font-mono text-secondary">ID: PNB-05</span>
-</div>
-<h3 class="font-headline text-lg font-bold text-on-surface">Salemba Teknika</h3>
-<p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
-<span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
-            Jakarta Selatan, DKI Jakarta
-          </p>
-<p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
-            Penerbit terkemuka edisi terjemahan internasional untuk sistem digital, manajemen, dan akuntansi.
-          </p>
-</div>
-<div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
-<span>Pasokan: 6 Eksemplar</span>
-<button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
-</div>
-</div>
-</div>
-</div>
-<!-- MODAL: DAFTAR MAHASISWA BARU -->
-<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="add-student-modal">
-<div class="bg-surface-container-lowest rounded-2xl w-full max-w-lg p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200">
-<div class="flex items-center justify-between pb-3">
-<div class="flex items-center gap-2.5">
-<div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-<span class="material-symbols-outlined text-[20px]">person_add</span>
-</div>
-<h2 class="font-headline text-lg font-bold text-on-surface">Daftarkan Mahasiswa Baru</h2>
-</div>
-<button class="text-secondary hover:text-on-surface p-1 rounded-md" onclick="document.getElementById('add-student-modal').classList.add('hidden')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<form class="space-y-3.5 text-xs" onsubmit="handleNewStudentSubmit(event)">
-<div>
-<label class="block font-semibold text-on-surface mb-1">Nomor Induk Mahasiswa (NIM)</label>
-<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Contoh: 2411103099" required="" type="text">
-</div>
-<div>
-<label class="block font-semibold text-on-surface mb-1">Nama Lengkap Mahasiswa</label>
-<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Sesuai Kartu Tanda Mahasiswa" required="" type="text">
-</div>
-<div class="grid grid-cols-2 gap-3">
-<div>
-<label class="block font-semibold text-on-surface mb-1">Program Studi</label>
-<select class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40">
-<option>Teknik Informatika</option>
-<option>Sistem Informasi</option>
-<option>Manajemen</option>
-<option>Akuntansi</option>
-</select>
-</div>
-<div>
-<label class="block font-semibold text-on-surface mb-1">Nomor WhatsApp / Telp</label>
-<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="08xxxxxxxxxx" required="" type="tel">
-</div>
-</div>
-<div>
-<label class="block font-semibold text-on-surface mb-1">Alamat Domisili Kampus</label>
-<textarea class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Jl. Nama Jalan, No. Rumah, Kelurahan..." rows="2"></textarea>
-</div>
-<div class="pt-3 flex items-center justify-end gap-2.5">
-<button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold" onclick="document.getElementById('add-student-modal').classList.add('hidden')" type="button">
-            Batal
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span>
+          </div>
+          <button
+            class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          >
+            <span class="material-symbols-outlined text-[22px]">notifications</span
+            ><span
+              class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center"
+              >3</span
+            >
           </button>
-<button class="px-5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-bold shadow-sm" type="submit">
-            Simpan Data Anggota
-          </button>
-</div>
-</form>
-</div>
-</div>
-<!-- MODAL: CETAK KARTU DIGITAL ANGGOTA (PREVIEW) -->
-<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="card-preview-modal">
-<div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200">
-<div class="flex items-center justify-between">
-<h2 class="font-headline text-base font-bold text-on-surface">Kartu Anggota Perpustakaan Digital</h2>
-<button class="text-secondary hover:text-on-surface p-1 rounded-md" onclick="document.getElementById('card-preview-modal').classList.add('hidden')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<!-- Preview Kartu Fisik -->
-<div class="bg-gradient-to-br from-primary to-[#2a6038] text-on-primary p-6 rounded-2xl shadow-lg relative overflow-hidden flex flex-col justify-between h-52">
-<div class="flex items-center justify-between">
-<div>
-<p class="text-[10px] tracking-widest uppercase opacity-80 font-bold">UNSYSAR SMART KTM • UIN WALISONGO</p>
-<h3 class="font-headline text-base font-bold tracking-tight">Perpustakaan UIN Walisongo</h3>
-</div>
-<span class="material-symbols-outlined text-[32px] text-tertiary-fixed">menu_book</span>
-</div>
-<div class="flex items-end justify-between">
-<div>
-<p class="font-bold text-base" id="card-modal-name">Budi Santoso</p>
-<p class="font-mono text-xs opacity-90" id="card-modal-nim">NIM: 2211101234</p>
-<p class="text-[11px] opacity-80" id="card-modal-prodi">Teknik Informatika</p>
-</div>
-<div class="p-1.5 bg-white rounded-lg">
-<!-- Simulated QR Code -->
-<svg class="w-12 h-12 text-[#27314f]" fill="currentColor" viewBox="0 0 24 24">
-<path d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h2v4h-2v-4zm-4-4h2v2h-2v-2zm4 0h4v2h-4v-2zm-4 4h2v4h-2v-4z"></path>
-</svg>
-</div>
-</div>
-</div>
-<p class="text-xs text-secondary text-center">Gunakan kartu digital ini untuk peminjaman otomatis via scanner RFID/Barcode di loket sirkulasi.</p>
-<div class="flex items-center justify-end gap-2 pt-2">
-<button class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-bold text-xs flex items-center justify-center gap-2" onclick="window.print()">
-<span class="material-symbols-outlined text-[18px]">print</span>
-<span>Unduh Format PDF / Cetak Kartu</span>
-</button>
-</div>
-</div>
-</div>
-<!-- MODAL: DETAIL MAHASISWA & HISTORI -->
-<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="detail-modal">
-<div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4">
-<div class="flex items-center justify-between pb-2">
-<h2 class="font-headline text-base font-bold text-on-surface">Detail Data Master Anggota</h2>
-<button class="text-secondary hover:text-on-surface p-1" onclick="document.getElementById('detail-modal').classList.add('hidden')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<div class="space-y-2.5 text-xs">
-<div class="bg-surface-container-low p-3.5 rounded-xl">
-<p class="text-[11px] text-secondary">Nama Lengkap</p>
-<p class="font-bold text-sm text-on-surface" id="dt-name"></p>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<div class="bg-surface-container-low p-3 rounded-xl">
-<p class="text-[11px] text-secondary">NIM</p>
-<p class="font-mono font-bold text-on-surface" id="dt-nim"></p>
-</div>
-<div class="bg-surface-container-low p-3 rounded-xl">
-<p class="text-[11px] text-secondary">Program Studi</p>
-<p class="font-semibold text-on-surface" id="dt-prodi"></p>
-</div>
-</div>
-<div class="bg-surface-container-low p-3.5 rounded-xl">
-<p class="text-[11px] text-secondary">Alamat Rumah / Kost</p>
-<p class="font-medium text-on-surface" id="dt-address"></p>
-</div>
-<div class="bg-surface-container-low p-3.5 rounded-xl">
-<p class="text-[11px] text-secondary">Kontak WhatsApp</p>
-<p class="font-medium text-on-surface" id="dt-phone"></p>
-</div>
-<div class="grid grid-cols-2 gap-2">
-<div class="bg-surface-container-low p-3 rounded-xl">
-<p class="text-[11px] text-secondary">Riwayat Sirkulasi</p>
-<p class="font-bold text-primary" id="dt-history"></p>
-</div>
-<div class="bg-surface-container-low p-3 rounded-xl">
-<p class="text-[11px] text-secondary">Status Finansial Denda</p>
-<p class="font-bold text-on-surface" id="dt-fines"></p>
-</div>
-</div>
-</div>
-<button class="w-full mt-2 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface" onclick="document.getElementById('detail-modal').classList.add('hidden')">
-        Tutup
-      </button>
-</div>
-</div>
-<div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="logout-modal"><div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200"><div class="flex items-center justify-between"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg></div><h2 class="font-headline text-lg font-bold text-on-surface">Konfirmasi Logout</h2></div><button class="text-secondary hover:text-on-surface p-1 rounded-md transition-colors" onclick="document.getElementById('logout-modal').classList.add('hidden')"><span class="material-symbols-outlined text-[20px]">close</span></button></div><p class="text-sm text-secondary leading-relaxed">Apakah Anda yakin ingin mengakhiri sesi di UNSYSAR - Perpustakaan UIN Walisongo?</p><div class="flex items-center justify-end gap-3 pt-2"><button class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors" onclick="document.getElementById('logout-modal').classList.add('hidden')" type="button">Batal</button><button class="px-4 py-2 rounded-lg bg-error hover:opacity-90 text-on-error text-xs font-bold transition-all shadow-sm flex items-center gap-1.5" onclick="alert('Anda telah keluar dari UNSYSAR.'); window.location.href='../index.html';" type="button"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg><span>Ya, Logout</span></button></div></div></div></div>
-<script>
-  function switchTab(tabId, el) {
-    // Hide all tab contents
-    document.querySelectorAll('.entity-tab-content').forEach(content => {
-      content.classList.add('hidden');
-    });
-    // Reset all tab button styles
-    document.querySelectorAll('.entity-tab-btn').forEach(btn => {
-      btn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
-      btn.classList.add('text-on-surface-variant', 'font-semibold');
-    });
-    // Show active tab
-    const activeTab = document.getElementById(tabId);
-    if(activeTab) {
-      activeTab.classList.remove('hidden');
-    }
-    // Set active button style
-    el.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm', 'font-bold');
-    el.classList.remove('text-on-surface-variant', 'font-semibold');
-  }
+          <div class="h-7 w-[1px] bg-outline-variant/50"></div>
+          <div class="flex items-center gap-3 pl-1">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p>
+              <p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p>
+            </div>
+            <img
+              alt="Profile"
+              class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"
+            /><button
+              onclick="document.getElementById('logout-modal').classList.remove('hidden')"
+              class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-error-container text-secondary hover:text-error transition-colors text-xs font-semibold ml-1 cursor-pointer"
+              title="Keluar dari Sistem"
+            >
+              <svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                ></path></svg
+              ><span>Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen">
+        <div class="flex flex-col w-full">
+          <!-- Top Action & Context Banner -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
+            <div>
+              <div class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-tertiary mb-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-tertiary"></span>
+                Direktori Data Pokok Kampus
+              </div>
+              <h1 class="font-headline text-3xl md:text-4xl font-bold tracking-tight text-on-surface">
+                Data Master Perpustakaan &amp; Anggota
+              </h1>
+              <p class="text-sm text-secondary mt-1.5 max-w-2xl leading-relaxed">
+                Manajemen direktori mahasiswa terdaftar, petugas perpustakaan, pengarang, dan penerbit mitra UIN Walisongo yang
+                tersinkronisasi dengan basis data sirkulasi UNSYSAR.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button
+                class="px-4 py-2.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
+                onclick="document.getElementById('card-preview-modal').classList.remove('hidden')"
+              >
+                <span class="material-symbols-outlined text-[18px] text-secondary">badge</span>
+                <span>Cetak Kartu Digital</span>
+              </button>
+              <button
+                class="px-4 py-2.5 rounded-lg bg-secondary-container hover:bg-surface-container-high text-on-secondary-container text-xs font-semibold flex items-center gap-2 transition-all shadow-sm"
+              >
+                <span class="material-symbols-outlined text-[18px]">download</span>
+                <span>Export Data</span>
+              </button>
+              <button
+                class="px-5 py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary text-xs font-bold flex items-center gap-2 transition-all shadow-sm"
+                onclick="document.getElementById('add-student-modal').classList.remove('hidden')"
+              >
+                <span class="material-symbols-outlined text-[18px]">person_add</span>
+                <span>+ Daftarkan Mahasiswa</span>
+              </button>
+            </div>
+          </div>
+          <!-- Metric Badges Summary Strip -->
+          <div class="flex items-center gap-6 sm:gap-10 py-3.5 px-6 rounded-xl bg-surface-container-low shadow-sm mb-6 flex-wrap">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-primary text-[20px]">school</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-xs text-secondary font-medium">Mahasiswa Aktif:</span
+                ><span class="font-headline text-base font-bold text-on-surface">6</span>
+              </div>
+            </div>
+            <div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-tertiary text-[20px]">badge</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-xs text-secondary font-medium">Petugas Sirkulasi:</span
+                ><span class="font-headline text-base font-bold text-on-surface">5</span>
+              </div>
+            </div>
+            <div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary text-[20px]">history_edu</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-xs text-secondary font-medium">Pengarang:</span
+                ><span class="font-headline text-base font-bold text-on-surface">6</span>
+              </div>
+            </div>
+            <div class="hidden sm:block h-4 w-[1px] bg-outline-variant/60"></div>
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-secondary text-[20px]">domain</span>
+              <div class="flex items-baseline gap-1.5">
+                <span class="text-xs text-secondary font-medium">Penerbit:</span
+                ><span class="font-headline text-base font-bold text-on-surface">5</span>
+              </div>
+            </div>
+          </div>
+          <!-- Interactive Entity Segment Tabs -->
+          <div class="flex items-center gap-2 p-1.5 bg-surface-container rounded-xl w-fit mb-6 shadow-sm overflow-x-auto max-w-full">
+            <button
+              class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-bold transition-all bg-surface-container-lowest text-primary shadow-sm flex items-center gap-2 whitespace-nowrap"
+              onclick="switchTab('tab-mahasiswa', this)"
+            >
+              <span class="material-symbols-outlined text-[18px]">school</span>
+              <span>Mahasiswa (6 Anggota)</span>
+            </button>
+            <button
+              class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap"
+              onclick="switchTab('tab-petugas', this)"
+            >
+              <span class="material-symbols-outlined text-[18px]">support_agent</span>
+              <span>Petugas Sirkulasi (5 Akun)</span>
+            </button>
+            <button
+              class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap"
+              onclick="switchTab('tab-pengarang', this)"
+            >
+              <span class="material-symbols-outlined text-[18px]">draw</span>
+              <span>Pengarang (6 Penulis)</span>
+            </button>
+            <button
+              class="entity-tab-btn px-4 py-2 rounded-lg text-xs font-semibold text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-2 whitespace-nowrap"
+              onclick="switchTab('tab-penerbit', this)"
+            >
+              <span class="material-symbols-outlined text-[18px]">corporate_fare</span>
+              <span>Penerbit (5 Penerbit)</span>
+            </button>
+          </div>
+          <!-- TAB CONTENT 1: MAHASISWA (PRIMARY DATA MASTER) -->
+          <div class="entity-tab-content flex flex-col gap-6" id="tab-mahasiswa">
+            <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm flex flex-col gap-5">
+              <!-- Search & Filter Bar -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="relative w-full sm:w-80">
+                  <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]"
+                    >search</span
+                  >
+                  <input
+                    class="w-full pl-10 pr-4 py-2 text-xs rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    id="search-student"
+                    onkeyup="filterStudentTable()"
+                    placeholder="Cari nama mahasiswa, NIM, atau program_studi..."
+                    type="text"
+                  />
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end text-xs text-secondary">
+                  <span class="material-symbols-outlined text-[18px]">tune</span>
+                  <span>Filter Prodi:</span>
+                  <select
+                    class="bg-surface-container-low text-on-surface px-3 py-1.5 rounded-lg text-xs font-medium focus:outline-none focus:ring-1 focus:ring-primary/40"
+                    id="filter-program_studi"
+                    onchange="filterStudentProdi()"
+                  >
+                    <option value="ALL">Semua Program Studi</option>
+                    <option value="Teknik Informatika">Teknik Informatika</option>
+                    <option value="Sistem Informasi">Sistem Informasi</option>
+                    <option value="Manajemen">Manajemen</option>
+                    <option value="Akuntansi">Akuntansi</option>
+                  </select>
+                </div>
+              </div>
+              <!-- Main Responsive Table -->
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs" id="students-table">
+                  <thead>
+                    <tr class="bg-surface-container-low text-secondary uppercase tracking-wider font-semibold text-[11px]">
+                      <th class="py-3 px-4 rounded-l-lg">Mahasiswa &amp; NIM</th>
+                      <th class="py-3 px-4">Program Studi</th>
+                      <th class="py-3 px-4">Kontak</th>
+                      <th class="py-3 px-4">Status</th>
+                      <th class="py-3 px-4">Pinjaman &amp; Denda</th>
+                      <th class="py-3 px-4 text-right rounded-r-lg">Aksi</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y-0 space-y-2">
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2211101234 Budi Santoso"
+                      data-program_studi="Teknik Informatika"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            BS
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Budi Santoso</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2211101234</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Teknik Informatika</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081234567801</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Merdeka No. 12</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">2x Pinjam</p>
+                        <p class="text-[11px] text-error font-medium">Denda: Rp4.000</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Budi Santoso', '2211101234', 'Teknik Informatika', 'Jl. Merdeka No. 12', '081234567801', '2x Pinjam', 'Rp4.000 (Telah Lunas)')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Budi Santoso', '2211101234', 'Teknik Informatika')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2211101235 Siti Nurhaliza"
+                      data-program_studi="Sistem Informasi"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-tertiary/10 text-tertiary flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            SN
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Siti Nurhaliza</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2211101235</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Sistem Informasi</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081234567802</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Kenanga No. 5</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">1x Pinjam</p>
+                        <p class="text-[11px] text-secondary">Denda: Rp0</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Siti Nurhaliza', '2211101235', 'Sistem Informasi', 'Jl. Kenanga No. 5', '081234567802', '1x Pinjam', 'Rp0')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Siti Nurhaliza', '2211101235', 'Sistem Informasi')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2211202101 Ahmad Fauzi"
+                      data-program_studi="Manajemen"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            AF
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Ahmad Fauzi</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2211202101</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Manajemen</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081298765432</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Melati No. 99</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">1x Pinjam</p>
+                        <p class="text-[11px] text-error font-medium">Denda: Rp12.000</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Ahmad Fauzi', '2211202101', 'Manajemen', 'Jl. Melati No. 99', '081298765432', '1x Pinjam', 'Rp12.000 (Denda Telat 6 Hari)')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Ahmad Fauzi', '2211202101', 'Manajemen')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2211303015 Dewi Lestari"
+                      data-program_studi="Akuntansi"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            DL
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Dewi Lestari</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2211303015</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Akuntansi</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081234567804</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Anggrek No. 20</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Sedang Pinjam</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">2x Pinjam</p>
+                        <p class="text-[11px] text-secondary">Buku Aktif: 1 judul</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Dewi Lestari', '2211303015', 'Akuntansi', 'Jl. Anggrek No. 20', '081234567804', '2x Pinjam (1 Aktif Berjalan)', 'Rp0')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Dewi Lestari', '2211303015', 'Akuntansi')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2311101002 Rizky Pratama"
+                      data-program_studi="Teknik Informatika"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            RP
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Rizky Pratama</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2311101002</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Teknik Informatika</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081234567805</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Cendana No. 3</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary/10 text-primary"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-primary"></span>Aktif</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">1x Pinjam</p>
+                        <p class="text-[11px] text-error font-medium">Denda: Rp4.000</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Rizky Pratama', '2311101002', 'Teknik Informatika', 'Jl. Cendana No. 3', '081234567805', '1x Pinjam', 'Rp4.000 (Telah Lunas)')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Rizky Pratama', '2311101002', 'Teknik Informatika')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                    <tr
+                      class="hover:bg-surface-container-low/60 transition-colors student-row"
+                      data-keywords="2311102007 Putri Maharani"
+                      data-program_studi="Sistem Informasi"
+                    >
+                      <td class="py-3 px-4 font-medium text-on-surface">
+                        <div class="flex items-center gap-3">
+                          <div
+                            class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-bold text-xs flex-shrink-0"
+                          >
+                            PM
+                          </div>
+                          <div>
+                            <p class="font-bold text-sm text-on-surface leading-tight">Putri Maharani</p>
+                            <p class="font-mono text-xs text-secondary mt-0.5">2311102007</p>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 text-on-surface"><span class="text-xs font-medium">Sistem Informasi</span></td>
+                      <td class="py-3 px-4">
+                        <p class="text-xs text-on-surface font-medium">081234567806</p>
+                        <p class="text-[11px] text-secondary truncate max-w-[180px]">Jl. Dahlia No. 15</p>
+                      </td>
+                      <td class="py-3 px-4">
+                        <span
+                          class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-tertiary-fixed text-on-tertiary-fixed-variant"
+                          ><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Sedang Pinjam</span
+                        >
+                      </td>
+                      <td class="py-3 px-4">
+                        <p class="font-medium text-xs text-on-surface">1x Pinjam</p>
+                        <p class="text-[11px] text-secondary">Buku Aktif: 1 judul</p>
+                      </td>
+                      <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                          <button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="openStudentDetail('Putri Maharani', '2311102007', 'Sistem Informasi', 'Jl. Dahlia No. 15', '081234567806', '1x Pinjam (Aktif)', 'Rp0')"
+                            title="Detail Profil"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">visibility</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container transition-colors"
+                            onclick="printSingleCard('Putri Maharani', '2311102007', 'Sistem Informasi')"
+                            title="Cetak Kartu"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">badge</span></button
+                          ><button
+                            class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container transition-colors"
+                            title="Ubah Data"
+                          >
+                            <span class="material-symbols-outlined text-[18px]">edit</span>
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <!-- Table Footer Indicator -->
+              <div class="flex items-center justify-between pt-2 text-xs text-secondary">
+                <p>Menampilkan <span class="font-bold text-on-surface">6 data mahasiswa</span> aktif semester ini.</p>
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-primary"></span>
+                  <span>Tersinkron dengan Supabase UIN Walisongo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- TAB CONTENT 2: PETUGAS SIRKULASI -->
+          <div class="entity-tab-content hidden flex flex-col gap-6" id="tab-petugas">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <!-- Petugas 1: Rina -->
+              <div
+                class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              >
+                <div
+                  class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full pointer-events-none transition-transform group-hover:scale-110"
+                ></div>
+                <div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <img
+                      alt="Rina Wulandini"
+                      class="w-12 h-12 rounded-full object-cover shadow-sm"
+                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"
+                    />
+                    <div>
+                      <h2 class="font-headline text-base font-bold text-on-surface">Rina Wulandini</h2>
+                      <span class="inline-block text-[11px] font-mono text-primary font-semibold">@rina.w</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-secondary mb-4">
+                    <div class="flex items-center justify-between">
+                      <span>Peran:</span>
+                      <span class="font-bold text-on-surface">Petugas Sirkulasi Utama</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Akses Sistem:</span>
+                      <span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px]">Super Petugas</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Status Login:</span>
+                      <span class="text-primary font-semibold flex items-center gap-1"
+                        ><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Sesi Aktif</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t-0 flex items-center justify-between">
+                  <span class="text-[11px] text-secondary">NIP: 19940212003</span>
+                  <button
+                    class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors"
+                  >
+                    Kelola Izin
+                  </button>
+                </div>
+              </div>
+              <!-- Petugas 2: Andi -->
+              <div
+                class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              >
+                <div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <div
+                      class="w-12 h-12 rounded-full bg-surface-container-high text-on-surface font-headline font-bold text-base flex items-center justify-center"
+                    >
+                      AS
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-base font-bold text-on-surface">Andi Saputra</h2>
+                      <span class="inline-block text-[11px] font-mono text-secondary font-semibold">@andi.s</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-secondary mb-4">
+                    <div class="flex items-center justify-between">
+                      <span>Peran:</span>
+                      <span class="font-bold text-on-surface">Petugas Inventaris</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Akses Sistem:</span>
+                      <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]"
+                        >Katalog &amp; Stok</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Status:</span>
+                      <span class="text-secondary font-semibold">Offline</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t-0 flex items-center justify-between">
+                  <span class="text-[11px] text-secondary">NIP: 19910515002</span>
+                  <button
+                    class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors"
+                  >
+                    Kelola Izin
+                  </button>
+                </div>
+              </div>
+              <!-- Petugas 3: Maya -->
+              <div
+                class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              >
+                <div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <div
+                      class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-headline font-bold text-base flex items-center justify-center"
+                    >
+                      MS
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-base font-bold text-on-surface">Maya Sari</h2>
+                      <span class="inline-block text-[11px] font-mono text-secondary font-semibold">@maya.s</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-secondary mb-4">
+                    <div class="flex items-center justify-between">
+                      <span>Peran:</span>
+                      <span class="font-bold text-on-surface">Petugas Pengadaan</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Akses Sistem:</span>
+                      <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]"
+                        >Master Mitra</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Status:</span>
+                      <span class="text-secondary font-semibold">Offline</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t-0 flex items-center justify-between">
+                  <span class="text-[11px] text-secondary">NIP: 19950821008</span>
+                  <button
+                    class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors"
+                  >
+                    Kelola Izin
+                  </button>
+                </div>
+              </div>
+              <!-- Petugas 4: Hendra -->
+              <div
+                class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              >
+                <div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <div
+                      class="w-12 h-12 rounded-full bg-primary/15 text-primary font-headline font-bold text-base flex items-center justify-center"
+                    >
+                      HG
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-base font-bold text-on-surface">Hendra Gunawan</h2>
+                      <span class="inline-block text-[11px] font-mono text-secondary font-semibold">@hendra.g</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-secondary mb-4">
+                    <div class="flex items-center justify-between">
+                      <span>Peran:</span>
+                      <span class="font-bold text-on-surface">Petugas Sirkulasi</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Akses Sistem:</span>
+                      <span class="px-2 py-0.5 rounded bg-primary/10 text-primary font-bold text-[10px]">Loket Pinjam</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Status:</span>
+                      <span class="text-secondary font-semibold">Offline</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t-0 flex items-center justify-between">
+                  <span class="text-[11px] text-secondary">NIP: 19930704005</span>
+                  <button
+                    class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors"
+                  >
+                    Kelola Izin
+                  </button>
+                </div>
+              </div>
+              <!-- Petugas 5: Lestari -->
+              <div
+                class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group"
+              >
+                <div>
+                  <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
+                      <span class="material-symbols-outlined text-[24px]">person_add</span>
+                    </div>
+                    <div>
+                      <h2 class="font-headline text-base font-bold text-on-surface">Lestari Handayani</h2>
+                      <span class="inline-block text-[11px] font-mono text-secondary font-semibold">@lestari.h</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1.5 text-xs text-secondary mb-4">
+                    <div class="flex items-center justify-between">
+                      <span>Peran:</span>
+                      <span class="font-bold text-on-surface">Petugas Administrasi</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Akses Sistem:</span>
+                      <span class="px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-bold text-[10px]"
+                        >Arsip &amp; Denda</span
+                      >
+                    </div>
+                    <div class="flex items-center justify-between">
+                      <span>Status:</span>
+                      <span class="text-secondary font-semibold">Offline</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="pt-4 border-t-0 flex items-center justify-between">
+                  <span class="text-[11px] text-secondary">NIP: 19961130009</span>
+                  <button
+                    class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-xs font-semibold text-on-surface transition-colors"
+                  >
+                    Kelola Izin
+                  </button>
+                </div>
+              </div>
+              <!-- Card Tambah Petugas Baru -->
+              <div
+                class="border-2 border-dashed border-outline-variant/60 rounded-2xl p-6 flex flex-col items-center justify-center text-center hover:bg-surface-container-low/40 transition-colors cursor-pointer"
+              >
+                <div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
+                  <span class="material-symbols-outlined text-[24px]">person_add</span>
+                </div>
+                <p class="font-bold text-sm text-on-surface">Tambah Akun Petugas</p>
+                <p class="text-xs text-secondary mt-1">Daftarkan operator loket atau staf inventaris baru</p>
+              </div>
+            </div>
+          </div>
+          <!-- TAB CONTENT 3: PENGARANG BUKU -->
+          <div class="entity-tab-content hidden flex flex-col gap-6" id="tab-pengarang">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <!-- 6 Pengarang Riil -->
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  AK
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Andi Kurniawan</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Pemrograman Web &amp; Basis Data</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 2 Judul</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  SD
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Sinta Dewi</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Algoritma &amp; Struktur Data</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 2 Judul</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  BP
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Bambang Prasetyo</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Jaringan Komputer &amp; Keamanan</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface-variant flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  RP
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Ratna Puspitasari</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Rekayasa Perangkat Lunak</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  AS
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Agus Setiawan</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Kecerdasan Buatan &amp; ML</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
+                </div>
+              </div>
+              <div class="bg-surface-container-lowest p-5 rounded-2xl shadow-sm flex items-center gap-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-tertiary/10 text-tertiary flex items-center justify-center font-headline font-bold text-lg"
+                >
+                  YA
+                </div>
+                <div class="flex-1 min-w-0">
+                  <h3 class="font-bold text-sm text-on-surface truncate">Yuni Astuti</h3>
+                  <p class="text-xs text-secondary">Spesialisasi: Sistem Informasi Manajemen</p>
+                  <span class="inline-block mt-1 text-[11px] font-semibold text-primary">Koleksi: 1 Judul</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- TAB CONTENT 4: PENERBIT MITRA -->
+          <div class="entity-tab-content hidden flex flex-col gap-6" id="tab-penerbit">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <!-- 1. Penerbit Informatika -->
+              <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
+                    <span class="text-xs font-mono text-secondary">ID: PNB-01</span>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Penerbit Informatika</h3>
+                  <p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+                    Bandung, Jawa Barat
+                  </p>
+                  <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
+                    Penyedia utama buku teks informatika, pemrograman, basis data, dan rekayasa piranti lunak.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
+                  <span>Pasokan: 12 Eksemplar</span>
+                  <button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
+                </div>
+              </div>
+              <!-- 2. Erlangga -->
+              <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
+                    <span class="text-xs font-mono text-secondary">ID: PNB-02</span>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Erlangga</h3>
+                  <p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+                    Jakarta Timur, DKI Jakarta
+                  </p>
+                  <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
+                    Penerbit nasional untuk buku ajar perguruan tinggi, matematika diskrit, dan manajemen bisnis.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
+                  <span>Pasokan: 8 Eksemplar</span>
+                  <button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
+                </div>
+              </div>
+              <!-- 3. Gramedia Pustaka Utama -->
+              <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
+                    <span class="text-xs font-mono text-secondary">ID: PNB-03</span>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Gramedia Pustaka Utama</h3>
+                  <p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+                    Jakarta Pusat, DKI Jakarta
+                  </p>
+                  <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
+                    Distributor pustaka ilmiah terapan, riset interdisipliner, serta literatur umum perguruan tinggi.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
+                  <span>Pasokan: 10 Eksemplar</span>
+                  <button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
+                </div>
+              </div>
+              <!-- 4. Andi Offset -->
+              <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
+                    <span class="text-xs font-mono text-secondary">ID: PNB-04</span>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Andi Offset</h3>
+                  <p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+                    Yogyakarta, D.I Yogyakarta
+                  </p>
+                  <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
+                    Spesialis buku teknis komputer praktis, jaringan nirkabel, IoT, dan elektronika dasar.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
+                  <span>Pasokan: 9 Eksemplar</span>
+                  <button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
+                </div>
+              </div>
+              <!-- 5. Salemba Teknika -->
+              <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-md bg-primary/10 text-primary font-bold text-[10px]">Mitra Resmi</span>
+                    <span class="text-xs font-mono text-secondary">ID: PNB-05</span>
+                  </div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Salemba Teknika</h3>
+                  <p class="text-xs text-secondary mt-1 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px] text-tertiary">location_on</span>
+                    Jakarta Selatan, DKI Jakarta
+                  </p>
+                  <p class="text-xs text-on-surface-variant mt-3 leading-relaxed">
+                    Penerbit terkemuka edisi terjemahan internasional untuk sistem digital, manajemen, dan akuntansi.
+                  </p>
+                </div>
+                <div class="pt-4 mt-4 border-t-0 flex items-center justify-between text-xs text-secondary">
+                  <span>Pasokan: 6 Eksemplar</span>
+                  <button class="text-primary font-bold hover:underline">Katalog Mitra →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- MODAL: DAFTAR MAHASISWA BARU -->
+          <div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="add-student-modal">
+            <div
+              class="bg-surface-container-lowest rounded-2xl w-full max-w-lg p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200"
+            >
+              <div class="flex items-center justify-between pb-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]">person_add</span>
+                  </div>
+                  <h2 class="font-headline text-lg font-bold text-on-surface">Daftarkan Mahasiswa Baru</h2>
+                </div>
+                <button
+                  class="text-secondary hover:text-on-surface p-1 rounded-md"
+                  onclick="document.getElementById('add-student-modal').classList.add('hidden')"
+                >
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+              <form class="space-y-3.5 text-xs" onsubmit="handleNewStudentSubmit(event)">
+                <div>
+                  <label class="block font-semibold text-on-surface mb-1">Nomor Induk Mahasiswa (NIM)</label>
+                  <input
+                    class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    placeholder="Contoh: 2411103099"
+                    required=""
+                    type="text"
+                  />
+                </div>
+                <div>
+                  <label class="block font-semibold text-on-surface mb-1">Nama Lengkap Mahasiswa</label>
+                  <input
+                    class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    placeholder="Sesuai Kartu Tanda Mahasiswa"
+                    required=""
+                    type="text"
+                  />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label class="block font-semibold text-on-surface mb-1">Program Studi</label>
+                    <select
+                      class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    >
+                      <option>Teknik Informatika</option>
+                      <option>Sistem Informasi</option>
+                      <option>Manajemen</option>
+                      <option>Akuntansi</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-on-surface mb-1">Nomor WhatsApp / Telp</label>
+                    <input
+                      class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="08xxxxxxxxxx"
+                      required=""
+                      type="tel"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <label class="block font-semibold text-on-surface mb-1">Alamat Domisili Kampus</label>
+                  <textarea
+                    class="w-full px-3.5 py-2 rounded-lg bg-surface-container-low text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    placeholder="Jl. Nama Jalan, No. Rumah, Kelurahan..."
+                    rows="2"
+                  ></textarea>
+                </div>
+                <div class="pt-3 flex items-center justify-end gap-2.5">
+                  <button
+                    class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface font-semibold"
+                    onclick="document.getElementById('add-student-modal').classList.add('hidden')"
+                    type="button"
+                  >
+                    Batal
+                  </button>
+                  <button class="px-5 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-bold shadow-sm" type="submit">
+                    Simpan Data Anggota
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <!-- MODAL: CETAK KARTU DIGITAL ANGGOTA (PREVIEW) -->
+          <div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="card-preview-modal">
+            <div
+              class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200"
+            >
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-base font-bold text-on-surface">Kartu Anggota Perpustakaan Digital</h2>
+                <button
+                  class="text-secondary hover:text-on-surface p-1 rounded-md"
+                  onclick="document.getElementById('card-preview-modal').classList.add('hidden')"
+                >
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+              <!-- Preview Kartu Fisik -->
+              <div
+                class="bg-gradient-to-br from-primary to-[#2a6038] text-on-primary p-6 rounded-2xl shadow-lg relative overflow-hidden flex flex-col justify-between h-52"
+              >
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] tracking-widest uppercase opacity-80 font-bold">UNSYSAR SMART KTM • UIN WALISONGO</p>
+                    <h3 class="font-headline text-base font-bold tracking-tight">Perpustakaan UIN Walisongo</h3>
+                  </div>
+                  <span class="material-symbols-outlined text-[32px] text-tertiary-fixed">menu_book</span>
+                </div>
+                <div class="flex items-end justify-between">
+                  <div>
+                    <p class="font-bold text-base" id="card-modal-name">Budi Santoso</p>
+                    <p class="font-mono text-xs opacity-90" id="card-modal-nim">NIM: 2211101234</p>
+                    <p class="text-[11px] opacity-80" id="card-modal-program_studi">Teknik Informatika</p>
+                  </div>
+                  <div class="p-1.5 bg-white rounded-lg">
+                    <!-- Simulated QR Code -->
+                    <svg class="w-12 h-12 text-[#27314f]" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M2 2h8v8H2V2zm2 2v4h4V4H4zm10-2h8v8h-8V2zm2 2v4h4V4h-4zM2 14h8v8H2v-8zm2 2v4h4v-4H4zm14 2h2v4h-2v-4zm-4-4h2v2h-2v-2zm4 0h4v2h-4v-2zm-4 4h2v4h-2v-4z"
+                      ></path>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-secondary text-center">
+                Gunakan kartu digital ini untuk peminjaman otomatis via scanner RFID/Barcode di loket sirkulasi.
+              </p>
+              <div class="flex items-center justify-end gap-2 pt-2">
+                <button
+                  class="w-full py-2.5 rounded-lg bg-primary hover:bg-primary/90 text-on-primary font-bold text-xs flex items-center justify-center gap-2"
+                  onclick="window.print()"
+                >
+                  <span class="material-symbols-outlined text-[18px]">print</span>
+                  <span>Unduh Format PDF / Cetak Kartu</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- MODAL: DETAIL MAHASISWA & HISTORI -->
+          <div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="detail-modal">
+            <div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4">
+              <div class="flex items-center justify-between pb-2">
+                <h2 class="font-headline text-base font-bold text-on-surface">Detail Data Master Anggota</h2>
+                <button
+                  class="text-secondary hover:text-on-surface p-1"
+                  onclick="document.getElementById('detail-modal').classList.add('hidden')"
+                >
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                <div class="bg-surface-container-low p-3.5 rounded-xl">
+                  <p class="text-[11px] text-secondary">Nama Lengkap</p>
+                  <p class="font-bold text-sm text-on-surface" id="dt-name"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-surface-container-low p-3 rounded-xl">
+                    <p class="text-[11px] text-secondary">NIM</p>
+                    <p class="font-mono font-bold text-on-surface" id="dt-nim"></p>
+                  </div>
+                  <div class="bg-surface-container-low p-3 rounded-xl">
+                    <p class="text-[11px] text-secondary">Program Studi</p>
+                    <p class="font-semibold text-on-surface" id="dt-program_studi"></p>
+                  </div>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded-xl">
+                  <p class="text-[11px] text-secondary">Alamat Rumah / Kost</p>
+                  <p class="font-medium text-on-surface" id="dt-address"></p>
+                </div>
+                <div class="bg-surface-container-low p-3.5 rounded-xl">
+                  <p class="text-[11px] text-secondary">Kontak WhatsApp</p>
+                  <p class="font-medium text-on-surface" id="dt-phone"></p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-surface-container-low p-3 rounded-xl">
+                    <p class="text-[11px] text-secondary">Riwayat Sirkulasi</p>
+                    <p class="font-bold text-primary" id="dt-history"></p>
+                  </div>
+                  <div class="bg-surface-container-low p-3 rounded-xl">
+                    <p class="text-[11px] text-secondary">Status Finansial Denda</p>
+                    <p class="font-bold text-on-surface" id="dt-fines"></p>
+                  </div>
+                </div>
+              </div>
+              <button
+                class="w-full mt-2 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-xs font-semibold text-on-surface"
+                onclick="document.getElementById('detail-modal').classList.add('hidden')"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+          <div class="hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4" id="logout-modal">
+            <div
+              class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-xl flex flex-col gap-4 animate-in fade-in zoom-in duration-200"
+            >
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                      ></path>
+                    </svg>
+                  </div>
+                  <h2 class="font-headline text-lg font-bold text-on-surface">Konfirmasi Logout</h2>
+                </div>
+                <button
+                  class="text-secondary hover:text-on-surface p-1 rounded-md transition-colors"
+                  onclick="document.getElementById('logout-modal').classList.add('hidden')"
+                >
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+              <p class="text-sm text-secondary leading-relaxed">
+                Apakah Anda yakin ingin mengakhiri sesi di UNSYSAR - Perpustakaan UIN Walisongo?
+              </p>
+              <div class="flex items-center justify-end gap-3 pt-2">
+                <button
+                  class="px-4 py-2 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-xs font-semibold transition-colors"
+                  onclick="document.getElementById('logout-modal').classList.add('hidden')"
+                  type="button"
+                >
+                  Batal</button
+                ><button
+                  class="px-4 py-2 rounded-lg bg-error hover:opacity-90 text-on-error text-xs font-bold transition-all shadow-sm flex items-center gap-1.5"
+                  onclick="alert('Anda telah keluar dari UNSYSAR.'); window.location.href='../index.html';"
+                  type="button"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                    ></path></svg
+                  ><span>Ya, Logout</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+          function switchTab(tabId, el) {
+            // Hide all tab contents
+            document.querySelectorAll(".entity-tab-content").forEach((content) => {
+              content.classList.add("hidden");
+            });
+            // Reset all tab button styles
+            document.querySelectorAll(".entity-tab-btn").forEach((btn) => {
+              btn.classList.remove("bg-surface-container-lowest", "text-primary", "shadow-sm", "font-bold");
+              btn.classList.add("text-on-surface-variant", "font-semibold");
+            });
+            // Show active tab
+            const activeTab = document.getElementById(tabId);
+            if (activeTab) {
+              activeTab.classList.remove("hidden");
+            }
+            // Set active button style
+            el.classList.add("bg-surface-container-lowest", "text-primary", "shadow-sm", "font-bold");
+            el.classList.remove("text-on-surface-variant", "font-semibold");
+          }
 
-  function filterStudentTable() {
-    const input = document.getElementById('search-student').value.toLowerCase();
-    const rows = document.querySelectorAll('.student-row');
-    rows.forEach(row => {
-      const keywords = row.getAttribute('data-keywords').toLowerCase();
-      if (keywords.includes(input)) {
-        row.style.display = '';
-      } else {
-        row.style.display = 'none';
-      }
-    });
-  }
+          function filterStudentTable() {
+            const input = document.getElementById("search-student").value.toLowerCase();
+            const rows = document.querySelectorAll(".student-row");
+            rows.forEach((row) => {
+              const keywords = row.getAttribute("data-keywords").toLowerCase();
+              if (keywords.includes(input)) {
+                row.style.display = "";
+              } else {
+                row.style.display = "none";
+              }
+            });
+          }
 
-  function filterStudentProdi() {
-    const selectedProdi = document.getElementById('filter-prodi').value;
-    const rows = document.querySelectorAll('.student-row');
-    rows.forEach(row => {
-      const prodi = row.getAttribute('data-prodi');
-      if (selectedProdi === 'ALL' || prodi === selectedProdi) {
-        row.style.display = '';
-      } else {
-        row.style.display = 'none';
-      }
-    });
-  }
+          function filterStudentProdi() {
+            const selectedProdi = document.getElementById("filter-program_studi").value;
+            const rows = document.querySelectorAll(".student-row");
+            rows.forEach((row) => {
+              const program_studi = row.getAttribute("data-program_studi");
+              if (selectedProdi === "ALL" || program_studi === selectedProdi) {
+                row.style.display = "";
+              } else {
+                row.style.display = "none";
+              }
+            });
+          }
 
-  function printSingleCard(name, nim, prodi) {
-    document.getElementById('card-modal-name').textContent = name;
-    document.getElementById('card-modal-nim').textContent = 'NIM: ' + nim;
-    document.getElementById('card-modal-prodi').textContent = prodi;
-    document.getElementById('card-preview-modal').classList.remove('hidden');
-  }
+          function printSingleCard(name, nim, program_studi) {
+            document.getElementById("card-modal-name").textContent = name;
+            document.getElementById("card-modal-nim").textContent = "NIM: " + nim;
+            document.getElementById("card-modal-program_studi").textContent = program_studi;
+            document.getElementById("card-preview-modal").classList.remove("hidden");
+          }
 
-  function openStudentDetail(name, nim, prodi, address, phone, history, fines) {
-    document.getElementById('dt-name').textContent = name;
-    document.getElementById('dt-nim').textContent = nim;
-    document.getElementById('dt-prodi').textContent = prodi;
-    document.getElementById('dt-address').textContent = address;
-    document.getElementById('dt-phone').textContent = phone;
-    document.getElementById('dt-history').textContent = history;
-    document.getElementById('dt-fines').textContent = fines;
-    document.getElementById('detail-modal').classList.remove('hidden');
-  }
+          function openStudentDetail(name, nim, program_studi, address, phone, history, fines) {
+            document.getElementById("dt-name").textContent = name;
+            document.getElementById("dt-nim").textContent = nim;
+            document.getElementById("dt-program_studi").textContent = program_studi;
+            document.getElementById("dt-address").textContent = address;
+            document.getElementById("dt-phone").textContent = phone;
+            document.getElementById("dt-history").textContent = history;
+            document.getElementById("dt-fines").textContent = fines;
+            document.getElementById("detail-modal").classList.remove("hidden");
+          }
 
-  function handleNewStudentSubmit(e) {
-    e.preventDefault();
-    alert('Gunakan halaman Registrasi agar mahasiswa membuat password sendiri dan akunnya dapat digunakan untuk login.');
-    window.location.href = '../registrasi.html';
-  }
+          function handleNewStudentSubmit(e) {
+            e.preventDefault();
+            alert("Gunakan halaman Registrasi agar mahasiswa membuat password sendiri dan akunnya dapat digunakan untuk login.");
+            window.location.href = "../registrasi.html";
+          }
 
-  async function loadStudentDirectory() {
-    const body = document.querySelector('#students-table tbody');
-    try {
-      const { data, error } = await db.from('mahasiswa')
-        .select('id_mahasiswa,nim,nama,prodi,email,telepon,alamat,status_akun,peminjaman(denda,status_pinjam)')
-        .order('nama');
-      if (error) throw error;
-      body.replaceChildren();
-      data.forEach(student => {
-        const loans = student.peminjaman || [];
-        const fines = loans.reduce((total, loan) => total + Number(loan.denda || 0), 0);
-        const row = body.insertRow();
-        row.className = 'hover:bg-surface-container-low/60 transition-colors student-row';
-        row.dataset.keywords = `${student.nim} ${student.nama}`.toLowerCase();
-        row.dataset.prodi = student.prodi;
-        const identity = row.insertCell();
-        identity.className = 'py-3 px-4 font-medium text-on-surface';
-        const wrapper = document.createElement('div');
-        wrapper.className = 'flex items-center gap-3';
-        const initials = document.createElement('span');
-        initials.className = 'w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs';
-        initials.textContent = student.nama.split(/\\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
-        const details = document.createElement('div');
-        const name = document.createElement('p');
-        name.className = 'font-bold text-sm text-on-surface';
-        name.textContent = student.nama;
-        const nim = document.createElement('p');
-        nim.className = 'font-mono text-xs text-secondary mt-0.5';
-        nim.textContent = student.nim;
-        details.append(name, nim);
-        wrapper.append(initials, details);
-        identity.append(wrapper);
-        [student.prodi, student.telepon || student.email || '-', student.status_akun || 'Aktif', `${loans.length}x Pinjam • Denda Rp${fines.toLocaleString('id-ID')}`].forEach(value => {
-          const cell = row.insertCell();
-          cell.className = 'py-3 px-4 text-xs text-on-surface';
-          cell.textContent = value;
-        });
-        const actions = row.insertCell();
-        actions.className = 'py-3 px-4 text-right';
-        const detailButton = document.createElement('button');
-        detailButton.type = 'button';
-        detailButton.className = 'p-1.5 rounded-lg text-secondary hover:text-primary';
-        detailButton.title = 'Detail Profil';
-        detailButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">visibility</span>';
-        detailButton.addEventListener('click', () => openStudentDetail(student.nama, student.nim, student.prodi, student.alamat || '-', student.telepon || student.email || '-', `${loans.length} transaksi`, `Rp${fines.toLocaleString('id-ID')}`));
-        const cardButton = document.createElement('button');
-        cardButton.type = 'button';
-        cardButton.className = 'p-1.5 rounded-lg text-secondary hover:text-primary';
-        cardButton.title = 'Cetak Kartu';
-        cardButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">badge</span>';
-        cardButton.addEventListener('click', () => printSingleCard(student.nama, student.nim, student.prodi));
-        actions.append(detailButton, cardButton);
-        body.append(row);
-      });
-      const prodiFilter = document.getElementById('filter-prodi');
-      const programs = [...new Set(data.map(student => student.prodi))].sort();
-      prodiFilter.replaceChildren(new Option('Semua Program Studi', 'ALL'));
-      programs.forEach(program => prodiFilter.add(new Option(program, program)));
-    } catch (error) {
-      body.replaceChildren();
-      const row = body.insertRow();
-      const cell = row.insertCell();
-      cell.colSpan = 6;
-      cell.className = 'p-4 text-error';
-      cell.textContent = `Direktori mahasiswa gagal dimuat dari Supabase: ${error.message}`;
-    }
-  }
-  window.addEventListener('load', loadStudentDirectory, { once: true });
-</script></main></div>
+          async function loadStudentDirectory() {
+            const body = document.querySelector("#students-table tbody");
+            try {
+              const { data, error } = await db
+                .from("mahasiswa")
+                .select("nim,nama,program_studi,email,nomor_telepon,alamat,status_akun,peminjaman(denda,status)")
+                .order("nama");
+              if (error) throw error;
+              body.replaceChildren();
+              data.forEach((student) => {
+                const loans = student.peminjaman || [];
+                const fines = loans.reduce((total, loan) => total + Number(loan.denda || 0), 0);
+                const row = body.insertRow();
+                row.className = "hover:bg-surface-container-low/60 transition-colors student-row";
+                row.dataset.keywords = `${student.nim} ${student.nama}`.toLowerCase();
+                row.dataset.program_studi = student.program_studi;
+                const identity = row.insertCell();
+                identity.className = "py-3 px-4 font-medium text-on-surface";
+                const wrapper = document.createElement("div");
+                wrapper.className = "flex items-center gap-3";
+                const initials = document.createElement("span");
+                initials.className = "w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs";
+                initials.textContent = student.nama
+                  .split(/\\s+/)
+                  .slice(0, 2)
+                  .map((part) => part[0])
+                  .join("")
+                  .toUpperCase();
+                const details = document.createElement("div");
+                const name = document.createElement("p");
+                name.className = "font-bold text-sm text-on-surface";
+                name.textContent = student.nama;
+                const nim = document.createElement("p");
+                nim.className = "font-mono text-xs text-secondary mt-0.5";
+                nim.textContent = student.nim;
+                details.append(name, nim);
+                wrapper.append(initials, details);
+                identity.append(wrapper);
+                [
+                  student.program_studi,
+                  student.nomor_telepon || student.email || "-",
+                  student.status_akun || "Aktif",
+                  `${loans.length}x Pinjam • Denda Rp${fines.toLocaleString("id-ID")}`,
+                ].forEach((value) => {
+                  const cell = row.insertCell();
+                  cell.className = "py-3 px-4 text-xs text-on-surface";
+                  cell.textContent = value;
+                });
+                const actions = row.insertCell();
+                actions.className = "py-3 px-4 text-right";
+                const detailButton = document.createElement("button");
+                detailButton.type = "button";
+                detailButton.className = "p-1.5 rounded-lg text-secondary hover:text-primary";
+                detailButton.title = "Detail Profil";
+                detailButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">visibility</span>';
+                detailButton.addEventListener("click", () =>
+                  openStudentDetail(
+                    student.nama,
+                    student.nim,
+                    student.program_studi,
+                    student.alamat || "-",
+                    student.nomor_telepon || student.email || "-",
+                    `${loans.length} transaksi`,
+                    `Rp${fines.toLocaleString("id-ID")}`,
+                  ),
+                );
+                const cardButton = document.createElement("button");
+                cardButton.type = "button";
+                cardButton.className = "p-1.5 rounded-lg text-secondary hover:text-primary";
+                cardButton.title = "Cetak Kartu";
+                cardButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">badge</span>';
+                cardButton.addEventListener("click", () => printSingleCard(student.nama, student.nim, student.program_studi));
+                actions.append(detailButton, cardButton);
+                body.append(row);
+              });
+              const prodiFilter = document.getElementById("filter-program_studi");
+              const programs = [...new Set(data.map((student) => student.program_studi))].sort();
+              prodiFilter.replaceChildren(new Option("Semua Program Studi", "ALL"));
+              programs.forEach((program) => prodiFilter.add(new Option(program, program)));
+            } catch (error) {
+              body.replaceChildren();
+              const row = body.insertRow();
+              const cell = row.insertCell();
+              cell.colSpan = 6;
+              cell.className = "p-4 text-error";
+              cell.textContent = `Direktori mahasiswa gagal dimuat dari Supabase: ${error.message}`;
+            }
+          }
+          window.addEventListener("load", loadStudentDirectory, { once: true });
+        </script>
+      </main>
+    </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/supabase-config.js"></script>
-</body></html>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>

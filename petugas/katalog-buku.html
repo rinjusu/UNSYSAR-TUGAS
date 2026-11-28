@@ -1,814 +1,1360 @@
-<!DOCTYPE html><html lang="id"><head><script>try{if(sessionStorage.getItem('unsysar_role')!=='petugas'){location.replace('../index.html');}}catch(e){}</script><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary":"#008d5a","on-surface":"#27314f","on-primary":"#ffffff","surface":"#f5f7f6","background":"#f5f7f6","on-surface-variant":"#5b6176","surface-container-lowest":"#ffffff","outline-variant":"#d3dad6","on-background":"#27314f","secondary-fixed-dim":"#cdd8d2","surface-container-low":"#f1f4f2","on-secondary-fixed":"#1b2237","tertiary-fixed-dim":"#ecd27a","tertiary-container":"#d9b94a","surface-tint":"#008d5a","outline":"#7a808d","error-container":"#ffdad8","primary-container":"#1fa672","on-error-container":"#690005","secondary-container":"#e3ebe7","surface-bright":"#fafcfb","tertiary-fixed":"#fbe9a6","on-secondary-fixed-variant":"#3b4360","inverse-surface":"#203731","secondary":"#5b6176","on-secondary-container":"#27314f","tertiary":"#8a6a12","surface-container-high":"#e4eae6","on-tertiary-fixed":"#231a00","secondary-fixed":"#e3ebe7","error":"#b83230","surface-container":"#ebf0ed","surface-dim":"#d3dad6","on-primary-fixed-variant":"#006b44","surface-variant":"#e2e8e4","on-primary-container":"#ffffff","on-tertiary-fixed-variant":"#5b4500","primary-fixed":"#d3f0e3","on-tertiary-container":"#4d3a00","on-error":"#ffffff","on-secondary":"#ffffff","surface-container-highest":"#dce3df","on-primary-fixed":"#00311e","on-tertiary":"#ffffff","inverse-on-surface":"#eef3f0","inverse-primary":"#7fd9ae","primary-fixed-dim":"#8fd6b4"},""borderRadius":{"DEFAULT":"0.375rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["DM Sans"],"display":["DM Sans"],"body":["DM Sans"],"label":["DM Sans"]},"fontSize":{}}}}</script><style id="uin-theme">
-/* Tema UIN Walisongo: hijau #008d5a, biru tua #27314f, footer #203731 */
-body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{letter-spacing:-.01em}
-:focus-visible{outline:2px solid #008d5a;outline-offset:2px}
-</style><style id="dark-green-sidebar">aside{background:#064e3b!important;color:#ecfdf5}aside h1,aside .font-headline{color:#f0fdf4!important}aside .text-secondary,aside .text-on-surface-variant{color:#d1fae5!important}aside nav a:not([aria-current="page"]){color:#ecfdf5!important}aside nav a:not([aria-current="page"]):hover{background:rgba(255,255,255,.12)!important;color:#fff!important}aside nav a[aria-current="page"]{background:#fff!important;color:#065f46!important}aside nav a[aria-current="page"] span{color:inherit!important}aside>div:last-child{background:rgba(255,255,255,.1)!important}</style>
-</head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="p-6 flex items-center gap-3.5"><img alt="UNSYSAR Logo" class="h-10 w-10 object-contain flex-shrink-0" src="../assets/logo.png"><div class="flex flex-col"><span class="font-headline font-bold text-base text-on-surface leading-tight tracking-tight">UNSYSAR</span><span class="text-[11px] text-secondary font-medium leading-normal">UPT Perpustakaan UIN Walisongo</span></div></div><div class="px-4 py-2"><p class="px-3 text-[11px] font-bold uppercase tracking-wider text-secondary">Menu Utama</p></div><nav class="flex-1 px-3 space-y-1.5 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span>Dashboard &amp; Ringkasan</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 rounded-lg transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]" data-path="katalog-buku" href="katalog-buku.html"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Katalog &amp; Inventaris</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="sirkulasi" href="sirkulasi.html"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span>Sirkulasi &amp; Peminjaman</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="data-master" href="data-master.html"><span class="material-symbols-outlined text-[22px]">group</span><span>Data Master &amp; Anggota</span></a>
-<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">Supabase API</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="openModal('logoutModal')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-error text-secondary transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
-<!-- Top Banner / Editorial Header -->
-<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 pt-2">
-<div>
-<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold mb-2">
-<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
-<span>UNSYSAR • REPOSITORI PUSTAKA UIN WALISONGO</span>
-</div>
-<h1 class="font-headline text-3xl md:text-4xl font-bold tracking-tight text-on-surface">Katalog &amp; Inventaris Buku</h1>
-<p class="text-sm md:text-base text-secondary mt-1 font-body">Kelola data master pustaka, klasifikasi kategori, penerbit, dan relasi multi-penulis.</p>
-</div>
-<!-- Main Call to Actions -->
-<div class="flex flex-wrap items-center gap-2.5">
-<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:brightness-110 shadow-sm transition-all" onclick="openModal('addBookModal')">
-<span class="material-symbols-outlined text-[19px]">add_circle</span>
-<span>Tambah Buku Baru</span>
-</button>
-<button class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors text-sm font-medium">
-<span class="material-symbols-outlined text-[19px] text-secondary">file_upload</span>
-<span class="hidden sm:inline">Import Excel/MARC</span>
-</button>
-<button class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors text-sm font-medium">
-<span class="material-symbols-outlined text-[19px] text-tertiary">qr_code_scanner</span>
-<span class="hidden sm:inline">Cetak Barcode Label</span>
-</button>
-</div>
-</div>
-<!-- Metric Badges / Category Spark Stats Grid -->
-<div class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 text-xs font-semibold"><button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary whitespace-nowrap shadow-sm">Semua Pustaka (10)</button><button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors">Basis Data (2)</button><button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors">Pemrograman (2)</button><button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors">Jaringan Komputer (2)</button><button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors">Matematika &amp; Stat (2)</button><button type="button" class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors">Bisnis &amp; Manajemen (2)</button></div>
-<!-- Search & Filter Controls Ribbon -->
-<div class="bg-surface-container-low p-4 md:p-5 rounded-2xl shadow-sm mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
-<!-- Search Bar -->
-<div class="relative flex-1">
-<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
-<input class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" id="searchInput" placeholder="Cari buku berdasarkan judul, ISBN, atau nama pengarang..." type="text">
-</div>
-<!-- Dropdown Filters & Stock Segments -->
-<div class="flex flex-wrap items-center gap-3">
-<!-- Kategori Filter -->
-<div class="relative min-w-[170px]">
-<select class="w-full appearance-none pl-3.5 pr-8 py-2.5 bg-surface text-sm text-on-surface rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer" id="kategoriFilter">
-<option value="">Semua Kategori</option>
-<option value="Basis Data">Basis Data</option>
-<option value="Pemrograman">Pemrograman</option>
-<option value="Jaringan Komputer">Jaringan Komputer</option>
-<option value="Matematika &amp; Statistika">Matematika &amp; Statistika</option>
-<option value="Bisnis &amp; Manajemen">Bisnis &amp; Manajemen</option>
-</select>
-<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]">expand_more</span>
-</div>
-<!-- Penerbit Filter -->
-<div class="relative min-w-[170px]">
-<select class="w-full appearance-none pl-3.5 pr-8 py-2.5 bg-surface text-sm text-on-surface rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer" id="penerbitFilter">
-<option value="">Semua Penerbit</option>
-<option value="Informatika">Penerbit Informatika</option>
-<option value="Erlangga">Erlangga</option>
-<option value="Gramedia">Gramedia Pustaka Utama</option>
-<option value="Andi Offset">Andi Offset</option>
-<option value="Salemba Teknika">Salemba Teknika</option>
-</select>
-<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]">expand_more</span>
-</div>
-<!-- Segmented Control for Stock -->
-<div class="inline-flex p-1 bg-surface rounded-xl text-xs font-semibold text-secondary">
-<button class="stock-btn px-3 py-1.5 rounded-lg bg-primary text-on-primary transition-all" onclick="setStockFilter('all', this)" type="button">Semua</button>
-<button class="stock-btn px-3 py-1.5 rounded-lg hover:text-on-surface transition-all" onclick="setStockFilter('available', this)" type="button">Stok &gt; 7</button>
-<button class="stock-btn px-3 py-1.5 rounded-lg hover:text-on-surface transition-all" onclick="setStockFilter('low', this)" type="button">Stok &lt; 7</button>
-</div>
-</div>
-</div>
-<!-- Master Data Table Container -->
-<div class="bg-surface-container-low rounded-2xl p-2 md:p-3 shadow-sm overflow-hidden">
-<div class="overflow-x-auto">
-<table class="w-full text-left text-sm" id="bookCatalogTable">
-<thead>
-<tr class="text-xs uppercase font-semibold text-secondary tracking-wider">
-<th class="px-4 py-3.5 w-12 text-center">#</th>
-<th class="px-4 py-3.5 w-20">Cover</th>
-<th class="px-4 py-3.5">Judul Pustaka</th>
-<th class="px-4 py-3.5">Kategori</th>
-<th class="px-4 py-3.5">Penerbit</th>
-<th class="px-4 py-3.5">Pengarang</th>
-<th class="px-4 py-3.5 text-center">Tahun</th>
-<th class="px-4 py-3.5 text-center">Stok Fisik</th>
-<th class="px-4 py-3.5 text-center">Status</th>
-<th class="px-4 py-3.5 text-right">Aksi</th>
-</tr>
-</thead>
-<tbody class="divide-y-0 space-y-1">
-<!-- Row 1 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Basis Data" data-publisher="Informatika" data-stock="10">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">1</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Basis Data Relasional book, minimal modern academic design with database schema graphics, forest green and warm beige earth tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb0S4ArodFB50VK-r3xym7r8SlP6Ni1T5DsK7_7Yyx-BY39pn1ORJkJ79BskU0OHTqQUY5eG_pfwsseIB3J05S4HML6rnaWQadXbhkgFcwliUL9t4TecqBPCxcibbzZgdki-zpkdrG8DCpife0hwJsSgQYrHSD_IgLMclG_DyYQ4UmHO8QLn-_2spyk-ppSrIfZoQgZb9-NC2e3TzQSwqeA2AQGYIW0dkUsnl2IPQ">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Basis Data Relasional</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">Basis Data</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Andi Kurniawan</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-on-surface">10</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<!-- Spacer Row for Visual Rhythm -->
-<tr class="h-1.5"></tr>
-<!-- Row 2 (Multi-author M:N) -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Basis Data" data-publisher="Informatika" data-stock="8">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">2</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Konsep dan Implementasi Basis Data book, elegant minimalist layout, deep sage green tones and warm cream typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOhDyNOP5e8HEmsLTThI-JF6mIS1Ck8-ec9DeZY8CeuExXyBhTaob51PC5MyjaXyATPxnW0AjaULCN1dB1-hzCqocTt0g4xO0sVn8FZeX2Ys5igcXBy5WOp2Ns0bzqb0QC_Q-AoGJM37FImpcQCLyAmdN-bQUmyvdnvhwnTpOyA7lQFb_iuky5iuPrVLHXPHcrU0w2k5CZMbbnJxLPS7hiFcr1FEAFRXaCWXvFHjw">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Konsep dan Implementasi Basis Data</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">Basis Data</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
-<td class="px-4 py-3.5">
-<div class="flex flex-wrap gap-1">
-<span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container">Andi Kurniawan</span>
-<span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container">Sinta Dewi</span>
-</div>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2020</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-on-surface">8</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 3 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Pemrograman" data-publisher="Informatika" data-stock="12">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">3</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Pemrograman Web dengan PHP dan MySQL book, web technology symbols, soft organic warm tones, clean typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq_UtB3vX0K1fbR8KLpeLcnBoF_8Aw_0Ur2WIsCChI6-ORhC9zTpO6xK2LDRjCLaBrL9oA8VzC7zBUCDI87j9dHPoFHQYTntQMLS07rH69MXOZR0GWJHojJyQ4yDIJEEBtFJHy1VpkcXXnrWLZ-KFYVWsKGIqCsvz2MPEvPlL_x08Km3rOd7Y4DJAHy5VjzXh7NJXJqXCTEncOjky1jS21ufI1gqZqQyHe1YPE_do">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Pemrograman Web dengan PHP dan MySQL</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">Pemrograman</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Sinta Dewi</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2019</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-on-surface">12</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"><span class="w-1.5 h-1.5 rounded-full bg-white"></span>11/12 Tersedia</span></td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 4 (Stok Tipis) -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Pemrograman" data-publisher="Andi Offset" data-stock="6">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">4</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Algoritma dan Pemrograman dalam Bahasa C textbook, editorial aesthetic with abstract flowcharts and earthy green palette" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPCe2xxiQ1QIlmmlmSosaOXe_OPG5U_T4MNxIE-CMlWDEabS3-ei8GlQDl3XVFZ6TrHoNygBUrPMH2HeNYBRgx7M4LHULHDziqFK7kBYc5f5_-9pJIfCvVfIvtcVs4ImVwz3Ja4qValCZDq-17kWM_jwi4SF8klXxf4eNeyFTEtm352RT7dKIsUlbUb7bJQS-387KvxdM1Yi7sc-HMLQ35Rm9MoUrOp6-0tu7Tz4Y">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Algoritma dan Pemrograman dalam Bahasa C</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">Pemrograman</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Andi Offset</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Bambang Prasetyo</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2017</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-tertiary">6</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 5 (Stok Kritis) -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Jaringan Komputer" data-publisher="Salemba Teknika" data-stock="3">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">5</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Jaringan Komputer book, network nodes diagram with warm vintage tones, clean title font, professional library book look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVJdQoZs_SaR34WNeiwxeen9HrEcGASQpF7arGpLjv-_5zUaqp3OthpRvej6q3lWqdXm9edlpDlfIlyM2v_IWBOrL7XhZcENT99UfL4TCOVxCPbfd4eq_MvWQZiIPcrN7ndbxg1E83Kgug2cFg8Sb2s2KR0qcdNyUOKUKtMgAFRWAT4NAy1ELBlCGWovN0yaeCVjYZf4zkxv7cjtc7pkZ8OoGQiTCatpRFOSexZbA">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Jaringan Komputer</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface">Jaringan</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Salemba Teknika</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Agus Setiawan</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2016</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-error">3</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container text-on-error-container">
-<span class="w-1.5 h-1.5 rounded-full bg-error"></span>Stok Kritis
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 6 (Multi-author M:N) -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Jaringan Komputer" data-publisher="Salemba Teknika" data-stock="4">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">6</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Sistem Operasi Modern book, conceptual CPU and kernel structure illustration, earthy botanical colors, elegant serif typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtmtSBxIjqu1Jx0rPYFEvwgOB86I2xfqLQr0wPTe3KGgGTsy9JFm38WTXgbUC_lQ2mfC2lBsEj15NUzy63r25xshSlxRvYI_5lxwqvkZVDHFdg7EWbyasNbKkioetFxAx1WWbINcS_8ELFPZinh0AQKunDIqpAMHnbdxveCtOU13HonrqUdSE8P56wP5O7wTSkJtL2UD_z9rRjXpzBbSGvbnQV_qZDAgmVN2QN5og">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Sistem Operasi Modern</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface">Jaringan</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Salemba Teknika</td>
-<td class="px-4 py-3.5">
-<div class="flex flex-wrap gap-1">
-<span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container">Agus Setiawan</span>
-<span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container">Bambang Prasetyo</span>
-</div>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-tertiary">4</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 7 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Matematika &amp; Statistika" data-publisher="Erlangga" data-stock="7">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">7</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Matematika Diskrit university textbook, elegant graph theory and geometric patterns, warm cream background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEkt7BWWDnXlnOjUvYLBf4X_GqZuUloli5vkhq7VYHwFumDxp4_12yE6cAFSHEMtS4noil3D_oZ_f7_8WaPSExmXwRclJ49gdyAJcycKKlQthM1joVObKhJAt05fI8TgcbKKdKamXM6JcH196Laca6aayt7IGme15hrM1XpFSdZHoZBY9d0IPjhHPiGXWuCqzfMYjrw_UxM6nHSbSrbL35lT747KDjFiirvlzXDFE">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Matematika Diskrit</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">Matematika &amp; Stat</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Erlangga</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Yuni Astuti</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2019</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-on-surface">7</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 8 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Matematika &amp; Statistika" data-publisher="Erlangga" data-stock="6">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">8</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Statistika untuk Bisnis book, business chart line art and normal curve in warm muted terracotta and olive colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAru7XRoiy9PZayoQ1P7oJCayMyR9QTmkhrvdERskv3-nP23R2yXcN1a9jwLKYHlpMevpcdXqamKEgY38nWm6x92Iv4D7-Og3cMy-TR9Bvcx5bxVNVz1wpfhzNMHSztZW-OMhSmVY1OIa4b3wxD3ZIk4zVMKzYgpaDalwkyTnNaCQ-wEBavel1CoJ183r_TFvTDPOp7RB31YQqOEIz615njZFEyjZWRc8UrQi_Z2VA">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Statistika untuk Bisnis</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed">Matematika &amp; Stat</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Erlangga</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Yuni Astuti</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2020</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-tertiary">6</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 9 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Bisnis &amp; Manajemen" data-publisher="Gramedia" data-stock="9">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">9</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Pengantar Manajemen book, refined leadership concept with warm earthy tones, clean aesthetic, academic typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQN3Dd8EWYkowdV10x-8WcLj0HHpCAPbgDwrHFXmQpmcI5Dn_0h2Wn03PYdYYciXErEcg6ZXaKDf2M9DxrPI1IjjM9Yvn8xzv1Fuw6I0bxGXiWlZUpSU5JX2lVRLRzOnNeHucIjtyUKl4X5JTtIKrV1C7Hq-pIw8z7kDNHoA6r18bunLt02EOrtvppb_SFQu_RN-gTd_78aNJjE0vbpsIRkEFa3GyOCc-KlyTf7XU">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Pengantar Manajemen</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">Bisnis &amp; Manajemen</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Gramedia</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Ratna Puspitasari</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-on-surface">9</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary">
-<span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-<tr class="h-1.5"></tr>
-<!-- Row 10 -->
-<tr class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group" data-category="Bisnis &amp; Manajemen" data-publisher="Gramedia" data-stock="5">
-<td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">10</td>
-<td class="px-4 py-3.5">
-<div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
-<img class="w-full h-full object-cover" data-alt="Cover of Sistem Informasi Manajemen book, harmonious integration of business strategy and IT, warm sage green cover with gold accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACEEiqWHgWuCHQdPTfN_8O2_eWI2jxn-Q4W71yLyIGzcRFtLUijHHYyiiiEUHiIHFglXHQykQM8KOp_cPC-bYDEAOpMqQATdXXnS-u9W65Z1VdiHEJVZXd8WZwqxWbreUWfl1NLjC6XTlnxEw2fgCOD9DVbV0xsZZxE0U0j7y8jI-odlqnylxyA1MiseufCdMPHenva8-ixw9DRbjIHhWcciP1sB7_ef5vEzZWXFo">
-</div>
-</td>
-<td class="px-4 py-3.5"><p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">Sistem Informasi Manajemen</p></td>
-<td class="px-4 py-3.5">
-<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed">Bisnis &amp; Manajemen</span>
-</td>
-<td class="px-4 py-3.5 text-on-surface font-medium">Gramedia</td>
-<td class="px-4 py-3.5">
-<span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface">Ratna Puspitasari</span>
-</td>
-<td class="px-4 py-3.5 text-center font-medium text-secondary">2021</td>
-<td class="px-4 py-3.5 text-center">
-<span class="font-bold text-base text-tertiary">5</span>
-<span class="text-[11px] block text-secondary">Eks</span>
-</td>
-<td class="px-4 py-3.5 text-center">
-<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed">
-<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
-              </span>
-</td>
-<td class="px-4 py-3.5 text-right rounded-r-xl">
-<div class="inline-flex items-center gap-1">
-<button class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors" title="Detail Buku">
-<span class="material-symbols-outlined text-[19px]">visibility</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors" title="Sunting Buku">
-<span class="material-symbols-outlined text-[19px]">edit</span>
-</button>
-<button class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors" title="Hapus Data">
-<span class="material-symbols-outlined text-[19px]">delete</span>
-</button>
-</div>
-</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Table Footer / Pagination & Summary Stats -->
-<div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-4 mt-2 bg-surface rounded-xl">
-<div class="flex items-center gap-2 text-xs text-secondary font-medium">
-<span>Menampilkan <strong class="text-on-surface" id="visibleCount">10</strong> dari <strong class="text-on-surface">10</strong> buku terdaftar</span>
-<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
-<span>5 Kategori Aktif</span>
-<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
-<span>5 Mitra Penerbit</span>
-</div>
-<!-- Pagination Buttons -->
-<div class="inline-flex items-center gap-1.5">
-<button class="p-2 rounded-lg bg-surface-container-high text-secondary hover:text-on-surface transition-colors disabled:opacity-40" disabled="">
-<span class="material-symbols-outlined text-[18px]">chevron_left</span>
-</button>
-<span class="px-3 py-1 rounded-lg bg-primary text-on-primary text-xs font-bold">1</span>
-<button class="p-2 rounded-lg bg-surface-container-high text-secondary hover:text-on-surface transition-colors disabled:opacity-40" disabled="">
-<span class="material-symbols-outlined text-[18px]">chevron_right</span>
-</button>
-</div>
-</div>
-</div>
-<!-- Bottom Bento: Relational Structure Overview & Data Health -->
-
-<!-- Modal: Tambah Buku Baru (Accessible & Clean) -->
-<div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="addBookModal">
-<div class="bg-surface rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-xl max-h-[921px] overflow-y-auto">
-<div class="flex items-center justify-between pb-4">
-<div>
-<h3 class="font-headline text-xl font-bold text-on-surface">Tambah Pustaka Baru</h3>
-<p class="text-xs text-secondary mt-0.5">Formulir pendaftaran katalog buku dan relasi pengarang</p>
-</div>
-<button class="p-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors" onclick="closeModal('addBookModal')">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<form class="space-y-4 pt-3" onsubmit="handleFormSubmit(event)">
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Judul Buku Lengkap</label>
-<input class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Contoh: Rekayasa Perangkat Lunak Terapan" required="" type="text">
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Nomor ISBN</label>
-<input class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm font-mono text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="978-602-xxx-xxx-x" required="" type="text">
-</div>
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Tahun Terbit</label>
-<input class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" max="2026" min="1990" type="number" value="2023">
-</div>
-</div>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Kategori Pustaka</label>
-<select class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40">
-<option>Basis Data</option>
-<option>Pemrograman</option>
-<option>Jaringan Komputer</option>
-<option>Matematika &amp; Statistika</option>
-<option>Bisnis &amp; Manajemen</option>
-</select>
-</div>
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Penerbit</label>
-<select class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40">
-<option>Informatika</option>
-<option>Erlangga</option>
-<option>Gramedia Pustaka Utama</option>
-<option>Andi Offset</option>
-<option>Salemba Teknika</option>
-</select>
-</div>
-</div>
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Pilih Pengarang (Bisa Multi-Penulis M:N)</label>
-<div class="grid grid-cols-2 gap-2 bg-surface-container-low p-3 rounded-xl text-xs">
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Andi Kurniawan</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Sinta Dewi</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Bambang Prasetyo</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Agus Setiawan</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Yuni Astuti</span>
-</label>
-<label class="flex items-center gap-2 cursor-pointer">
-<input class="accent-primary rounded" type="checkbox">
-<span>Ratna Puspitasari</span>
-</label>
-</div>
-</div>
-<div class="grid grid-cols-2 gap-4">
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Jumlah Stok Fisik</label>
-<input class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" min="1" type="number" value="10">
-</div>
-<div>
-<label class="block text-xs font-semibold text-on-surface mb-1.5">Lokasi Rak Penataan</label>
-<input class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40" placeholder="Contoh: Rak B-08" type="text">
-</div>
-</div>
-<div class="flex items-center justify-end gap-3 pt-4">
-<button class="px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-medium text-sm hover:bg-surface-container-highest transition-colors" onclick="closeModal('addBookModal')" type="button">
-            Batal
+<!doctype html>
+<html lang="id">
+  <head>
+    <script>
+      try {
+        if (sessionStorage.getItem("unsysar_role") !== "petugas") {
+          location.replace("../index.html");
+        }
+      } catch (e) {}
+    </script>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="../js/tailwind-config.js"></script>
+    <link href="../css/theme.css" rel="stylesheet" />
+  </head>
+  <body class="bg-background font-body text-on-surface antialiased min-h-screen">
+    <aside id="app-sidebar" data-active="katalog-buku"></aside>
+    <div class="pl-72">
+      <header
+        class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"
+      >
+        <div class="flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span
+            ><input
+              class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+              placeholder="Cari buku, NIM, transaksi sirkulasi..."
+              type="text"
+            />
+          </div>
+        </div>
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant">
+            <span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span>
+          </div>
+          <button
+            class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"
+          >
+            <span class="material-symbols-outlined text-[22px]">notifications</span
+            ><span
+              class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center"
+              >3</span
+            >
           </button>
-<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:brightness-110 shadow-sm transition-all" type="submit">
-            Simpan Buku Baru
-          </button>
-</div>
-</form>
-</div>
-</div><div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="logoutModal"><div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl border border-outline-variant/50"><div class="flex items-center gap-3.5 mb-4"><div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-error flex-shrink-0"><span class="material-symbols-outlined text-[22px]">logout</span></div><div><h3 class="font-headline text-lg font-bold text-on-surface">Konfirmasi Logout</h3><p class="text-xs text-secondary">Sesi Petugas Perpustakaan</p></div></div><p class="text-sm text-on-surface-variant mb-6 leading-normal">Apakah Anda yakin ingin keluar dari sistem UNSYSAR - Perpustakaan UIN Walisongo?</p><div class="flex items-center justify-end gap-3"><button class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface font-medium text-xs hover:bg-surface-container-highest transition-colors cursor-pointer" onclick="closeModal('logoutModal')" type="button">Batal</button><button class="px-4 py-2 rounded-xl bg-error text-on-error font-semibold text-xs hover:brightness-110 shadow-sm transition-all cursor-pointer" onclick="closeModal('logoutModal'); alert('Anda berhasil keluar dari sistem.'); window.location.href='../index.html';" type="button">Ya, Logout</button></div></div></div>
-</div>
-<script>
-  let activeStockFilter = 'all';
+          <div class="h-7 w-[1px] bg-outline-variant/50"></div>
+          <div class="flex items-center gap-3 pl-1">
+            <div class="text-right hidden sm:block">
+              <p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p>
+              <p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p>
+            </div>
+            <img
+              alt="Profile"
+              class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"
+            /><button
+              onclick="openModal('logoutModal')"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-error text-secondary transition-colors text-xs font-semibold ml-1 cursor-pointer"
+              title="Keluar dari Sistem"
+            >
+              <span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen">
+        <div class="flex flex-col w-full">
+          <!-- Top Banner / Editorial Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 pt-2">
+            <div>
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold mb-2"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                <span>UNSYSAR • REPOSITORI PUSTAKA UIN WALISONGO</span>
+              </div>
+              <h1 class="font-headline text-3xl md:text-4xl font-bold tracking-tight text-on-surface">Katalog &amp; Inventaris Buku</h1>
+              <p class="text-sm md:text-base text-secondary mt-1 font-body">
+                Kelola data master pustaka, klasifikasi kategori, penerbit, dan relasi multi-penulis.
+              </p>
+            </div>
+            <!-- Main Call to Actions -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:brightness-110 shadow-sm transition-all"
+                onclick="openModal('addBookModal')"
+              >
+                <span class="material-symbols-outlined text-[19px]">add_circle</span>
+                <span>Tambah Buku Baru</span>
+              </button>
+              <button
+                class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors text-sm font-medium"
+              >
+                <span class="material-symbols-outlined text-[19px] text-secondary">file_upload</span>
+                <span class="hidden sm:inline">Import Excel/MARC</span>
+              </button>
+              <button
+                class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface-container-high text-on-surface hover:bg-surface-container-highest transition-colors text-sm font-medium"
+              >
+                <span class="material-symbols-outlined text-[19px] text-tertiary">qr_code_scanner</span>
+                <span class="hidden sm:inline">Cetak Barcode Label</span>
+              </button>
+            </div>
+          </div>
+          <!-- Metric Badges / Category Spark Stats Grid -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 text-xs font-semibold">
+            <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary whitespace-nowrap shadow-sm">
+              Semua Pustaka (10)</button
+            ><button
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors"
+            >
+              Basis Data (2)</button
+            ><button
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors"
+            >
+              Pemrograman (2)</button
+            ><button
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors"
+            >
+              Jaringan Komputer (2)</button
+            ><button
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors"
+            >
+              Matematika &amp; Stat (2)</button
+            ><button
+              type="button"
+              class="px-3.5 py-1.5 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface whitespace-nowrap transition-colors"
+            >
+              Bisnis &amp; Manajemen (2)
+            </button>
+          </div>
+          <!-- Search & Filter Controls Ribbon -->
+          <div
+            class="bg-surface-container-low p-4 md:p-5 rounded-2xl shadow-sm mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4"
+          >
+            <!-- Search Bar -->
+            <div class="relative flex-1">
+              <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-secondary text-[20px]">search</span>
+              <input
+                class="w-full pl-11 pr-4 py-2.5 rounded-xl bg-surface text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all"
+                id="searchInput"
+                placeholder="Cari buku berdasarkan judul, ISBN, atau nama pengarang..."
+                type="text"
+              />
+            </div>
+            <!-- Dropdown Filters & Stock Segments -->
+            <div class="flex flex-wrap items-center gap-3">
+              <!-- Kategori Filter -->
+              <div class="relative min-w-[170px]">
+                <select
+                  class="w-full appearance-none pl-3.5 pr-8 py-2.5 bg-surface text-sm text-on-surface rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+                  id="kategoriFilter"
+                >
+                  <option value="">Semua Kategori</option>
+                  <option value="Basis Data">Basis Data</option>
+                  <option value="Pemrograman">Pemrograman</option>
+                  <option value="Jaringan Komputer">Jaringan Komputer</option>
+                  <option value="Matematika &amp; Statistika">Matematika &amp; Statistika</option>
+                  <option value="Bisnis &amp; Manajemen">Bisnis &amp; Manajemen</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]"
+                  >expand_more</span
+                >
+              </div>
+              <!-- Penerbit Filter -->
+              <div class="relative min-w-[170px]">
+                <select
+                  class="w-full appearance-none pl-3.5 pr-8 py-2.5 bg-surface text-sm text-on-surface rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
+                  id="penerbitFilter"
+                >
+                  <option value="">Semua Penerbit</option>
+                  <option value="Informatika">Penerbit Informatika</option>
+                  <option value="Erlangga">Erlangga</option>
+                  <option value="Gramedia">Gramedia Pustaka Utama</option>
+                  <option value="Andi Offset">Andi Offset</option>
+                  <option value="Salemba Teknika">Salemba Teknika</option>
+                </select>
+                <span
+                  class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-secondary text-[18px]"
+                  >expand_more</span
+                >
+              </div>
+              <!-- Segmented Control for Stock -->
+              <div class="inline-flex p-1 bg-surface rounded-xl text-xs font-semibold text-secondary">
+                <button
+                  class="stock-btn px-3 py-1.5 rounded-lg bg-primary text-on-primary transition-all"
+                  onclick="setStockFilter('all', this)"
+                  type="button"
+                >
+                  Semua
+                </button>
+                <button
+                  class="stock-btn px-3 py-1.5 rounded-lg hover:text-on-surface transition-all"
+                  onclick="setStockFilter('available', this)"
+                  type="button"
+                >
+                  Stok &gt; 7
+                </button>
+                <button
+                  class="stock-btn px-3 py-1.5 rounded-lg hover:text-on-surface transition-all"
+                  onclick="setStockFilter('low', this)"
+                  type="button"
+                >
+                  Stok &lt; 7
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Master Data Table Container -->
+          <div class="bg-surface-container-low rounded-2xl p-2 md:p-3 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm" id="bookCatalogTable">
+                <thead>
+                  <tr class="text-xs uppercase font-semibold text-secondary tracking-wider">
+                    <th class="px-4 py-3.5 w-12 text-center">#</th>
+                    <th class="px-4 py-3.5 w-20">Cover</th>
+                    <th class="px-4 py-3.5">Judul Pustaka</th>
+                    <th class="px-4 py-3.5">Kategori</th>
+                    <th class="px-4 py-3.5">Penerbit</th>
+                    <th class="px-4 py-3.5">Pengarang</th>
+                    <th class="px-4 py-3.5 text-center">Tahun</th>
+                    <th class="px-4 py-3.5 text-center">Stok Fisik</th>
+                    <th class="px-4 py-3.5 text-center">Status</th>
+                    <th class="px-4 py-3.5 text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y-0 space-y-1">
+                  <!-- Row 1 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Basis Data"
+                    data-publisher="Informatika"
+                    data-stock="10"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">1</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Basis Data Relasional book, minimal modern academic design with database schema graphics, forest green and warm beige earth tones"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb0S4ArodFB50VK-r3xym7r8SlP6Ni1T5DsK7_7Yyx-BY39pn1ORJkJ79BskU0OHTqQUY5eG_pfwsseIB3J05S4HML6rnaWQadXbhkgFcwliUL9t4TecqBPCxcibbzZgdki-zpkdrG8DCpife0hwJsSgQYrHSD_IgLMclG_DyYQ4UmHO8QLn-_2spyk-ppSrIfZoQgZb9-NC2e3TzQSwqeA2AQGYIW0dkUsnl2IPQ"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Basis Data Relasional
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed"
+                        >Basis Data</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Andi Kurniawan</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-on-surface">10</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <!-- Spacer Row for Visual Rhythm -->
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 2 (Multi-author M:N) -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Basis Data"
+                    data-publisher="Informatika"
+                    data-stock="8"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">2</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Konsep dan Implementasi Basis Data book, elegant minimalist layout, deep sage green tones and warm cream typography"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOhDyNOP5e8HEmsLTThI-JF6mIS1Ck8-ec9DeZY8CeuExXyBhTaob51PC5MyjaXyATPxnW0AjaULCN1dB1-hzCqocTt0g4xO0sVn8FZeX2Ys5igcXBy5WOp2Ns0bzqb0QC_Q-AoGJM37FImpcQCLyAmdN-bQUmyvdnvhwnTpOyA7lQFb_iuky5iuPrVLHXPHcrU0w2k5CZMbbnJxLPS7hiFcr1FEAFRXaCWXvFHjw"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Konsep dan Implementasi Basis Data
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed"
+                        >Basis Data</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
+                    <td class="px-4 py-3.5">
+                      <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container"
+                          >Andi Kurniawan</span
+                        >
+                        <span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container"
+                          >Sinta Dewi</span
+                        >
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2020</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-on-surface">8</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 3 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Pemrograman"
+                    data-publisher="Informatika"
+                    data-stock="12"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">3</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Pemrograman Web dengan PHP dan MySQL book, web technology symbols, soft organic warm tones, clean typography"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCq_UtB3vX0K1fbR8KLpeLcnBoF_8Aw_0Ur2WIsCChI6-ORhC9zTpO6xK2LDRjCLaBrL9oA8VzC7zBUCDI87j9dHPoFHQYTntQMLS07rH69MXOZR0GWJHojJyQ4yDIJEEBtFJHy1VpkcXXnrWLZ-KFYVWsKGIqCsvz2MPEvPlL_x08Km3rOd7Y4DJAHy5VjzXh7NJXJqXCTEncOjky1jS21ufI1gqZqQyHe1YPE_do"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Pemrograman Web dengan PHP dan MySQL
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed"
+                        >Pemrograman</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Informatika</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Sinta Dewi</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2019</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-on-surface">12</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"
+                        ><span class="w-1.5 h-1.5 rounded-full bg-white"></span>11/12 Tersedia</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 4 (Stok Tipis) -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Pemrograman"
+                    data-publisher="Andi Offset"
+                    data-stock="6"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">4</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Algoritma dan Pemrograman dalam Bahasa C textbook, editorial aesthetic with abstract flowcharts and earthy green palette"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPCe2xxiQ1QIlmmlmSosaOXe_OPG5U_T4MNxIE-CMlWDEabS3-ei8GlQDl3XVFZ6TrHoNygBUrPMH2HeNYBRgx7M4LHULHDziqFK7kBYc5f5_-9pJIfCvVfIvtcVs4ImVwz3Ja4qValCZDq-17kWM_jwi4SF8klXxf4eNeyFTEtm352RT7dKIsUlbUb7bJQS-387KvxdM1Yi7sc-HMLQ35Rm9MoUrOp6-0tu7Tz4Y"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Algoritma dan Pemrograman dalam Bahasa C
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed"
+                        >Pemrograman</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Andi Offset</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Bambang Prasetyo</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2017</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-tertiary">6</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 5 (Stok Kritis) -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Jaringan Komputer"
+                    data-publisher="Salemba Teknika"
+                    data-stock="3"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">5</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Jaringan Komputer book, network nodes diagram with warm vintage tones, clean title font, professional library book look"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVJdQoZs_SaR34WNeiwxeen9HrEcGASQpF7arGpLjv-_5zUaqp3OthpRvej6q3lWqdXm9edlpDlfIlyM2v_IWBOrL7XhZcENT99UfL4TCOVxCPbfd4eq_MvWQZiIPcrN7ndbxg1E83Kgug2cFg8Sb2s2KR0qcdNyUOKUKtMgAFRWAT4NAy1ELBlCGWovN0yaeCVjYZf4zkxv7cjtc7pkZ8OoGQiTCatpRFOSexZbA"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Jaringan Komputer
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface"
+                        >Jaringan</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Salemba Teknika</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Agus Setiawan</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2016</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-error">3</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-error-container text-on-error-container"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span>Stok Kritis
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 6 (Multi-author M:N) -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Jaringan Komputer"
+                    data-publisher="Salemba Teknika"
+                    data-stock="4"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">6</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Sistem Operasi Modern book, conceptual CPU and kernel structure illustration, earthy botanical colors, elegant serif typography"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtmtSBxIjqu1Jx0rPYFEvwgOB86I2xfqLQr0wPTe3KGgGTsy9JFm38WTXgbUC_lQ2mfC2lBsEj15NUzy63r25xshSlxRvYI_5lxwqvkZVDHFdg7EWbyasNbKkioetFxAx1WWbINcS_8ELFPZinh0AQKunDIqpAMHnbdxveCtOU13HonrqUdSE8P56wP5O7wTSkJtL2UD_z9rRjXpzBbSGvbnQV_qZDAgmVN2QN5og"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Sistem Operasi Modern
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-variant text-on-surface"
+                        >Jaringan</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Salemba Teknika</td>
+                    <td class="px-4 py-3.5">
+                      <div class="flex flex-wrap gap-1">
+                        <span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container"
+                          >Agus Setiawan</span
+                        >
+                        <span class="px-2 py-0.5 rounded-md bg-secondary-container text-[11px] font-medium text-on-secondary-container"
+                          >Bambang Prasetyo</span
+                        >
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-tertiary">4</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 7 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Matematika &amp; Statistika"
+                    data-publisher="Erlangga"
+                    data-stock="7"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">7</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Matematika Diskrit university textbook, elegant graph theory and geometric patterns, warm cream background"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEkt7BWWDnXlnOjUvYLBf4X_GqZuUloli5vkhq7VYHwFumDxp4_12yE6cAFSHEMtS4noil3D_oZ_f7_8WaPSExmXwRclJ49gdyAJcycKKlQthM1joVObKhJAt05fI8TgcbKKdKamXM6JcH196Laca6aayt7IGme15hrM1XpFSdZHoZBY9d0IPjhHPiGXWuCqzfMYjrw_UxM6nHSbSrbL35lT747KDjFiirvlzXDFE"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Matematika Diskrit
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"
+                        >Matematika &amp; Stat</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Erlangga</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Yuni Astuti</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2019</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-on-surface">7</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 8 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Matematika &amp; Statistika"
+                    data-publisher="Erlangga"
+                    data-stock="6"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">8</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Statistika untuk Bisnis book, business chart line art and normal curve in warm muted terracotta and olive colors"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAru7XRoiy9PZayoQ1P7oJCayMyR9QTmkhrvdERskv3-nP23R2yXcN1a9jwLKYHlpMevpcdXqamKEgY38nWm6x92Iv4D7-Og3cMy-TR9Bvcx5bxVNVz1wpfhzNMHSztZW-OMhSmVY1OIa4b3wxD3ZIk4zVMKzYgpaDalwkyTnNaCQ-wEBavel1CoJ183r_TFvTDPOp7RB31YQqOEIz615njZFEyjZWRc8UrQi_Z2VA"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Statistika untuk Bisnis
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-fixed text-on-secondary-fixed"
+                        >Matematika &amp; Stat</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Erlangga</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Yuni Astuti</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2020</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-tertiary">6</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 9 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Bisnis &amp; Manajemen"
+                    data-publisher="Gramedia"
+                    data-stock="9"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">9</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Pengantar Manajemen book, refined leadership concept with warm earthy tones, clean aesthetic, academic typography"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQN3Dd8EWYkowdV10x-8WcLj0HHpCAPbgDwrHFXmQpmcI5Dn_0h2Wn03PYdYYciXErEcg6ZXaKDf2M9DxrPI1IjjM9Yvn8xzv1Fuw6I0bxGXiWlZUpSU5JX2lVRLRzOnNeHucIjtyUKl4X5JTtIKrV1C7Hq-pIw8z7kDNHoA6r18bunLt02EOrtvppb_SFQu_RN-gTd_78aNJjE0vbpsIRkEFa3GyOCc-KlyTf7XU"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Pengantar Manajemen
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed"
+                        >Bisnis &amp; Manajemen</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Gramedia</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Ratna Puspitasari</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2018</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-on-surface">9</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>Tersedia
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="h-1.5"></tr>
+                  <!-- Row 10 -->
+                  <tr
+                    class="book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group"
+                    data-category="Bisnis &amp; Manajemen"
+                    data-publisher="Gramedia"
+                    data-stock="5"
+                  >
+                    <td class="px-4 py-3.5 text-center font-semibold text-secondary rounded-l-xl">10</td>
+                    <td class="px-4 py-3.5">
+                      <div class="w-12 h-16 rounded-md bg-surface-container-high overflow-hidden shadow-sm flex-shrink-0">
+                        <img
+                          class="w-full h-full object-cover"
+                          data-alt="Cover of Sistem Informasi Manajemen book, harmonious integration of business strategy and IT, warm sage green cover with gold accents"
+                          src="https://lh3.googleusercontent.com/aida-public/AB6AXuACEEiqWHgWuCHQdPTfN_8O2_eWI2jxn-Q4W71yLyIGzcRFtLUijHHYyiiiEUHiIHFglXHQykQM8KOp_cPC-bYDEAOpMqQATdXXnS-u9W65Z1VdiHEJVZXd8WZwqxWbreUWfl1NLjC6XTlnxEw2fgCOD9DVbV0xsZZxE0U0j7y8jI-odlqnylxyA1MiseufCdMPHenva8-ixw9DRbjIHhWcciP1sB7_ef5vEzZWXFo"
+                        />
+                      </div>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <p class="font-headline font-bold text-on-surface text-base group-hover:text-primary transition-colors">
+                        Sistem Informasi Manajemen
+                      </p>
+                    </td>
+                    <td class="px-4 py-3.5">
+                      <span
+                        class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed text-on-tertiary-fixed"
+                        >Bisnis &amp; Manajemen</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-on-surface font-medium">Gramedia</td>
+                    <td class="px-4 py-3.5">
+                      <span class="inline-block px-2.5 py-1 rounded-md bg-surface-container text-xs font-medium text-on-surface"
+                        >Ratna Puspitasari</span
+                      >
+                    </td>
+                    <td class="px-4 py-3.5 text-center font-medium text-secondary">2021</td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span class="font-bold text-base text-tertiary">5</span>
+                      <span class="text-[11px] block text-secondary">Eks</span>
+                    </td>
+                    <td class="px-4 py-3.5 text-center">
+                      <span
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-tertiary-fixed-dim text-on-tertiary-fixed"
+                      >
+                        <span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Stok Tipis
+                      </span>
+                    </td>
+                    <td class="px-4 py-3.5 text-right rounded-r-xl">
+                      <div class="inline-flex items-center gap-1">
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-primary hover:bg-surface-container-high transition-colors"
+                          title="Detail Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">visibility</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-tertiary hover:bg-surface-container-high transition-colors"
+                          title="Sunting Buku"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">edit</span>
+                        </button>
+                        <button
+                          class="p-1.5 rounded-lg text-secondary hover:text-error hover:bg-surface-container-high transition-colors"
+                          title="Hapus Data"
+                        >
+                          <span class="material-symbols-outlined text-[19px]">delete</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Table Footer / Pagination & Summary Stats -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 px-4 py-4 mt-2 bg-surface rounded-xl">
+              <div class="flex items-center gap-2 text-xs text-secondary font-medium">
+                <span
+                  >Menampilkan <strong class="text-on-surface" id="visibleCount">10</strong> dari
+                  <strong class="text-on-surface">10</strong> buku terdaftar</span
+                >
+                <span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+                <span>5 Kategori Aktif</span>
+                <span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+                <span>5 Mitra Penerbit</span>
+              </div>
+              <!-- Pagination Buttons -->
+              <div class="inline-flex items-center gap-1.5">
+                <button
+                  class="p-2 rounded-lg bg-surface-container-high text-secondary hover:text-on-surface transition-colors disabled:opacity-40"
+                  disabled=""
+                >
+                  <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+                </button>
+                <span class="px-3 py-1 rounded-lg bg-primary text-on-primary text-xs font-bold">1</span>
+                <button
+                  class="p-2 rounded-lg bg-surface-container-high text-secondary hover:text-on-surface transition-colors disabled:opacity-40"
+                  disabled=""
+                >
+                  <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Bottom Bento: Relational Structure Overview & Data Health -->
 
-  function openModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('hidden');
-  }
+          <!-- Modal: Tambah Buku Baru (Accessible & Clean) -->
+          <div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="addBookModal">
+            <div class="bg-surface rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-xl max-h-[921px] overflow-y-auto">
+              <div class="flex items-center justify-between pb-4">
+                <div>
+                  <h3 class="font-headline text-xl font-bold text-on-surface">Tambah Pustaka Baru</h3>
+                  <p class="text-xs text-secondary mt-0.5">Formulir pendaftaran katalog buku dan relasi pengarang</p>
+                </div>
+                <button
+                  class="p-2 rounded-lg text-secondary hover:bg-surface-container-high transition-colors"
+                  onclick="closeModal('addBookModal')"
+                >
+                  <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+              </div>
+              <form class="space-y-4 pt-3" onsubmit="handleFormSubmit(event)">
+                <div>
+                  <label class="block text-xs font-semibold text-on-surface mb-1.5">Judul Buku Lengkap</label>
+                  <input
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    placeholder="Contoh: Rekayasa Perangkat Lunak Terapan"
+                    required=""
+                    type="text"
+                  />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Nomor ISBN</label>
+                    <input
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm font-mono text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="978-602-xxx-xxx-x"
+                      required=""
+                      type="text"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Tahun Terbit</label>
+                    <input
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      max="2026"
+                      min="1990"
+                      type="number"
+                      value="2023"
+                    />
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Kategori Pustaka</label>
+                    <select
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    >
+                      <option>Basis Data</option>
+                      <option>Pemrograman</option>
+                      <option>Jaringan Komputer</option>
+                      <option>Matematika &amp; Statistika</option>
+                      <option>Bisnis &amp; Manajemen</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Penerbit</label>
+                    <select
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    >
+                      <option>Informatika</option>
+                      <option>Erlangga</option>
+                      <option>Gramedia Pustaka Utama</option>
+                      <option>Andi Offset</option>
+                      <option>Salemba Teknika</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-on-surface mb-1.5">Pilih Pengarang (Bisa Multi-Penulis M:N)</label>
+                  <div class="grid grid-cols-2 gap-2 bg-surface-container-low p-3 rounded-xl text-xs">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Andi Kurniawan</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Sinta Dewi</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Bambang Prasetyo</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Agus Setiawan</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Yuni Astuti</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                      <input class="accent-primary rounded" type="checkbox" />
+                      <span>Ratna Puspitasari</span>
+                    </label>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Jumlah Stok Fisik</label>
+                    <input
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      min="1"
+                      type="number"
+                      value="10"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-semibold text-on-surface mb-1.5">Lokasi Rak Penataan</label>
+                    <input
+                      class="w-full px-3.5 py-2.5 rounded-xl bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40"
+                      placeholder="Contoh: Rak B-08"
+                      type="text"
+                    />
+                  </div>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-4">
+                  <button
+                    class="px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface font-medium text-sm hover:bg-surface-container-highest transition-colors"
+                    onclick="closeModal('addBookModal')"
+                    type="button"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-semibold text-sm hover:brightness-110 shadow-sm transition-all"
+                    type="submit"
+                  >
+                    Simpan Buku Baru
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+          <div class="fixed inset-0 z-50 hidden bg-on-surface/40 backdrop-blur-sm flex items-center justify-center p-4" id="logoutModal">
+            <div class="bg-surface rounded-2xl max-w-md w-full p-6 shadow-xl border border-outline-variant/50">
+              <div class="flex items-center gap-3.5 mb-4">
+                <div class="w-10 h-10 rounded-full bg-error-container flex items-center justify-center text-error flex-shrink-0">
+                  <span class="material-symbols-outlined text-[22px]">logout</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-lg font-bold text-on-surface">Konfirmasi Logout</h3>
+                  <p class="text-xs text-secondary">Sesi Petugas Perpustakaan</p>
+                </div>
+              </div>
+              <p class="text-sm text-on-surface-variant mb-6 leading-normal">
+                Apakah Anda yakin ingin keluar dari sistem UNSYSAR - Perpustakaan UIN Walisongo?
+              </p>
+              <div class="flex items-center justify-end gap-3">
+                <button
+                  class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface font-medium text-xs hover:bg-surface-container-highest transition-colors cursor-pointer"
+                  onclick="closeModal('logoutModal')"
+                  type="button"
+                >
+                  Batal</button
+                ><button
+                  class="px-4 py-2 rounded-xl bg-error text-on-error font-semibold text-xs hover:brightness-110 shadow-sm transition-all cursor-pointer"
+                  onclick="closeModal('logoutModal'); alert('Anda berhasil keluar dari sistem.'); window.location.href='../index.html';"
+                  type="button"
+                >
+                  Ya, Logout
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <script>
+          let activeStockFilter = "all";
 
-  function closeModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('hidden');
-  }
+          function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove("hidden");
+          }
 
-  async function handleFormSubmit(e) {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const fields = form.querySelectorAll('input:not([type="checkbox"]), select');
-    const [judul, isbn, tahun, kategoriSelect, penerbitSelect, stok, rak] = fields;
-    const authorCheckboxes = [...form.querySelectorAll('input[type="checkbox"]:checked')];
-    const { data: book, error } = await db.from('buku').insert([{
-      judul: judul.value.trim(),
-      isbn: isbn.value.trim(),
-      tahun_terbit: Number(tahun.value) || null,
-      id_kategori: Number(kategoriSelect.value) || null,
-      id_penerbit: Number(penerbitSelect.value) || null,
-      stok_total: Number(stok.value),
-      stok_tersedia: Number(stok.value),
-      lokasi_rak: rak.value.trim() || null
-    }]).select('id_buku').single();
-    if (error) {
-      alert(`Buku gagal disimpan: ${error.message}`);
-      return;
-    }
+          function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add("hidden");
+          }
 
-    if (authorCheckboxes.length) {
-      const links = authorCheckboxes.map(input => ({ id_buku: book.id_buku, id_pengarang: Number(input.value) }));
-      const { error: authorError } = await db.from('buku_pengarang').insert(links);
-      if (authorError) alert(`Buku tersimpan, tetapi relasi pengarang gagal disimpan: ${authorError.message}`);
-    }
+          async function handleFormSubmit(e) {
+            e.preventDefault();
+            const form = e.currentTarget;
+            const fields = form.querySelectorAll('input:not([type="checkbox"]), select');
+            const [judul, isbn, tahun, kategoriSelect, penerbitSelect, stok, rak] = fields;
+            const authorCheckboxes = [...form.querySelectorAll('input[type="checkbox"]:checked')];
+            const { data: book, error } = await db
+              .from("buku")
+              .insert([
+                {
+                  judul: judul.value.trim(),
+                  isbn: isbn.value.trim(),
+                  tahun_terbit: Number(tahun.value) || null,
+                  id_kategori: Number(kategoriSelect.value) || null,
+                  id_penerbit: Number(penerbitSelect.value) || null,
+                  jumlah_stok: Number(stok.value),
+                  stok_tersedia: Number(stok.value),
+                  lokasi_rak: rak.value.trim() || null,
+                },
+              ])
+              .select("id_buku")
+              .single();
+            if (error) {
+              alert(`Buku gagal disimpan: ${error.message}`);
+              return;
+            }
 
-    form.reset();
-    closeModal('addBookModal');
-    await loadBookManagement();
-  }
+            if (authorCheckboxes.length) {
+              const links = authorCheckboxes.map((input) => ({ id_buku: book.id_buku, id_pengarang: Number(input.value) }));
+              const { error: authorError } = await db.from("buku_pengarang").insert(links);
+              if (authorError) alert(`Buku tersimpan, tetapi relasi pengarang gagal disimpan: ${authorError.message}`);
+            }
 
-  function setStockFilter(type, btn) {
-    activeStockFilter = type;
-    document.querySelectorAll('.stock-btn').forEach(b => {
-      b.classList.remove('bg-primary', 'text-on-primary');
-      b.classList.add('hover:text-on-surface');
-    });
-    btn.classList.add('bg-primary', 'text-on-primary');
-    btn.classList.remove('hover:text-on-surface');
-    applyFilters();
-  }
+            form.reset();
+            closeModal("addBookModal");
+            await loadBookManagement();
+          }
 
-  async function loadBookManagement() {
-    const tableBody = document.querySelector('#bookCatalogTable tbody');
-    try {
-      const [booksResult, categoriesResult, publishersResult, authorsResult] = await Promise.all([
-        db.from('buku').select('id_buku,isbn,judul,tahun_terbit,stok_total,stok_tersedia,lokasi_rak,kategori(id_kategori,nama_kategori),penerbit(id_penerbit,nama_penerbit),buku_pengarang(pengarang(id_pengarang,nama_pengarang))').order('judul'),
-        db.from('kategori').select('id_kategori,nama_kategori').order('nama_kategori'),
-        db.from('penerbit').select('id_penerbit,nama_penerbit').order('nama_penerbit'),
-        db.from('pengarang').select('id_pengarang,nama_pengarang').order('nama_pengarang')
-      ]);
-      const failed = [booksResult, categoriesResult, publishersResult, authorsResult].find(result => result.error);
-      if (failed) throw failed.error;
+          function setStockFilter(type, btn) {
+            activeStockFilter = type;
+            document.querySelectorAll(".stock-btn").forEach((b) => {
+              b.classList.remove("bg-primary", "text-on-primary");
+              b.classList.add("hover:text-on-surface");
+            });
+            btn.classList.add("bg-primary", "text-on-primary");
+            btn.classList.remove("hover:text-on-surface");
+            applyFilters();
+          }
 
-      tableBody.replaceChildren();
-      booksResult.data.forEach((book, index) => {
-        const category = book.kategori?.nama_kategori || 'Tanpa Kategori';
-        const publisher = book.penerbit?.nama_penerbit || 'Tanpa Penerbit';
-        const authors = (book.buku_pengarang || []).map(link => link.pengarang?.nama_pengarang).filter(Boolean).join(', ') || 'Belum diisi';
-        const row = document.createElement('tr');
-        row.className = 'book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group';
-        row.dataset.category = category;
-        row.dataset.publisher = publisher;
-        row.dataset.stock = book.stok_tersedia;
-        [index + 1, 'Buku', book.judul, category, publisher, authors, book.tahun_terbit || '-', `${book.stok_tersedia}/${book.stok_total}`, book.stok_tersedia ? 'Tersedia' : 'Habis'].forEach(value => {
-          const cell = document.createElement('td');
-          cell.className = 'px-4 py-3.5 text-sm text-on-surface';
-          cell.textContent = value;
-          row.append(cell);
-        });
-        const actions = document.createElement('td');
-        actions.className = 'px-4 py-3.5 text-right';
-        const remove = document.createElement('button');
-        remove.type = 'button';
-        remove.className = 'p-1.5 rounded-lg text-error hover:bg-error-container';
-        remove.title = 'Hapus buku';
-        remove.textContent = 'Hapus';
-        remove.addEventListener('click', async () => {
-          if (!confirm(`Hapus buku "${book.judul}"?`)) return;
-          const { error: deleteError } = await db.from('buku').delete().eq('id_buku', book.id_buku);
-          if (deleteError) alert(`Buku gagal dihapus: ${deleteError.message}`);
-          else loadBookManagement();
-        });
-        actions.append(remove);
-        row.append(actions);
-        tableBody.append(row);
-      });
+          async function loadBookManagement() {
+            const tableBody = document.querySelector("#bookCatalogTable tbody");
+            try {
+              const [booksResult, categoriesResult, publishersResult, authorsResult] = await Promise.all([
+                db
+                  .from("buku")
+                  .select(
+                    "id_buku,isbn,judul,tahun_terbit,jumlah_stok,stok_tersedia,lokasi_rak,kategori(id_kategori,nama_kategori),penerbit(id_penerbit,nama_penerbit),buku_pengarang(pengarang(id_pengarang,nama_pengarang))",
+                  )
+                  .order("judul"),
+                db.from("kategori").select("id_kategori,nama_kategori").order("nama_kategori"),
+                db.from("penerbit").select("id_penerbit,nama_penerbit").order("nama_penerbit"),
+                db.from("pengarang").select("id_pengarang,nama_pengarang").order("nama_pengarang"),
+              ]);
+              const failed = [booksResult, categoriesResult, publishersResult, authorsResult].find((result) => result.error);
+              if (failed) throw failed.error;
 
-      const modalForm = document.querySelector('#addBookModal form');
-      const selects = modalForm.querySelectorAll('select');
-      selects[0].replaceChildren(new Option('Pilih kategori', ''));
-      categoriesResult.data.forEach(item => selects[0].add(new Option(item.nama_kategori, item.id_kategori)));
-      selects[1].replaceChildren(new Option('Pilih penerbit', ''));
-      publishersResult.data.forEach(item => selects[1].add(new Option(item.nama_penerbit, item.id_penerbit)));
-      const authorBox = modalForm.querySelector('.grid.grid-cols-2.gap-2');
-      authorBox.replaceChildren();
-      authorsResult.data.forEach(author => {
-        const label = document.createElement('label');
-        label.className = 'flex items-center gap-2 cursor-pointer';
-        const checkbox = document.createElement('input');
-        checkbox.className = 'accent-primary rounded';
-        checkbox.type = 'checkbox';
-        checkbox.value = author.id_pengarang;
-        const text = document.createElement('span');
-        text.textContent = author.nama_pengarang;
-        label.append(checkbox, text);
-        authorBox.append(label);
-      });
-      applyFilters();
-    } catch (error) {
-      tableBody.replaceChildren();
-      const row = tableBody.insertRow();
-      const cell = row.insertCell();
-      cell.colSpan = 10;
-      cell.className = 'p-4 text-error';
-      cell.textContent = `Katalog gagal dimuat dari Supabase: ${error.message}`;
-    }
-  }
+              tableBody.replaceChildren();
+              booksResult.data.forEach((book, index) => {
+                const category = book.kategori?.nama_kategori || "Tanpa Kategori";
+                const publisher = book.penerbit?.nama_penerbit || "Tanpa Penerbit";
+                const authors =
+                  (book.buku_pengarang || [])
+                    .map((link) => link.pengarang?.nama_pengarang)
+                    .filter(Boolean)
+                    .join(", ") || "Belum diisi";
+                const row = document.createElement("tr");
+                row.className = "book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group";
+                row.dataset.category = category;
+                row.dataset.publisher = publisher;
+                row.dataset.stock = book.stok_tersedia;
+                [
+                  index + 1,
+                  "Buku",
+                  book.judul,
+                  category,
+                  publisher,
+                  authors,
+                  book.tahun_terbit || "-",
+                  `${book.stok_tersedia}/${book.jumlah_stok}`,
+                  book.stok_tersedia ? "Tersedia" : "Habis",
+                ].forEach((value) => {
+                  const cell = document.createElement("td");
+                  cell.className = "px-4 py-3.5 text-sm text-on-surface";
+                  cell.textContent = value;
+                  row.append(cell);
+                });
+                const actions = document.createElement("td");
+                actions.className = "px-4 py-3.5 text-right";
+                const remove = document.createElement("button");
+                remove.type = "button";
+                remove.className = "p-1.5 rounded-lg text-error hover:bg-error-container";
+                remove.title = "Hapus buku";
+                remove.textContent = "Hapus";
+                remove.addEventListener("click", async () => {
+                  if (!confirm(`Hapus buku "${book.judul}"?`)) return;
+                  const { error: deleteError } = await db.from("buku").delete().eq("id_buku", book.id_buku);
+                  if (deleteError) alert(`Buku gagal dihapus: ${deleteError.message}`);
+                  else loadBookManagement();
+                });
+                actions.append(remove);
+                row.append(actions);
+                tableBody.append(row);
+              });
 
-  function applyFilters() {
-    const searchVal = (document.getElementById('searchInput').value || '').toLowerCase();
-    const catVal = document.getElementById('kategoriFilter').value;
-    const pubVal = document.getElementById('penerbitFilter').value;
-    const rows = document.querySelectorAll('.book-row');
+              const modalForm = document.querySelector("#addBookModal form");
+              const selects = modalForm.querySelectorAll("select");
+              selects[0].replaceChildren(new Option("Pilih kategori", ""));
+              categoriesResult.data.forEach((item) => selects[0].add(new Option(item.nama_kategori, item.id_kategori)));
+              selects[1].replaceChildren(new Option("Pilih penerbit", ""));
+              publishersResult.data.forEach((item) => selects[1].add(new Option(item.nama_penerbit, item.id_penerbit)));
+              const authorBox = modalForm.querySelector(".grid.grid-cols-2.gap-2");
+              authorBox.replaceChildren();
+              authorsResult.data.forEach((author) => {
+                const label = document.createElement("label");
+                label.className = "flex items-center gap-2 cursor-pointer";
+                const checkbox = document.createElement("input");
+                checkbox.className = "accent-primary rounded";
+                checkbox.type = "checkbox";
+                checkbox.value = author.id_pengarang;
+                const text = document.createElement("span");
+                text.textContent = author.nama_pengarang;
+                label.append(checkbox, text);
+                authorBox.append(label);
+              });
+              applyFilters();
+            } catch (error) {
+              tableBody.replaceChildren();
+              const row = tableBody.insertRow();
+              const cell = row.insertCell();
+              cell.colSpan = 10;
+              cell.className = "p-4 text-error";
+              cell.textContent = `Katalog gagal dimuat dari Supabase: ${error.message}`;
+            }
+          }
 
-    let visible = 0;
+          function applyFilters() {
+            const searchVal = (document.getElementById("searchInput").value || "").toLowerCase();
+            const catVal = document.getElementById("kategoriFilter").value;
+            const pubVal = document.getElementById("penerbitFilter").value;
+            const rows = document.querySelectorAll(".book-row");
 
-    rows.forEach(row => {
-      const text = row.innerText.toLowerCase();
-      const cat = row.getAttribute('data-category') || '';
-      const pub = row.getAttribute('data-publisher') || '';
-      const stock = parseInt(row.getAttribute('data-stock'), 10) || 0;
+            let visible = 0;
 
-      const matchesSearch = text.includes(searchVal);
-      const matchesCat = !catVal || cat.toLowerCase().includes(catVal.toLowerCase());
-      const matchesPub = !pubVal || pub.toLowerCase().includes(pubVal.toLowerCase());
-      
-      let matchesStock = true;
-      if (activeStockFilter === 'available') {
-        matchesStock = stock >= 7;
-      } else if (activeStockFilter === 'low') {
-        matchesStock = stock < 7;
-      }
+            rows.forEach((row) => {
+              const text = row.innerText.toLowerCase();
+              const cat = row.getAttribute("data-category") || "";
+              const pub = row.getAttribute("data-publisher") || "";
+              const stock = parseInt(row.getAttribute("data-stock"), 10) || 0;
 
-      if (matchesSearch && matchesCat && matchesPub && matchesStock) {
-        row.style.display = '';
-        visible++;
-      } else {
-        row.style.display = 'none';
-      }
-    });
+              const matchesSearch = text.includes(searchVal);
+              const matchesCat = !catVal || cat.toLowerCase().includes(catVal.toLowerCase());
+              const matchesPub = !pubVal || pub.toLowerCase().includes(pubVal.toLowerCase());
 
-    const counter = document.getElementById('visibleCount');
-    if (counter) counter.innerText = visible;
-  }
+              let matchesStock = true;
+              if (activeStockFilter === "available") {
+                matchesStock = stock >= 7;
+              } else if (activeStockFilter === "low") {
+                matchesStock = stock < 7;
+              }
 
-  document.getElementById('searchInput')?.addEventListener('input', applyFilters);
-  window.addEventListener('load', loadBookManagement, { once: true });
-  document.getElementById('kategoriFilter')?.addEventListener('change', applyFilters);
-  document.getElementById('penerbitFilter')?.addEventListener('change', applyFilters);
-</script></main></div>
+              if (matchesSearch && matchesCat && matchesPub && matchesStock) {
+                row.style.display = "";
+                visible++;
+              } else {
+                row.style.display = "none";
+              }
+            });
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../js/supabase-config.js"></script>
-</body></html>
+            const counter = document.getElementById("visibleCount");
+            if (counter) counter.innerText = visible;
+          }
+
+          document.getElementById("searchInput")?.addEventListener("input", applyFilters);
+          window.addEventListener("load", loadBookManagement, { once: true });
+          document.getElementById("kategoriFilter")?.addEventListener("change", applyFilters);
+          document.getElementById("penerbitFilter")?.addEventListener("change", applyFilters);
+        </script>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js"></script>
+    <script src="../js/sidebar.js"></script>
+  </body>
+</html>

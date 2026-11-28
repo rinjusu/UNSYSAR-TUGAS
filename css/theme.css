@@ -1,0 +1,151 @@
+/* ==========================================================
+   UNSYSAR - Tema bersama (hijau #008d5a, biru tua #27314f)
+   Dimuat oleh semua halaman. Jangan salin lagi ke tiap HTML.
+   ========================================================== */
+
+/* ---------- Reset dasar ---------- */
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  overscroll-behavior: none;
+}
+h1,
+h2,
+h3,
+h4 {
+  letter-spacing: -0.01em;
+}
+main > :first-child {
+  margin-top: 0 !important;
+}
+main > :last-child {
+  margin-bottom: 0 !important;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+:focus-visible {
+  outline: 2px solid #008d5a;
+  outline-offset: 2px;
+}
+
+/* ---------- Ukuran teks yang nyaman dibaca ---------- */
+.text-xs {
+  font-size: 0.8125rem !important;
+  line-height: 1.3rem !important;
+}
+.text-sm {
+  font-size: 0.9375rem !important;
+  line-height: 1.45rem !important;
+}
+[class~="text-[11px]"] {
+  font-size: 0.75rem !important;
+  line-height: 1.15rem !important;
+}
+[class~="text-[10px]"] {
+  font-size: 0.6875rem !important;
+  line-height: 1rem !important;
+}
+main {
+  background: #edf2ef !important;
+}
+
+/* ---------- Sidebar petugas (hijau tua) ---------- */
+aside#app-sidebar {
+  background: #064e3b !important;
+  color: #ecfdf5;
+}
+aside#app-sidebar h1,
+aside#app-sidebar .font-headline {
+  color: #f0fdf4 !important;
+}
+aside#app-sidebar .text-secondary,
+aside#app-sidebar .text-on-surface-variant {
+  color: #d1fae5 !important;
+}
+aside#app-sidebar nav a:not([aria-current="page"]) {
+  color: #ecfdf5 !important;
+}
+aside#app-sidebar nav a:not([aria-current="page"]):hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff !important;
+}
+aside#app-sidebar nav a[aria-current="page"] {
+  background: #fff !important;
+  color: #065f46 !important;
+}
+aside#app-sidebar nav a[aria-current="page"] span {
+  color: inherit !important;
+}
+aside#app-sidebar > div:last-child {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ==========================================================
+   OUTLINE DI SETIAP ELEMEN
+   Semua kartu, tombol, input, tabel, badge, dan panel diberi
+   garis tepi supaya batas antar-elemen jelas.
+   ========================================================== */
+:root {
+  --line: #8fa098;
+  --line-soft: #b7c4bd;
+}
+
+body header,
+body footer,
+body section,
+body article,
+body nav,
+body aside,
+body main > div,
+body details,
+body dialog,
+body button,
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea,
+body img,
+body table,
+body [class*="rounded"],
+body [class*="shadow"] {
+  border: 1px solid var(--line);
+}
+
+/* Elemen kecil / dekoratif tidak perlu garis (titik status, ikon) */
+body .material-symbols-outlined,
+body [class*="w-1.5"][class*="h-1.5"],
+body [class*="w-2"][class*="h-2"]:not([class*="w-2."]) {
+  border: 0;
+}
+
+/* Tabel: sel diberi garis tipis */
+body table {
+  border-collapse: collapse;
+  width: 100%;
+}
+body th,
+body td {
+  border: 1px solid var(--line-soft);
+}
+body thead th {
+  border-bottom: 2px solid var(--line);
+}
+
+/* Panel di dalam sidebar gelap: garis terang */
+body aside#app-sidebar,
+body aside#app-sidebar [class*="rounded"] {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Garis pada elemen yang sedang fokus */
+body input:focus,
+body select:focus,
+body textarea:focus {
+  border-color: #008d5a;
+}
