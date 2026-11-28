@@ -169,22 +169,32 @@ body>header [class*="rounded-full"],body>header [class*="bg-secondary"],body>hea
 </div>
 </div>
 <script>
-  (function() {
-    const nimInput = document.getElementById('nimInput');
-    const nameInput = document.getElementById('nameInput');
+  window.triggerRegistrationSuccess = async function() {
+    const nim = document.getElementById('nimInput').value.trim();
+    const nama = document.getElementById('nameInput').value.trim();
+    const prodi = document.getElementById('prodiInput').value;
+    const password = document.getElementById('passInput').value.trim();
+    const email = `${nim}@student.walisongo.ac.id`; // Otomatis sesuai format kolom email UNIQUE NOT NULL
 
-    window.triggerRegistrationSuccess = function() {
-      const nim = nimInput ? nimInput.value.trim() : '';
-      const name = nameInput ? nameInput.value.trim() : '';
-      if (!nim || !name) {
-        alert('Mohon lengkapi NIM dan Nama Lengkap Anda.');
-        return;
-      }
-      alert('Pendaftaran Berhasil! Data mahasiswa ' + name + ' (' + nim + ') tersimpan pada tabel mahasiswa db_perpustakaan.');
-      window.location.href = 'index.html';
-    };
-  })();
-</script></main><footer class="w-full pb-8 px-6"><div class="max-w-[620px] mx-auto text-center"><div class="text-xs font-label text-on-surface-variant flex flex-col gap-1"><p class="font-medium text-on-surface">UPT Perpustakaan Pusat UIN Walisongo Semarang • Akreditasi A</p><p>© 2024 UIN Walisongo Semarang. Seluruh hak cipta dilindungi.</p></div></div></footer>
+    if (!nim || !nama || !password) {
+      alert('Mohon lengkapi NIM, Nama Lengkap, dan Password.');
+      return;
+    }
+
+    const { error } = await db
+      .from('mahasiswa')
+      .insert([{ nim, nama, prodi, email, password }]);
+
+    if (error) {
+      alert('Gagal mendaftar: ' + (error.code === '23505' ? 'NIM sudah terdaftar!' : error.message));
+      return;
+    }
+
+    alert(`Pendaftaran Berhasil! Akun ${nama} (${nim}) sudah tersimpan di database Supabase.`);
+    window.location.href = 'index.html';
+  };
+</script>
+</main><footer class="w-full pb-8 px-6"><div class="max-w-[620px] mx-auto text-center"><div class="text-xs font-label text-on-surface-variant flex flex-col gap-1"><p class="font-medium text-on-surface">UPT Perpustakaan Pusat UIN Walisongo Semarang • Akreditasi A</p><p>© 2024 UIN Walisongo Semarang. Seluruh hak cipta dilindungi.</p></div></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase-config.js"></script>
