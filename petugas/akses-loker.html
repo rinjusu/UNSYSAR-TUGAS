@@ -38,7 +38,11 @@ h1,h2,h3,h4{letter-spacing:-.01em}
         db.from('akses_loker').select('id_akses', { count: 'exact', head: true })
       ]);
       if (lockerResult.error || accessResult.error || countResult.error) {
-        alert(`Data loker gagal dimuat: ${(lockerResult.error || accessResult.error || countResult.error).message}`);
+        const error = lockerResult.error || accessResult.error || countResult.error;
+        const missingTable = error.code === 'PGRST205' || /could not find the table .* in the schema cache/i.test(error.message);
+        alert(missingTable
+          ? 'Supabase sudah terhubung, tetapi tabel loker belum dibuat. Jalankan isi file supabase-migration.sql di Supabase Dashboard > SQL Editor, lalu muat ulang halaman.'
+          : `Data loker gagal dimuat: ${error.message}`);
         return;
       }
       lockers = lockerResult.data.map(item => ({ id: item.id_loker, occupied: item.is_occupied, nim: item.nim_mahasiswa }));
