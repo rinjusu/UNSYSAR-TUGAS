@@ -5,7 +5,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialias
 h1,h2,h3,h4{letter-spacing:-.01em}
 :focus-visible{outline:2px solid #008d5a;outline-offset:2px}
 </style></head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="p-6 flex items-center gap-3.5"><img alt="UNSYSAR Logo" class="h-10 w-auto object-contain flex-shrink-0" src="../assets/logo.png"><div><h1 class="font-headline text-lg font-bold tracking-tight text-primary leading-tight">UNSYSAR</h1><p class="text-xs text-on-surface-variant font-medium leading-none mt-1">Perpustakaan UIN Walisongo</p></div></div><div class="px-4 py-2"><p class="px-3 text-[11px] font-bold uppercase tracking-wider text-secondary">Menu Utama</p></div><nav class="flex-1 px-3 space-y-1.5 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span>Dashboard &amp; Ringkasan</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="katalog-buku" href="katalog-buku.html"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Katalog &amp; Inventaris</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="sirkulasi" href="sirkulasi.html"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span>Sirkulasi &amp; Peminjaman</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 rounded-lg transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]" data-path="data-master" href="data-master.html"><span class="material-symbols-outlined text-[22px]">group</span><span>Data Master &amp; Anggota</span></a>
-<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">MySQL: db_perpustakaan</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-error-container text-secondary hover:text-error transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg><span>Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">Supabase API</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="document.getElementById('logout-modal').classList.remove('hidden')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-error-container text-secondary hover:text-error transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><svg class="w-4 h-4 text-current" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg><span>Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
 <!-- Top Action & Context Banner -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8">
 <div>
@@ -87,7 +87,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <p>Menampilkan <span class="font-bold text-on-surface">6 data mahasiswa</span> aktif semester ini.</p>
 <div class="flex items-center gap-2">
 <span class="w-2 h-2 rounded-full bg-primary"></span>
-<span>Tersinkron dengan Database MySQL UIN Walisongo</span>
+<span>Tersinkron dengan Supabase UIN Walisongo</span>
 </div>
 </div>
 </div>
@@ -226,9 +226,9 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm flex flex-col justify-between relative overflow-hidden group">
 <div>
 <div class="flex items-center gap-4 mb-4">
-<div class="w-12 h-12 rounded-full bg-surface-container text-on-surface font-headline font-bold text-base flex items-center justify-center">
-              LH
-            </div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-secondary mb-3">
+<span class="material-symbols-outlined text-[24px]">person_add</span>
+</div>
 <div>
 <h2 class="font-headline text-base font-bold text-on-surface">Lestari Handayani</h2>
 <span class="inline-block text-[11px] font-mono text-secondary font-semibold">@lestari.h</span>
@@ -650,9 +650,78 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 
   function handleNewStudentSubmit(e) {
     e.preventDefault();
-    alert('Mahasiswa berhasil didaftarkan ke direktori MySQL!');
-    document.getElementById('add-student-modal').classList.add('hidden');
+    alert('Gunakan halaman Registrasi agar mahasiswa membuat password sendiri dan akunnya dapat digunakan untuk login.');
+    window.location.href = '../registrasi.html';
   }
+
+  async function loadStudentDirectory() {
+    const body = document.querySelector('#students-table tbody');
+    try {
+      const { data, error } = await db.from('mahasiswa')
+        .select('id_mahasiswa,nim,nama,prodi,email,telepon,alamat,status_akun,peminjaman(denda,status_pinjam)')
+        .order('nama');
+      if (error) throw error;
+      body.replaceChildren();
+      data.forEach(student => {
+        const loans = student.peminjaman || [];
+        const fines = loans.reduce((total, loan) => total + Number(loan.denda || 0), 0);
+        const row = body.insertRow();
+        row.className = 'hover:bg-surface-container-low/60 transition-colors student-row';
+        row.dataset.keywords = `${student.nim} ${student.nama}`.toLowerCase();
+        row.dataset.prodi = student.prodi;
+        const identity = row.insertCell();
+        identity.className = 'py-3 px-4 font-medium text-on-surface';
+        const wrapper = document.createElement('div');
+        wrapper.className = 'flex items-center gap-3';
+        const initials = document.createElement('span');
+        initials.className = 'w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs';
+        initials.textContent = student.nama.split(/\\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+        const details = document.createElement('div');
+        const name = document.createElement('p');
+        name.className = 'font-bold text-sm text-on-surface';
+        name.textContent = student.nama;
+        const nim = document.createElement('p');
+        nim.className = 'font-mono text-xs text-secondary mt-0.5';
+        nim.textContent = student.nim;
+        details.append(name, nim);
+        wrapper.append(initials, details);
+        identity.append(wrapper);
+        [student.prodi, student.telepon || student.email || '-', student.status_akun || 'Aktif', `${loans.length}x Pinjam • Denda Rp${fines.toLocaleString('id-ID')}`].forEach(value => {
+          const cell = row.insertCell();
+          cell.className = 'py-3 px-4 text-xs text-on-surface';
+          cell.textContent = value;
+        });
+        const actions = row.insertCell();
+        actions.className = 'py-3 px-4 text-right';
+        const detailButton = document.createElement('button');
+        detailButton.type = 'button';
+        detailButton.className = 'p-1.5 rounded-lg text-secondary hover:text-primary';
+        detailButton.title = 'Detail Profil';
+        detailButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">visibility</span>';
+        detailButton.addEventListener('click', () => openStudentDetail(student.nama, student.nim, student.prodi, student.alamat || '-', student.telepon || student.email || '-', `${loans.length} transaksi`, `Rp${fines.toLocaleString('id-ID')}`));
+        const cardButton = document.createElement('button');
+        cardButton.type = 'button';
+        cardButton.className = 'p-1.5 rounded-lg text-secondary hover:text-primary';
+        cardButton.title = 'Cetak Kartu';
+        cardButton.innerHTML = '<span class="material-symbols-outlined text-[18px]">badge</span>';
+        cardButton.addEventListener('click', () => printSingleCard(student.nama, student.nim, student.prodi));
+        actions.append(detailButton, cardButton);
+        body.append(row);
+      });
+      const prodiFilter = document.getElementById('filter-prodi');
+      const programs = [...new Set(data.map(student => student.prodi))].sort();
+      prodiFilter.replaceChildren(new Option('Semua Program Studi', 'ALL'));
+      programs.forEach(program => prodiFilter.add(new Option(program, program)));
+    } catch (error) {
+      body.replaceChildren();
+      const row = body.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 6;
+      cell.className = 'p-4 text-error';
+      cell.textContent = `Direktori mahasiswa gagal dimuat dari Supabase: ${error.message}`;
+    }
+  }
+  window.addEventListener('load', loadStudentDirectory, { once: true });
 </script></main></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

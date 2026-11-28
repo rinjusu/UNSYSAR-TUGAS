@@ -46,7 +46,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </div>
 <span class="text-xs text-on-surface-variant font-medium">Maksimal pinjam: 3 eksemplar</span>
 </div>
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5" id="activeLoanList">
 <!-- Kartu Buku 1: PHP & MySQL (Mendekati Jatuh Tempo) -->
 <div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between space-y-5">
 <div class="space-y-3">
@@ -160,7 +160,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <th class="py-3.5 px-4 font-bold text-center" scope="col">Aksi Kuitansi</th>
 </tr>
 </thead>
-<tbody class="divide-y-0 text-on-surface">
+<tbody class="divide-y-0 text-on-surface" id="loanHistoryBody">
 <!-- Baris 1: TR-2026-003 -->
 <tr class="hover:bg-surface-container/50 transition-colors">
 <td class="py-3.5 px-4 font-semibold text-xs font-mono text-secondary">TR-2026-003</td>
@@ -209,19 +209,112 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </div>
 </div>
 <script>
-  function perpanjangBuku(btn, judul) {
-    if (confirm('Konfirmasi perpanjangan peminjaman koleksi: "' + judul + '" selama 7 hari ke depan?')) {
-      btn.disabled = true;
-      btn.classList.remove('bg-primary', 'hover:bg-primary/90', 'bg-surface-container-high');
-      btn.classList.add('bg-surface-container', 'text-on-surface-variant', 'cursor-not-allowed');
-      btn.innerHTML = '<span class="material-symbols-outlined text-base">check_circle</span> Telah Diperpanjang';
-      alert('Berhasil! Masa pinjam untuk buku "' + judul + '" telah diperpanjang hingga 08 November 2026 (1x batas maksimal mandiri).');
+  async function perpanjangBuku(btn, loanId, judul) {
+    if (!confirm(`Perpanjang peminjaman "${judul}" selama 7 hari?`)) return;
+    btn.disabled = true;
+    const { data: loan, error } = await db.from('peminjaman')
+      .select('tanggal_jatuh_tempo,jumlah_perpanjangan')
+      .eq('id_peminjaman', loanId)
+      .single();
+    if (error || loan.jumlah_perpanjangan >= 1) {
+      alert(error ? `Data gagal dimuat: ${error.message}` : 'Batas perpanjangan satu kali sudah digunakan.');
+      btn.disabled = false;
+      return;
     }
+
+    const due = new Date(`${loan.tanggal_jatuh_tempo}T00:00:00`);
+    due.setDate(due.getDate() + 7);
+    const { error: updateError } = await db.from('peminjaman').update({
+      tanggal_jatuh_tempo: due.toISOString().slice(0, 10),
+      jumlah_perpanjangan: loan.jumlah_perpanjangan + 1,
+      status_pinjam: 'Dipinjam'
+    }).eq('id_peminjaman', loanId);
+    if (updateError) {
+      alert(`Perpanjangan gagal disimpan: ${updateError.message}`);
+      btn.disabled = false;
+      return;
+    }
+    await loadMemberLoans();
   }
 
   function unduhBukti(trxId) {
     alert('Mengunduh Kuitansi Bebas/Pelunasan Pustaka untuk Transaksi: ' + trxId + ' (Format PDF)');
   }
+
+  async function loadMemberLoans() {
+    const user = JSON.parse(sessionStorage.getItem('unsysar_user') || 'null');
+    const activeList = document.getElementById('activeLoanList');
+    const historyBody = document.getElementById('loanHistoryBody');
+    if (!user?.id_mahasiswa) {
+      activeList.textContent = 'Sesi mahasiswa tidak ditemukan. Silakan masuk kembali.';
+      return;
+    }
+
+    try {
+      const base = 'id_peminjaman,kode_transaksi,tanggal_pinjam,tanggal_jatuh_tempo,tanggal_kembali,status_pinjam,denda,jumlah_perpanjangan,detail_peminjaman(jumlah,buku(judul,lokasi_rak))';
+      const [activeResult, historyResult] = await Promise.all([
+        db.from('peminjaman').select(base).eq('id_mahasiswa', user.id_mahasiswa).is('tanggal_kembali', null).order('tanggal_jatuh_tempo'),
+        db.from('peminjaman').select(base).eq('id_mahasiswa', user.id_mahasiswa).not('tanggal_kembali', 'is', null).order('tanggal_kembali', { ascending: false })
+      ]);
+      if (activeResult.error) throw activeResult.error;
+      if (historyResult.error) throw historyResult.error;
+
+      activeList.replaceChildren();
+      activeResult.data.forEach(loan => {
+        const due = new Date(`${loan.tanggal_jatuh_tempo}T00:00:00`);
+        const today = new Date();
+        const daysLeft = Math.ceil((due - new Date(today.getFullYear(), today.getMonth(), today.getDate())) / 86400000);
+        const books = loan.detail_peminjaman.map(item => item.buku?.judul).filter(Boolean);
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between space-y-5';
+        const details = document.createElement('div');
+        details.className = 'space-y-3';
+        const title = document.createElement('h3');
+        title.className = 'font-headline text-lg font-semibold text-on-surface leading-snug';
+        title.textContent = books.join(', ') || 'Transaksi tanpa detail buku';
+        const dates = document.createElement('p');
+        dates.className = 'text-xs text-secondary';
+        dates.textContent = `Dipinjam ${loan.tanggal_pinjam} • Batas kembali ${loan.tanggal_jatuh_tempo} • Transaksi ${loan.kode_transaksi}`;
+        const status = document.createElement('p');
+        status.className = daysLeft < 0 ? 'text-sm font-semibold text-error' : 'text-sm font-semibold text-primary';
+        status.textContent = daysLeft < 0 ? `Terlambat ${Math.abs(daysLeft)} hari` : `${daysLeft} hari tersisa`;
+        details.append(title, dates, status);
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.className = 'w-full px-4 py-2.5 rounded-lg bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface font-semibold text-sm transition-colors';
+        action.textContent = loan.jumlah_perpanjangan ? 'Perpanjangan sudah digunakan' : 'Perpanjang 7 hari';
+        action.disabled = Boolean(loan.jumlah_perpanjangan);
+        action.addEventListener('click', () => perpanjangBuku(action, loan.id_peminjaman, books.join(', ')));
+        card.append(details, action);
+        activeList.append(card);
+      });
+      if (!activeResult.data.length) activeList.textContent = 'Tidak ada peminjaman aktif.';
+
+      historyBody.replaceChildren();
+      historyResult.data.forEach(loan => {
+        const row = historyBody.insertRow();
+        const books = loan.detail_peminjaman.map(item => item.buku?.judul).filter(Boolean).join(', ');
+        [loan.kode_transaksi, books, loan.tanggal_pinjam, loan.tanggal_kembali, `Rp${Number(loan.denda || 0).toLocaleString('id-ID')}`].forEach(value => {
+          const cell = row.insertCell();
+          cell.className = 'py-3.5 px-4 text-sm';
+          cell.textContent = value || '-';
+        });
+        const actionCell = row.insertCell();
+        actionCell.className = 'py-3.5 px-4 text-center';
+        const receipt = document.createElement('button');
+        receipt.type = 'button';
+        receipt.className = 'text-primary font-semibold';
+        receipt.textContent = 'Bukti';
+        receipt.addEventListener('click', () => unduhBukti(loan.kode_transaksi));
+        actionCell.append(receipt);
+      });
+    } catch (error) {
+      activeList.replaceChildren();
+      activeList.textContent = `Data peminjaman gagal dimuat: ${error.message}`;
+    }
+  }
+
+  window.addEventListener('load', loadMemberLoans, { once: true });
 </script></main><footer class="w-full bg-surface-container-low py-6 shadow-[0_-1px_6px_rgba(39,49,79,0.03)]"><div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-on-surface-variant font-label"><p>© 2024 UPT Perpustakaan UIN Walisongo Semarang. Hak cipta dilindungi.</p><div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Sistem Terhubung • v2.4.1</span></div></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>

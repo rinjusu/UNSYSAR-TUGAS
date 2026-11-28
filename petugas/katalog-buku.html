@@ -5,7 +5,7 @@ body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialias
 h1,h2,h3,h4{letter-spacing:-.01em}
 :focus-visible{outline:2px solid #008d5a;outline-offset:2px}
 </style></head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="p-6 flex items-center gap-3.5"><img alt="UNSYSAR Logo" class="h-10 w-10 object-contain flex-shrink-0" src="../assets/logo.png"><div class="flex flex-col"><span class="font-headline font-bold text-base text-on-surface leading-tight tracking-tight">UNSYSAR</span><span class="text-[11px] text-secondary font-medium leading-normal">UPT Perpustakaan UIN Walisongo</span></div></div><div class="px-4 py-2"><p class="px-3 text-[11px] font-bold uppercase tracking-wider text-secondary">Menu Utama</p></div><nav class="flex-1 px-3 space-y-1.5 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span>Dashboard &amp; Ringkasan</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 rounded-lg transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]" data-path="katalog-buku" href="katalog-buku.html"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Katalog &amp; Inventaris</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="sirkulasi" href="sirkulasi.html"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span>Sirkulasi &amp; Peminjaman</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="data-master" href="data-master.html"><span class="material-symbols-outlined text-[22px]">group</span><span>Data Master &amp; Anggota</span></a>
-<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">MySQL: db_perpustakaan</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="openModal('logoutModal')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-error text-secondary transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">Supabase API</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button onclick="openModal('logoutModal')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-error-container hover:text-error text-secondary transition-colors text-xs font-semibold ml-1 cursor-pointer" title="Keluar dari Sistem"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
 <!-- Top Banner / Editorial Header -->
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 pt-2">
 <div>
@@ -645,10 +645,36 @@ h1,h2,h3,h4{letter-spacing:-.01em}
     if (el) el.classList.add('hidden');
   }
 
-  function handleFormSubmit(e) {
+  async function handleFormSubmit(e) {
     e.preventDefault();
+    const form = e.currentTarget;
+    const fields = form.querySelectorAll('input:not([type="checkbox"]), select');
+    const [judul, isbn, tahun, kategoriSelect, penerbitSelect, stok, rak] = fields;
+    const authorCheckboxes = [...form.querySelectorAll('input[type="checkbox"]:checked')];
+    const { data: book, error } = await db.from('buku').insert([{
+      judul: judul.value.trim(),
+      isbn: isbn.value.trim(),
+      tahun_terbit: Number(tahun.value) || null,
+      id_kategori: Number(kategoriSelect.value) || null,
+      id_penerbit: Number(penerbitSelect.value) || null,
+      stok_total: Number(stok.value),
+      stok_tersedia: Number(stok.value),
+      lokasi_rak: rak.value.trim() || null
+    }]).select('id_buku').single();
+    if (error) {
+      alert(`Buku gagal disimpan: ${error.message}`);
+      return;
+    }
+
+    if (authorCheckboxes.length) {
+      const links = authorCheckboxes.map(input => ({ id_buku: book.id_buku, id_pengarang: Number(input.value) }));
+      const { error: authorError } = await db.from('buku_pengarang').insert(links);
+      if (authorError) alert(`Buku tersimpan, tetapi relasi pengarang gagal disimpan: ${authorError.message}`);
+    }
+
+    form.reset();
     closeModal('addBookModal');
-    alert('Pustaka buku baru berhasil dicatat ke dalam basis data.');
+    await loadBookManagement();
   }
 
   function setStockFilter(type, btn) {
@@ -660,6 +686,83 @@ h1,h2,h3,h4{letter-spacing:-.01em}
     btn.classList.add('bg-primary', 'text-on-primary');
     btn.classList.remove('hover:text-on-surface');
     applyFilters();
+  }
+
+  async function loadBookManagement() {
+    const tableBody = document.querySelector('#bookCatalogTable tbody');
+    try {
+      const [booksResult, categoriesResult, publishersResult, authorsResult] = await Promise.all([
+        db.from('buku').select('id_buku,isbn,judul,tahun_terbit,stok_total,stok_tersedia,lokasi_rak,kategori(id_kategori,nama_kategori),penerbit(id_penerbit,nama_penerbit),buku_pengarang(pengarang(id_pengarang,nama_pengarang))').order('judul'),
+        db.from('kategori').select('id_kategori,nama_kategori').order('nama_kategori'),
+        db.from('penerbit').select('id_penerbit,nama_penerbit').order('nama_penerbit'),
+        db.from('pengarang').select('id_pengarang,nama_pengarang').order('nama_pengarang')
+      ]);
+      const failed = [booksResult, categoriesResult, publishersResult, authorsResult].find(result => result.error);
+      if (failed) throw failed.error;
+
+      tableBody.replaceChildren();
+      booksResult.data.forEach((book, index) => {
+        const category = book.kategori?.nama_kategori || 'Tanpa Kategori';
+        const publisher = book.penerbit?.nama_penerbit || 'Tanpa Penerbit';
+        const authors = (book.buku_pengarang || []).map(link => link.pengarang?.nama_pengarang).filter(Boolean).join(', ') || 'Belum diisi';
+        const row = document.createElement('tr');
+        row.className = 'book-row bg-surface hover:bg-surface-container transition-colors rounded-xl group';
+        row.dataset.category = category;
+        row.dataset.publisher = publisher;
+        row.dataset.stock = book.stok_tersedia;
+        [index + 1, 'Buku', book.judul, category, publisher, authors, book.tahun_terbit || '-', `${book.stok_tersedia}/${book.stok_total}`, book.stok_tersedia ? 'Tersedia' : 'Habis'].forEach(value => {
+          const cell = document.createElement('td');
+          cell.className = 'px-4 py-3.5 text-sm text-on-surface';
+          cell.textContent = value;
+          row.append(cell);
+        });
+        const actions = document.createElement('td');
+        actions.className = 'px-4 py-3.5 text-right';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'p-1.5 rounded-lg text-error hover:bg-error-container';
+        remove.title = 'Hapus buku';
+        remove.textContent = 'Hapus';
+        remove.addEventListener('click', async () => {
+          if (!confirm(`Hapus buku "${book.judul}"?`)) return;
+          const { error: deleteError } = await db.from('buku').delete().eq('id_buku', book.id_buku);
+          if (deleteError) alert(`Buku gagal dihapus: ${deleteError.message}`);
+          else loadBookManagement();
+        });
+        actions.append(remove);
+        row.append(actions);
+        tableBody.append(row);
+      });
+
+      const modalForm = document.querySelector('#addBookModal form');
+      const selects = modalForm.querySelectorAll('select');
+      selects[0].replaceChildren(new Option('Pilih kategori', ''));
+      categoriesResult.data.forEach(item => selects[0].add(new Option(item.nama_kategori, item.id_kategori)));
+      selects[1].replaceChildren(new Option('Pilih penerbit', ''));
+      publishersResult.data.forEach(item => selects[1].add(new Option(item.nama_penerbit, item.id_penerbit)));
+      const authorBox = modalForm.querySelector('.grid.grid-cols-2.gap-2');
+      authorBox.replaceChildren();
+      authorsResult.data.forEach(author => {
+        const label = document.createElement('label');
+        label.className = 'flex items-center gap-2 cursor-pointer';
+        const checkbox = document.createElement('input');
+        checkbox.className = 'accent-primary rounded';
+        checkbox.type = 'checkbox';
+        checkbox.value = author.id_pengarang;
+        const text = document.createElement('span');
+        text.textContent = author.nama_pengarang;
+        label.append(checkbox, text);
+        authorBox.append(label);
+      });
+      applyFilters();
+    } catch (error) {
+      tableBody.replaceChildren();
+      const row = tableBody.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 10;
+      cell.className = 'p-4 text-error';
+      cell.textContent = `Katalog gagal dimuat dari Supabase: ${error.message}`;
+    }
   }
 
   function applyFilters() {
@@ -700,6 +803,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
   }
 
   document.getElementById('searchInput')?.addEventListener('input', applyFilters);
+  window.addEventListener('load', loadBookManagement, { once: true });
   document.getElementById('kategoriFilter')?.addEventListener('change', applyFilters);
   document.getElementById('penerbitFilter')?.addEventListener('change', applyFilters);
 </script></main></div>

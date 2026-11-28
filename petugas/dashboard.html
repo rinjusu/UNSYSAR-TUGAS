@@ -42,7 +42,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
-<form class="space-y-4 mt-4" onsubmit="event.preventDefault(); alert('Transaksi pinjam berhasil dicatat!'); document.getElementById('new-loan-modal').classList.add('hidden');">
+<form class="space-y-4 mt-4" onsubmit="submitDashboardLoan(event)">
 <div>
 <label class="block text-xs font-semibold text-on-surface mb-1.5">Pilih Mahasiswa Peminjam (NIM / Nama)</label>
 <select class="w-full px-3.5 py-2.5 rounded-lg bg-surface-container-low text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40">
@@ -118,4 +118,118 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="/js/supabase-config.js"></script>
+<script>
+	async function loadDashboardData() {
+		const [booksResult, studentsResult, loansResult] = await Promise.all([
+			db.from('buku').select('stok_total,stok_tersedia'),
+			db.from('mahasiswa').select('id_mahasiswa', { count: 'exact', head: true }),
+			db.from('peminjaman').select('id_peminjaman,kode_transaksi,tanggal_jatuh_tempo,tanggal_kembali,status_pinjam,denda,mahasiswa(nim,nama),detail_peminjaman(jumlah,buku(judul))').order('id_peminjaman', { ascending: false })
+		]);
+		const failed = [booksResult, studentsResult, loansResult].find(result => result.error);
+		if (failed) {
+			console.error('Dashboard Supabase:', failed.error.message);
+			return;
+		}
+
+		const books = booksResult.data;
+		const loans = loansResult.data;
+		const totalStock = books.reduce((total, book) => total + book.stok_total, 0);
+		const availableStock = books.reduce((total, book) => total + book.stok_tersedia, 0);
+		const activeLoans = loans.filter(loan => !loan.tanggal_kembali && loan.status_pinjam === 'Dipinjam');
+		const fines = loans.reduce((total, loan) => total + Number(loan.denda || 0), 0);
+		const labels = [...document.querySelectorAll('p')];
+		const setMetric = (label, value, suffix) => {
+			const labelNode = labels.find(node => node.textContent.trim() === label);
+			const valueNode = labelNode?.parentElement.querySelector('.text-3xl');
+			if (valueNode) valueNode.textContent = value;
+			const unitNode = valueNode?.nextElementSibling;
+			if (unitNode && suffix) unitNode.textContent = suffix;
+		};
+		setMetric('Total Koleksi', totalStock.toLocaleString('id-ID'), 'eksemplar');
+		setMetric('Mahasiswa Aktif', String(studentsResult.count ?? 0), 'terdaftar');
+		setMetric('Peminjaman Berjalan', String(activeLoans.reduce((total, loan) => total + loan.detail_peminjaman.reduce((count, item) => count + item.jumlah, 0), 0)), 'buku');
+		setMetric('Denda Kas Terkumpul', `Rp${fines.toLocaleString('id-ID')}`, '');
+
+		const body = document.querySelector('table tbody');
+		if (body) {
+			body.replaceChildren();
+			loans.slice(0, 8).forEach(loan => {
+				const row = body.insertRow();
+				const bookTitles = loan.detail_peminjaman.map(item => item.buku?.judul).filter(Boolean).join(', ');
+				[loan.kode_transaksi, loan.mahasiswa?.nama || '-', bookTitles, loan.tanggal_jatuh_tempo, loan.status_pinjam, `Rp${Number(loan.denda || 0).toLocaleString('id-ID')}`].forEach(value => {
+					const cell = row.insertCell();
+					cell.className = 'py-3 px-3 text-xs text-on-surface';
+					cell.textContent = value;
+				});
+			});
+		}
+
+		const selects = document.querySelectorAll('#new-loan-modal select');
+		const [studentResult, availableBooksResult] = await Promise.all([
+			db.from('mahasiswa').select('id_mahasiswa,nim,nama,prodi').order('nama'),
+			db.from('buku').select('id_buku,judul,stok_tersedia').gt('stok_tersedia', 0).order('judul')
+		]);
+		if (!studentResult.error && !availableBooksResult.error) {
+			selects[0].replaceChildren(new Option('Pilih mahasiswa...', ''));
+			studentResult.data.forEach(student => selects[0].add(new Option(`${student.nim} - ${student.nama} (${student.prodi})`, student.id_mahasiswa)));
+			selects[1].replaceChildren(new Option('Pilih buku...', ''));
+			availableBooksResult.data.forEach(book => selects[1].add(new Option(`${book.judul} (Stok: ${book.stok_tersedia})`, book.id_buku)));
+		}
+	}
+
+	async function submitDashboardLoan(event) {
+		event.preventDefault();
+		const form = event.currentTarget;
+		const [studentSelect, bookSelect] = form.querySelectorAll('select');
+		const studentId = Number(studentSelect.value);
+		const bookId = Number(bookSelect.value);
+		if (!studentId || !bookId) {
+			alert('Pilih mahasiswa dan buku terlebih dahulu.');
+			return;
+		}
+
+		const { data: book, error: bookError } = await db.from('buku').select('stok_tersedia').eq('id_buku', bookId).single();
+		if (bookError || !book?.stok_tersedia) {
+			alert(bookError ? bookError.message : 'Stok buku sudah habis.');
+			return;
+		}
+		const today = new Date();
+		const due = new Date(today);
+		due.setDate(due.getDate() + 7);
+		const asDate = value => value.toISOString().slice(0, 10);
+		const user = JSON.parse(sessionStorage.getItem('unsysar_user') || 'null');
+		const code = `TR-${today.getFullYear()}-${Date.now().toString().slice(-6)}`;
+		const { data: loan, error: loanError } = await db.from('peminjaman').insert([{
+			kode_transaksi: code,
+			id_mahasiswa: studentId,
+			id_petugas: user?.id_petugas || null,
+			tanggal_pinjam: asDate(today),
+			tanggal_jatuh_tempo: asDate(due),
+			status_pinjam: 'Dipinjam',
+			denda: 0
+		}]).select('id_peminjaman').single();
+		if (loanError) {
+			alert(`Transaksi gagal disimpan: ${loanError.message}`);
+			return;
+		}
+		const { error: detailError } = await db.from('detail_peminjaman').insert([{ id_peminjaman: loan.id_peminjaman, id_buku: bookId, jumlah: 1 }]);
+		if (detailError) {
+			await db.from('peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+			alert(`Detail transaksi gagal disimpan: ${detailError.message}`);
+			return;
+		}
+		const { data: updatedBook, error: stockError } = await db.from('buku').update({ stok_tersedia: book.stok_tersedia - 1 }).eq('id_buku', bookId).gt('stok_tersedia', 0).select('id_buku').maybeSingle();
+		if (stockError || !updatedBook) {
+			await db.from('detail_peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+			await db.from('peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+			alert(stockError ? stockError.message : 'Stok buku sudah habis.');
+			return;
+		}
+		document.getElementById('new-loan-modal').classList.add('hidden');
+		form.reset();
+		await loadDashboardData();
+	}
+
+	window.addEventListener('load', loadDashboardData, { once: true });
+</script>
 </body></html>

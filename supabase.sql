@@ -63,6 +63,11 @@ CREATE TABLE petugas (
     jabatan VARCHAR(100) DEFAULT 'Staf Sirkulasi'
 );
 
+-- Registration profile fields. Run these ALTER statements on an existing project.
+ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS telepon VARCHAR(30);
+ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS alamat TEXT;
+ALTER TABLE mahasiswa ADD COLUMN IF NOT EXISTS pin_loker VARCHAR(6);
+
 -- ==========================================
 -- 4. TABEL TRANSAKSI PEMINJAMAN & DETAIL
 -- ==========================================
@@ -76,8 +81,11 @@ CREATE TABLE peminjaman (
     tanggal_jatuh_tempo DATE NOT NULL,
     tanggal_kembali DATE,
     status_pinjam VARCHAR(30) NOT NULL DEFAULT 'Dipinjam', -- 'Dipinjam', 'Dikembalikan', 'Terlambat'
-    denda INT NOT NULL DEFAULT 0
+    denda INT NOT NULL DEFAULT 0,
+    jumlah_perpanjangan INT NOT NULL DEFAULT 0 CHECK (jumlah_perpanjangan BETWEEN 0 AND 1)
 );
+
+ALTER TABLE peminjaman ADD COLUMN IF NOT EXISTS jumlah_perpanjangan INT NOT NULL DEFAULT 0;
 
 CREATE TABLE detail_peminjaman (
     id_detail SERIAL PRIMARY KEY,
@@ -88,7 +96,31 @@ CREATE TABLE detail_peminjaman (
 );
 
 -- ==========================================
--- 5. DATA AWAL (SEED DATA SINKRON UNSYSAR)
+-- 5. SMART LOCKER & ACCESS LOG
+-- ==========================================
+
+CREATE TABLE IF NOT EXISTS loker (
+    id_loker VARCHAR(10) PRIMARY KEY,
+    is_occupied BOOLEAN NOT NULL DEFAULT FALSE,
+    nim_mahasiswa VARCHAR(20) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS akses_loker (
+    id_akses BIGSERIAL PRIMARY KEY,
+    nim_mahasiswa VARCHAR(20) REFERENCES mahasiswa(nim) ON DELETE SET NULL,
+    id_loker VARCHAR(10) REFERENCES loker(id_loker) ON DELETE SET NULL,
+    waktu_akses TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    status_akses VARCHAR(30) NOT NULL
+);
+
+INSERT INTO loker (id_loker)
+SELECT 'L-' || LPAD(slot::TEXT, 2, '0')
+FROM GENERATE_SERIES(1, 80) AS slots(slot)
+ON CONFLICT (id_loker) DO NOTHING;
+
+-- ==========================================
+-- 6. DATA AWAL (SEED DATA SINKRON UNSYSAR)
 -- ==========================================
 
 INSERT INTO kategori (nama_kategori) VALUES
@@ -121,6 +153,8 @@ INSERT INTO buku (isbn, judul, id_kategori, id_penerbit, tahun_terbit, stok_tota
 ('978-0-13-359162-0', 'Sistem Operasi Modern', 4, 3, 2022, 5, 5, 'Rak A-03'),
 ('978-979-29-6789-1', 'Analisis dan Desain Sistem Informasi', 6, 2, 2021, 8, 8, 'Rak C-01'),
 ('978-602-04-8912-5', 'Jaringan Komputer dan Keamanan Siber', 3, 4, 2023, 6, 6, 'Rak A-04');
+
+SELECT setval(pg_get_serial_sequence('buku', 'id_buku'), COALESCE(MAX(id_buku), 1), COUNT(*) > 0) FROM buku;
 
 -- Relasi M:N Buku - Pengarang (termasuk multi-pengarang)
 INSERT INTO buku_pengarang (id_buku, id_pengarang) VALUES

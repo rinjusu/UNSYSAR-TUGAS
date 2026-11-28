@@ -214,13 +214,13 @@ h1,h2,h3,h4{letter-spacing:-.01em}
       if (type === 'mahasiswa') {
         switchRole('mahasiswa');
         inputId.value = "2311102007";
-        inputPwd.value = "123456";
+        inputPwd.value = "mhs123";
         showToast('Kredensial Mahasiswa Demo (Putri Maharani) berhasil diisi.', 'success');
       } else {
         switchRole('petugas');
-        inputId.value = "rina.w";
-        inputPwd.value = "sirkulasi2024!";
-        showToast('Kredensial Petugas Demo (Rina Wulandini) berhasil diisi.', 'info');
+        inputId.value = "198805122015031002";
+        inputPwd.value = "admin123";
+        showToast('Kredensial Petugas Demo (Hendra Wijaya) berhasil diisi.', 'info');
       }
     }
 
@@ -245,7 +245,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
         btn.classList.remove('animate-pulse', 'bg-primary-fixed');
         switchRole('mahasiswa');
         document.getElementById('input-identifier').value = "2311102007";
-        document.getElementById('input-password').value = "••••••";
+        document.getElementById('input-password').value = "mhs123";
         showToast('KTM Terdeteksi: Putri Maharani (NIM: 2311102007). Mengarahkan ke dasbor peminjaman...', 'success');
       }, 1000);
     }
@@ -261,35 +261,38 @@ h1,h2,h3,h4{letter-spacing:-.01em}
       btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memverifikasi Database...</span>';
 
       let userData = null;
-
-      if (currentRole === 'mahasiswa') {
-        const { data } = await db
-          .from('mahasiswa')
-          .select('*')
-          .eq('nim', identifier)
-          .eq('password', password)
-          .maybeSingle();
-
-        if (data) userData = data;
-        else if (identifier === '2311102007' && password === '123456') {
-          userData = { nim: '2311102007', nama: 'Putri Maharani', prodi: 'Sistem Informasi' };
+      let loginError = null;
+      try {
+        if (currentRole === 'mahasiswa') {
+          const { data, error } = await db
+            .from('mahasiswa')
+            .select('id_mahasiswa,nim,nama,prodi,email,status_akun')
+            .eq('nim', identifier)
+            .eq('password', password)
+            .maybeSingle();
+          userData = data;
+          loginError = error;
+        } else {
+          const { data, error } = await db
+            .from('petugas')
+            .select('id_petugas,nip,nama_petugas,email,jabatan')
+            .or(`nip.eq.${identifier},email.eq.${identifier}`)
+            .eq('password', password)
+            .maybeSingle();
+          userData = data;
+          loginError = error;
         }
-      } else {
-        const { data } = await db
-          .from('petugas')
-          .select('*')
-          .or(`nip.eq.${identifier},email.eq.${identifier}`)
-          .eq('password', password)
-          .maybeSingle();
-
-        if (data) userData = data;
-        else if (identifier === 'rina.w' && password === 'sirkulasi2024!') {
-          userData = { nip: 'rina.w', nama_petugas: 'Rina Wulandini' };
-        }
+      } catch (error) {
+        loginError = error;
       }
 
       btn.disabled = false;
       btn.innerHTML = originalText;
+
+      if (loginError) {
+        showToast(`Tidak dapat memverifikasi akun di Supabase: ${loginError.message}`, 'info');
+        return;
+      }
 
       if (!userData) {
         showToast('NIM/NIP atau Password tidak cocok dengan data di database!', 'info');

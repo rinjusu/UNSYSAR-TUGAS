@@ -31,7 +31,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="text-xs font-medium truncate">Aktivasi KTM</span>
 </div>
 </div>
-<form class="space-y-4" id="regForm" onsubmit="event.preventDefault();">
+<form class="space-y-4" id="regForm" onsubmit="triggerRegistrationSuccess(event)">
 <div>
 <label class="block text-xs font-label font-bold text-on-surface uppercase tracking-wider mb-1.5" for="nimInput">
             Nomor Induk Mahasiswa (NIM) <span class="text-error">*</span>
@@ -40,7 +40,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">pin</span>
 </span>
-<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="nimInput" maxlength="12" placeholder="Contoh: 2311404001" type="text" value="2311404001">
+<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="nimInput" inputmode="numeric" maxlength="12" minlength="10" pattern="[0-9]{10,12}" placeholder="Contoh: 2311404001" required type="text" autocomplete="username">
 </div>
 <p class="text-[11px] font-label text-on-surface-variant mt-1">Gunakan 10-12 digit angka resmi yang tertera pada Kartu Rencana Studi (KRS).</p>
 </div>
@@ -52,7 +52,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">badge</span>
 </span>
-<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="nameInput" placeholder="Sesuai KTM / KTP resmi" type="text" value="Eko Prasetyo">
+<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="nameInput" placeholder="Sesuai KTM / KTP resmi" required type="text" autocomplete="name">
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -85,7 +85,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">chat</span>
 </span>
-<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="phoneInput" placeholder="081345678901" type="tel" value="081345678901">
+<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="phoneInput" inputmode="tel" placeholder="081345678901" required type="tel" autocomplete="tel">
 </div>
 <p class="text-[11px] font-label text-on-surface-variant mt-1">Digunakan untuk notifikasi pengembalian H-2.</p>
 </div>
@@ -98,7 +98,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute top-3 left-3.5 flex items-start pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">location_on</span>
 </span>
-<textarea class="w-full pl-10 pr-4 py-2.5 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all resize-none" id="addressInput" placeholder="Alamat kost / kontrakan / rumah tinggal saat kuliah" rows="2">Jl. Flamboyan No. 7, Semarang Timur</textarea>
+<textarea class="w-full pl-10 pr-4 py-2.5 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all resize-none" id="addressInput" placeholder="Alamat kost / kontrakan / rumah tinggal saat kuliah" required rows="2" autocomplete="street-address"></textarea>
 </div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -110,7 +110,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">lock</span>
 </span>
-<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="passInput" placeholder="Min. 8 karakter" type="password" value="UnsysarLibrary2024!">
+<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all" id="passInput" minlength="8" placeholder="Min. 8 karakter" required type="password" autocomplete="new-password">
 </div>
 </div>
 <div>
@@ -121,7 +121,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">dialpad</span>
 </span>
-<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all tracking-widest" id="pinInput" maxlength="6" placeholder="6 angka rahasia" type="password" value="123456">
+<input class="w-full pl-10 pr-4 py-3 rounded-DEFAULT bg-surface-container-low text-on-surface placeholder:text-outline font-label text-sm focus:outline-none focus:bg-surface-container transition-all tracking-widest" id="pinInput" inputmode="numeric" maxlength="6" minlength="6" pattern="[0-9]{6}" placeholder="6 angka rahasia" required type="password" autocomplete="new-password">
 </div>
 </div>
 </div>
@@ -138,7 +138,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </label>
 </div>
 <div class="pt-2 space-y-3">
-<button class="w-full py-3.5 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]" onclick="triggerRegistrationSuccess()" type="button">
+<button id="registerButton" class="w-full py-3.5 px-6 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label font-bold text-sm flex items-center justify-center gap-2 transition-all shadow-sm active:scale-[0.99]" type="submit">
 <span class="material-symbols-outlined text-lg">check_circle</span>
             Kirim Pendaftaran &amp; Buat Akun
           </button>
@@ -175,30 +175,53 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </div>
 </div>
 </div>
+<p id="registration-status" class="text-sm text-center" role="status" aria-live="polite"></p>
 <script>
-  window.triggerRegistrationSuccess = async function() {
+  window.triggerRegistrationSuccess = async function(event) {
+    event.preventDefault();
     const nim = document.getElementById('nimInput').value.trim();
     const nama = document.getElementById('nameInput').value.trim();
-    const prodi = document.getElementById('prodiInput').value;
-    const password = document.getElementById('passInput').value.trim();
+    const prodi = document.getElementById('prodiInput').value.trim();
+    const telepon = document.getElementById('phoneInput').value.trim();
+    const alamat = document.getElementById('addressInput').value.trim();
+    const password = document.getElementById('passInput').value;
+    const pinLoker = document.getElementById('pinInput').value;
     const email = `${nim}@student.walisongo.ac.id`;
+    const status = document.getElementById('registration-status');
+    const button = document.getElementById('registerButton');
 
-    if (!nim || !nama || !password) {
-      alert('Mohon lengkapi NIM, Nama Lengkap, dan Password.');
+    if (!document.getElementById('regForm').reportValidity()) {
       return;
     }
 
-    const { error } = await db
-      .from('mahasiswa')
-      .insert([{ nim, nama, prodi, email, password }]);
+    status.textContent = '';
+    button.disabled = true;
+    button.innerText = 'Menyimpan pendaftaran...';
 
-    if (error) {
-      alert('Gagal mendaftar: ' + (error.code === '23505' ? 'NIM sudah terdaftar!' : error.message));
-      return;
+    try {
+      const { error } = await db
+        .from('mahasiswa')
+        .insert([{ nim, nama, prodi, email, password, telepon, alamat, pin_loker: pinLoker }]);
+
+      if (error) {
+        status.textContent = error.code === '23505'
+          ? 'NIM atau akun dengan data tersebut sudah terdaftar.'
+          : `Pendaftaran gagal: ${error.message}`;
+        status.className = 'text-sm text-center text-error';
+        return;
+      }
+
+      status.textContent = 'Pendaftaran berhasil. Silakan masuk menggunakan NIM dan password yang baru dibuat.';
+      status.className = 'text-sm text-center text-primary';
+      document.getElementById('regForm').reset();
+      window.setTimeout(() => { window.location.href = 'index.html'; }, 1400);
+    } catch (error) {
+      status.textContent = `Tidak dapat terhubung ke Supabase: ${error.message || 'periksa koneksi internet dan konfigurasi.'}`;
+      status.className = 'text-sm text-center text-error';
+    } finally {
+      button.disabled = false;
+      button.innerHTML = '<span class="material-symbols-outlined text-lg">check_circle</span> Kirim Pendaftaran &amp; Buat Akun';
     }
-
-    alert(`Pendaftaran Berhasil! Akun ${nama} (${nim}) sudah tersimpan di database Supabase.`);
-    window.location.href = 'index.html';
   };
 </script>
 </main><footer class="w-full bg-surface-container-low py-6 shadow-[0_-1px_6px_rgba(39,49,79,0.03)] px-6"><div class="max-w-[620px] mx-auto text-center"><div class="text-xs font-label text-on-surface-variant flex flex-col gap-1"><p class="font-medium text-on-surface">UPT Perpustakaan Pusat UIN Walisongo Semarang • Akreditasi A</p><p>© 2026 UIN Walisongo Semarang. Seluruh hak cipta dilindungi.</p></div></div></footer>

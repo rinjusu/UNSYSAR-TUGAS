@@ -48,6 +48,72 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 <option value="Basis Data">Basis Data</option>
 <option value="Pemrograman">Pemrograman</option>
 <option value="Sistem Operasi">Sistem Operasi</option>
+  async function loadStudentCatalog() {
+    const list = document.getElementById('catalogList');
+    try {
+      const { data, error } = await db
+        .from('buku')
+        .select('id_buku,judul,stok_tersedia,lokasi_rak,kategori(nama_kategori),buku_pengarang(pengarang(nama_pengarang))')
+        .gt('stok_tersedia', 0)
+        .order('judul');
+      if (error) throw error;
+
+      list.replaceChildren();
+      const categories = new Set();
+      data.forEach(book => {
+        const category = book.kategori?.nama_kategori || 'Tanpa Kategori';
+        const authors = (book.buku_pengarang || []).map(link => link.pengarang?.nama_pengarang).filter(Boolean).join(', ') || 'Belum diisi';
+        categories.add(category);
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card';
+        card.dataset.category = category;
+        const details = document.createElement('div');
+        details.className = 'flex items-start gap-3.5';
+        details.innerHTML = '<div class="w-12 h-14 bg-surface-container rounded-lg flex items-center justify-center text-primary shrink-0"><span class="material-symbols-outlined text-[20px]">menu_book</span></div>';
+        const text = document.createElement('div');
+        text.className = 'space-y-1';
+        const categoryLabel = document.createElement('span');
+        categoryLabel.className = 'text-[11px] font-medium text-tertiary uppercase tracking-wider';
+        categoryLabel.textContent = category;
+        const heading = document.createElement('h3');
+        heading.className = 'font-headline font-semibold text-base text-on-surface leading-tight';
+        heading.textContent = book.judul;
+        const author = document.createElement('p');
+        author.className = 'text-xs text-on-surface-variant';
+        author.textContent = `Pengarang: ${authors}`;
+        const info = document.createElement('p');
+        info.className = 'text-xs text-primary font-medium pt-1';
+        info.textContent = `${book.stok_tersedia} eksemplar tersedia • ${book.lokasi_rak || 'Rak belum ditentukan'}`;
+        text.append(categoryLabel, heading, author, info);
+        details.append(text);
+        const actions = document.createElement('div');
+        actions.className = 'flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5';
+        button.innerHTML = '<span class="material-symbols-outlined text-[16px]">bookmark_add</span> Pinjam Mandiri';
+        button.addEventListener('click', () => selectBook(book.id_buku, book.judul, authors, book.lokasi_rak || '-', `${book.stok_tersedia} tersedia`, book.stok_tersedia));
+        actions.append(button);
+        card.append(details, actions);
+        list.append(card);
+      });
+
+      const categorySelect = document.getElementById('categorySelect');
+      categorySelect.replaceChildren(new Option('Semua Kategori', 'all'));
+      [...categories].sort().forEach(category => categorySelect.add(new Option(category, category)));
+      const count = list.previousElementSibling?.querySelector('span');
+      if (count) count.textContent = `${data.length} Judul Terdaftar`;
+      filterKatalog();
+    } catch (error) {
+      list.replaceChildren();
+      const message = document.createElement('p');
+      message.className = 'rounded-lg bg-error-container p-4 text-sm text-on-error-container';
+      message.textContent = `Katalog gagal dimuat: ${error.message}`;
+      list.append(message);
+    }
+  }
+
+  window.addEventListener('load', loadStudentCatalog, { once: true });
 <option value="Jaringan Komputer">Jaringan Komputer</option>
 <option value="Matematika">Matematika</option>
 <option value="Bisnis">Bisnis</option>
@@ -292,7 +358,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
           Buku <strong class="text-on-surface" id="modalBookTitle">Basis Data Relasional</strong> siap diambil dengan kode booking:
         </p>
 <div class="my-3 py-2 px-3 bg-surface-container-low rounded-lg font-mono text-sm font-bold text-primary tracking-wider">
-          UNS-2024-8842
+          <span id="bookingCodeDisplay">Menunggu transaksi</span>
         </div>
 <p class="text-[11px] text-on-surface-variant" id="modalPickupText">
           Silakan ambil di Meja Sirkulasi Kampus 3 sebelum besok pukul 15.30 WIB.
@@ -307,11 +373,15 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </div>
 </div>
 <script>
-  function selectBook(title, author, rak, stock) {
+  let selectedBookId = null;
+
+  function selectBook(id, title, author, rak, stock, available) {
+    selectedBookId = id;
     document.getElementById('bookTitleDisplay').innerText = title;
     document.getElementById('bookAuthorDisplay').innerText = author;
     document.getElementById('bookRakTag').innerText = 'Rak ' + rak;
     document.getElementById('bookStockDisplay').innerText = stock;
+    document.getElementById('bookStockDisplay').dataset.available = available;
     
     // Smooth scroll to sidebar on mobile
     if (window.innerWidth < 1024) {
@@ -319,15 +389,68 @@ h1,h2,h3,h4{letter-spacing:-.01em}
     }
   }
 
-  function confirmBorrowing() {
+  async function confirmBorrowing() {
     const title = document.getElementById('bookTitleDisplay').innerText;
+    const user = JSON.parse(sessionStorage.getItem('unsysar_user') || 'null');
+    if (!selectedBookId || !user?.id_mahasiswa) {
+      alert('Sesi mahasiswa tidak ditemukan. Silakan masuk kembali.');
+      return;
+    }
+
     const locationRadios = document.getElementsByName('pickupLocation');
     let locationVal = 'sirkulasi';
     for (let r of locationRadios) {
       if (r.checked) locationVal = r.value;
     }
 
+    const today = new Date();
+    const dueDate = new Date(today);
+    dueDate.setDate(dueDate.getDate() + 7);
+    const asDate = value => value.toISOString().slice(0, 10);
+    const transactionCode = `TR-${today.getFullYear()}-${Date.now().toString().slice(-6)}`;
+    const { data: loan, error: loanError } = await db
+      .from('peminjaman')
+      .insert([{
+        kode_transaksi: transactionCode,
+        id_mahasiswa: user.id_mahasiswa,
+        tanggal_pinjam: asDate(today),
+        tanggal_jatuh_tempo: asDate(dueDate),
+        status_pinjam: 'Dipinjam',
+        denda: 0
+      }])
+      .select('id_peminjaman')
+      .single();
+    if (loanError) {
+      alert(`Peminjaman gagal disimpan: ${loanError.message}`);
+      return;
+    }
+
+    const { error: detailError } = await db
+      .from('detail_peminjaman')
+      .insert([{ id_peminjaman: loan.id_peminjaman, id_buku: selectedBookId, jumlah: 1 }]);
+    if (detailError) {
+      await db.from('peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+      alert(`Detail peminjaman gagal disimpan: ${detailError.message}`);
+      return;
+    }
+
+    const available = Number(document.getElementById('bookStockDisplay').dataset.available);
+    const { data: updatedBook, error: stockError } = await db
+      .from('buku')
+      .update({ stok_tersedia: Math.max(0, available - 1) })
+      .eq('id_buku', selectedBookId)
+      .gt('stok_tersedia', 0)
+      .select('id_buku')
+      .maybeSingle();
+    if (stockError || !updatedBook) {
+      await db.from('detail_peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+      await db.from('peminjaman').delete().eq('id_peminjaman', loan.id_peminjaman);
+      alert(stockError ? `Stok gagal diperbarui: ${stockError.message}` : 'Stok buku sudah habis.');
+      return;
+    }
+
     document.getElementById('modalBookTitle').innerText = title;
+    document.getElementById('bookingCodeDisplay').innerText = transactionCode;
     const pickupText = document.getElementById('modalPickupText');
     if (locationVal === 'locker') {
       pickupText.innerText = 'Silakan gunakan PIN 4910 pada Smart Locker 24 Jam Lobby Utama dalam kurun waktu 24 jam.';
