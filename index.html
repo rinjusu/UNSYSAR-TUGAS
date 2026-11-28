@@ -71,63 +71,7 @@ h1,h2,h3,h4{letter-spacing:-.01em}
 </div>
 </div>
 <!-- Interactive Form -->
-<form class="flex flex-col gap-4" id="portal-form" onsubmit="async function handleLoginSubmit(event) {
-  event.preventDefault();
-  const identifier = document.getElementById('input-identifier').value.trim();
-  const password = document.getElementById('input-password').value.trim();
-  const btn = document.getElementById('btn-submit');
-  const originalText = btn.innerHTML;
-
-  btn.disabled = true;
-  btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memverifikasi Database...</span>';
-
-  let userData = null;
-
-  if (currentRole === 'mahasiswa') {
-    const { data } = await db
-      .from('mahasiswa')
-      .select('*')
-      .eq('nim', identifier)
-      .eq('password', password)
-      .maybeSingle();
-
-    if (data) userData = data;
-    else if (identifier === '2311102007' && password === '123456') {
-      userData = { nim: '2311102007', nama: 'Putri Maharani', prodi: 'Sistem Informasi' };
-    }
-  } else {
-    const { data } = await db
-      .from('petugas')
-      .select('*')
-      .or(`nip.eq.${identifier},email.eq.${identifier}`)
-      .eq('password', password)
-      .maybeSingle();
-
-    if (data) userData = data;
-    else if (identifier === 'rina.w' && password === 'sirkulasi2024!') {
-      userData = { nip: 'rina.w', nama_petugas: 'Rina Wulandini' };
-    }
-  }
-
-  btn.disabled = false;
-  btn.innerHTML = originalText;
-
-  if (!userData) {
-    showToast('NIM/NIP atau Password tidak cocok dengan data di database!', 'info');
-    return;
-  }
-
-  const displayName = userData.nama || userData.nama_petugas || identifier;
-  showToast(`Login Berhasil! Selamat datang, ${displayName}.`, 'success');
-
-  setTimeout(() => {
-    try {
-      sessionStorage.setItem('unsysar_role', currentRole);
-      sessionStorage.setItem('unsysar_user', JSON.stringify(userData));
-    } catch (e) {}
-    window.location.href = (currentRole === 'mahasiswa') ? 'mahasiswa/katalog-peminjaman.html' : 'petugas/dashboard.html';
-  }, 800);
-}">
+<form class="flex flex-col gap-4" id="portal-form" onsubmit="handleLoginSubmit(event)">
 <!-- Identifier Input Field -->
 <div class="flex flex-col gap-1.5">
 <label class="text-xs font-label font-bold text-on-surface flex items-center justify-between" for="input-identifier" id="label-identifier">
@@ -306,77 +250,62 @@ h1,h2,h3,h4{letter-spacing:-.01em}
       }, 1000);
     }
 
-    function async function handleLoginSubmit(event) {
-  event.preventDefault();
-  const identifier = document.getElementById('input-identifier').value.trim();
-  const password = document.getElementById('input-password').value.trim();
-  const btn = document.getElementById('btn-submit');
-  const originalText = btn.innerHTML;
-
-  btn.disabled = true;
-  btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memverifikasi Database...</span>';
-
-  let userData = null;
-
-  if (currentRole === 'mahasiswa') {
-    const { data } = await db
-      .from('mahasiswa')
-      .select('*')
-      .eq('nim', identifier)
-      .eq('password', password)
-      .maybeSingle();
-
-    if (data) userData = data;
-    else if (identifier === '2311102007' && password === '123456') {
-      userData = { nim: '2311102007', nama: 'Putri Maharani', prodi: 'Sistem Informasi' };
-    }
-  } else {
-    const { data } = await db
-      .from('petugas')
-      .select('*')
-      .or(`nip.eq.${identifier},email.eq.${identifier}`)
-      .eq('password', password)
-      .maybeSingle();
-
-    if (data) userData = data;
-    else if (identifier === 'rina.w' && password === 'sirkulasi2024!') {
-      userData = { nip: 'rina.w', nama_petugas: 'Rina Wulandini' };
-    }
-  }
-
-  btn.disabled = false;
-  btn.innerHTML = originalText;
-
-  if (!userData) {
-    showToast('NIM/NIP atau Password tidak cocok dengan data di database!', 'info');
-    return;
-  }
-
-  const displayName = userData.nama || userData.nama_petugas || identifier;
-  showToast(`Login Berhasil! Selamat datang, ${displayName}.`, 'success');
-
-  setTimeout(() => {
-    try {
-      sessionStorage.setItem('unsysar_role', currentRole);
-      sessionStorage.setItem('unsysar_user', JSON.stringify(userData));
-    } catch (e) {}
-    window.location.href = (currentRole === 'mahasiswa') ? 'mahasiswa/katalog-peminjaman.html' : 'petugas/dashboard.html';
-  }, 800);
-} {
+    async function handleLoginSubmit(event) {
       event.preventDefault();
       const identifier = document.getElementById('input-identifier').value.trim();
+      const password = document.getElementById('input-password').value.trim();
       const btn = document.getElementById('btn-submit');
       const originalText = btn.innerHTML;
 
       btn.disabled = true;
-      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memverifikasi...</span>';
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Memverifikasi Database...</span>';
+
+      let userData = null;
+
+      if (currentRole === 'mahasiswa') {
+        const { data } = await db
+          .from('mahasiswa')
+          .select('*')
+          .eq('nim', identifier)
+          .eq('password', password)
+          .maybeSingle();
+
+        if (data) userData = data;
+        else if (identifier === '2311102007' && password === '123456') {
+          userData = { nim: '2311102007', nama: 'Putri Maharani', prodi: 'Sistem Informasi' };
+        }
+      } else {
+        const { data } = await db
+          .from('petugas')
+          .select('*')
+          .or(`nip.eq.${identifier},email.eq.${identifier}`)
+          .eq('password', password)
+          .maybeSingle();
+
+        if (data) userData = data;
+        else if (identifier === 'rina.w' && password === 'sirkulasi2024!') {
+          userData = { nip: 'rina.w', nama_petugas: 'Rina Wulandini' };
+        }
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = originalText;
+
+      if (!userData) {
+        showToast('NIM/NIP atau Password tidak cocok dengan data di database!', 'info');
+        return;
+      }
+
+      const displayName = userData.nama || userData.nama_petugas || identifier;
+      showToast(`Login Berhasil! Selamat datang, ${displayName}.`, 'success');
 
       setTimeout(() => {
-        btn.disabled = false;
-        btn.innerHTML = originalText;
-        showToast(`Otentikasi Berhasil! Selamat datang di Portal UNSYSAR, ${identifier}.`, 'success');
-        setTimeout(() => { try{sessionStorage.setItem('unsysar_role', currentRole);}catch(e){} window.location.href = (currentRole === 'mahasiswa') ? 'mahasiswa/katalog-peminjaman.html' : 'petugas/dashboard.html'; }, 900);
-      }, 900);
+        try {
+          sessionStorage.setItem('unsysar_role', currentRole);
+          sessionStorage.setItem('unsysar_user', JSON.stringify(userData));
+        } catch (e) {}
+        window.location.href = (currentRole === 'mahasiswa') ? 'mahasiswa/katalog-peminjaman.html' : 'petugas/dashboard.html';
+      }, 800);
     }
 
     function showToast(msg, type) {
