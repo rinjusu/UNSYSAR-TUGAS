@@ -88,19 +88,59 @@ aside#app-sidebar > div:last-child {
 }
 
 /* ==========================================================
-   GARIS TEPI
-   Jangan memberi border global ke semua elemen: kartu, input,
-   dan tombol sudah punya latar/shadow sendiri sehingga garis
-   tambahan membuat tampilan terlihat "dobel outline".
+   OUTLINE DI SETIAP ELEMEN
+   Semua kartu, tombol, input, tabel, badge, dan panel diberi
+   garis tepi supaya batas antar-elemen jelas.
    ========================================================== */
+:root {
+  --line: #8fa098;
+  --line-soft: #b7c4bd;
+}
+
+body header,
+body footer,
+body section,
+body article,
+body nav,
+body aside,
+body main > div,
+body details,
+body dialog,
+body button,
+body input:not([type="checkbox"]):not([type="radio"]),
+body select,
+body textarea,
+body img,
+body table,
+body [class*="rounded"],
+body [class*="shadow"] {
+  border: 1px solid var(--line);
+}
+
+/* Elemen kecil / dekoratif tidak perlu garis (titik status, ikon) */
+body .material-symbols-outlined,
+body [class*="w-1.5"][class*="h-1.5"],
+body [class*="w-2"][class*="h-2"]:not([class*="w-2."]) {
+  border: 0;
+}
+
+/* Tabel: sel diberi garis tipis */
 body table {
   border-collapse: collapse;
   width: 100%;
 }
+body th,
+body td {
+  border: 1px solid var(--line-soft);
+}
+body thead th {
+  border-bottom: 2px solid var(--line);
+}
 
-/* Panel di dalam sidebar gelap memakai garis terang tipis */
-body aside#app-sidebar {
-  border: 0;
+/* Panel di dalam sidebar gelap: garis terang */
+body aside#app-sidebar,
+body aside#app-sidebar [class*="rounded"] {
+  border-color: rgba(255, 255, 255, 0.35);
 }
 
 /* Garis pada elemen yang sedang fokus */
