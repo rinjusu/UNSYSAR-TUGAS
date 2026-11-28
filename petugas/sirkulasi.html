@@ -1,0 +1,843 @@
+<!DOCTYPE html><html lang="id"><head><script>try{if(sessionStorage.getItem('unsysar_role')!=='petugas'){location.replace('../index.html');}}catch(e){}</script><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary":"#008d5a","on-surface":"#27314f","on-primary":"#ffffff","surface":"#f5f7f6","background":"#f5f7f6","on-surface-variant":"#5b6176","surface-container-lowest":"#ffffff","outline-variant":"#d3dad6","on-background":"#27314f","secondary-fixed-dim":"#cdd8d2","surface-container-low":"#f1f4f2","on-secondary-fixed":"#1b2237","tertiary-fixed-dim":"#ecd27a","tertiary-container":"#d9b94a","surface-tint":"#008d5a","outline":"#7a808d","error-container":"#ffdad8","primary-container":"#1fa672","on-error-container":"#690005","secondary-container":"#e3ebe7","surface-bright":"#fafcfb","tertiary-fixed":"#fbe9a6","on-secondary-fixed-variant":"#3b4360","inverse-surface":"#203731","secondary":"#5b6176","on-secondary-container":"#27314f","tertiary":"#8a6a12","surface-container-high":"#e4eae6","on-tertiary-fixed":"#231a00","secondary-fixed":"#e3ebe7","error":"#b83230","surface-container":"#ebf0ed","surface-dim":"#d3dad6","on-primary-fixed-variant":"#006b44","surface-variant":"#e2e8e4","on-primary-container":"#ffffff","on-tertiary-fixed-variant":"#5b4500","primary-fixed":"#d3f0e3","on-tertiary-container":"#4d3a00","on-error":"#ffffff","on-secondary":"#ffffff","surface-container-highest":"#dce3df","on-primary-fixed":"#00311e","on-tertiary":"#ffffff","inverse-on-surface":"#eef3f0","inverse-primary":"#7fd9ae","primary-fixed-dim":"#8fd6b4"},""borderRadius":{"DEFAULT":"0.375rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{},"fontFamily":{"headline":["DM Sans"],"display":["DM Sans"],"body":["DM Sans"],"label":["DM Sans"]},"fontSize":{}}}}</script><style id="uin-theme">
+/* Tema UIN Walisongo: hijau #008d5a, biru tua #27314f, footer #203731 */
+body{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{letter-spacing:-.01em}
+:focus-visible{outline:2px solid #008d5a;outline-offset:2px}
+</style></head><body class="bg-background font-body text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low flex flex-col z-50 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="p-6 flex items-center gap-3.5"><img alt="UNSYSAR Logo" class="h-10 w-auto object-contain flex-shrink-0" src="../assets/logo.png"><div><h1 class="font-headline text-lg font-bold tracking-tight text-primary leading-tight">UNSYSAR</h1><p class="text-xs text-on-surface-variant font-medium leading-none mt-1">Perpustakaan UIN Walisongo</p></div></div><div class="px-4 py-2"><p class="px-3 text-[11px] font-bold uppercase tracking-wider text-secondary">Menu Utama</p></div><nav class="flex-1 px-3 space-y-1.5 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]"><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="dashboard" href="dashboard.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span>Dashboard &amp; Ringkasan</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="katalog-buku" href="katalog-buku.html"><span class="material-symbols-outlined text-[22px]">menu_book</span><span>Katalog &amp; Inventaris</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 py-3 rounded-lg transition-all bg-primary text-on-primary font-semibold shadow-[0_4px_20px_rgba(39,49,79,0.06)]" data-path="sirkulasi" href="sirkulasi.html"><span class="material-symbols-outlined text-[22px]">sync_alt</span><span>Sirkulasi &amp; Peminjaman</span></a><a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="data-master" href="data-master.html"><span class="material-symbols-outlined text-[22px]">group</span><span>Data Master &amp; Anggota</span></a>
+<a class="flex items-center gap-3 px-3.5 py-3 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all text-sm font-medium" data-path="akses-loker" href="akses-loker.html"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span>Akses &amp; Loker</span></a></nav><div class="p-4 mx-3 mb-4 rounded-xl bg-surface-container p-3.5 flex items-center justify-between text-xs"><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span><span class="font-medium text-on-surface">MySQL: db_perpustakaan</span></div><span class="text-[11px] px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-semibold">Aktif</span></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-8"><div class="flex-1 max-w-md"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3 text-secondary text-[20px]">search</span><input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-low text-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all" placeholder="Cari buku, NIM, transaksi sirkulasi..." type="text"></div></div><div class="flex items-center gap-5"><div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-low text-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-primary"></span><span>Online</span></div><button class="relative p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-4 h-4 bg-tertiary text-on-tertiary text-[10px] font-bold rounded-full flex items-center justify-center">3</span></button><div class="h-7 w-[1px] bg-outline-variant/50"></div><div class="flex items-center gap-3 pl-1"><div class="text-right hidden sm:block"><p class="text-sm font-semibold text-on-surface leading-tight">Rina Wulandini</p><p class="text-xs text-secondary leading-normal">Petugas Sirkulasi (@rina.w)</p></div><img alt="Profile" class="w-9 h-9 rounded-full object-cover shadow-[0_4px_20px_rgba(39,49,79,0.06)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfSWs779rLaeJ57ZjqWgMEowkirMfS7Yx3Q8FVE_plrhHQSi9e69GzAfKMPNiXaVsdw7b_QlITUiE_NLGb67PxljDiiT-9zcKUOJB8t9VdWh87wRW6x-8mWqX_kDv5KqNDMTNDvoesrz2aciG9aypJGD8Cfbbe45C_q4F7bfLR3PnndxP1zb6ZGoayfsLOkEr8flZPShq59bsuKdzoiIl0zgAEuu-wL2ugyeFjbZA"><button id="btnLogout" onclick="document.getElementById('logoutConfirmModal').classList.remove('hidden')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-error-container/40 text-secondary hover:text-error text-xs font-semibold transition border border-outline-variant/30 ml-1" title="Keluar dari sistem"><span class="material-symbols-outlined text-[18px]">logout</span><span class="hidden sm:inline">Logout</span></button></div></div></header><main class="w-full pt-16 bg-background px-8 pb-12 min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Utility Bar: Title & Primary CTA Actions -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-8">
+<div>
+<div class="flex items-center gap-2 mb-1.5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+          Transaksi Sirkulasi Aktif
+        </span>
+<span class="text-xs text-secondary font-medium">Semester Ganjil 2026/2027</span>
+</div>
+<h1 class="font-headline text-3xl md:text-4xl font-bold text-on-surface tracking-tight">
+        Layanan Sirkulasi &amp; Peminjaman
+      </h1>
+<p class="text-on-surface-variant text-sm md:text-base mt-1 max-w-2xl">Catat peminjaman baru, pemrosesan pengembalian buku, dan monitoring denda keterlambatan secara transparan dan akurat di UPT Perpustakaan Pusat UIN Walisongo Semarang.</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<button class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-high text-on-surface hover:bg-secondary-fixed transition text-sm font-semibold shadow-sm" id="btnQuickReturn">
+<span class="material-symbols-outlined text-primary text-[20px]">qr_code_scanner</span>
+<span>Pengembalian Cepat (Scan Barcode)</span>
+</button>
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:opacity-95 transition text-sm font-semibold shadow-md" id="btnOpenModal">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+<span>+ Catat Peminjaman Baru</span>
+</button>
+</div>
+</div>
+<!-- Metric Badges & Policy Alert Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6"><div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex items-center justify-between border border-outline-variant/30"><div><p class="text-[11px] font-bold text-secondary uppercase tracking-wider">Aktif Dipinjam</p><p class="font-headline text-2xl font-bold text-on-surface mt-0.5">2 <span class="text-xs font-normal text-secondary">Transaksi (4 Buku)</span></p><span class="text-[11px] text-primary font-medium inline-flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[14px]">info</span> Tempo terdekat 01/11</span></div><div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary flex-shrink-0"><span class="material-symbols-outlined text-[22px]">menu_book</span></div></div><div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex items-center justify-between border border-outline-variant/30"><div><p class="text-[11px] font-bold text-secondary uppercase tracking-wider">Total Kas Denda</p><p class="font-headline text-2xl font-bold text-tertiary mt-0.5">Rp20.000</p><span class="text-[11px] text-secondary font-medium inline-flex items-center gap-1 mt-0.5"><span class="material-symbols-outlined text-[14px]">history</span> 3 kasus keterlambatan teratasi</span></div><div class="w-10 h-10 rounded-lg bg-tertiary-container/30 flex items-center justify-center text-tertiary flex-shrink-0"><span class="material-symbols-outlined text-[22px]">payments</span></div></div><div class="bg-secondary-container/60 rounded-xl p-4 shadow-sm flex items-center justify-between border border-outline-variant/30"><div><div class="flex items-center gap-1.5"><p class="text-[11px] font-bold text-secondary uppercase tracking-wider">Kebijakan Denda</p><span class="text-[10px] px-1.5 py-0.2 rounded bg-surface-container text-secondary font-medium">SK No. 42</span></div><p class="font-headline text-base font-bold text-error mt-0.5">Rp1.000 <span class="text-xs font-normal text-on-surface-variant">/ hari per buku</span></p><p class="text-[11px] text-on-surface-variant font-medium mt-0.5">Batas waktu reguler 7 hari kalender</p></div><div class="w-10 h-10 rounded-lg bg-surface-container-lowest text-tertiary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[22px]">gavel</span></div></div></div>
+<!-- Main Content Layout: Filters + Quick Input Drawer/Card + Table -->
+<div class="space-y-6"><div class="bg-tertiary-container/30 border border-outline-variant/30 rounded-xl p-4 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4"><div class="flex items-start gap-3.5"><div class="p-2 rounded-lg bg-surface-container-lowest text-tertiary flex-shrink-0 mt-0.5"><span class="material-symbols-outlined text-[24px]">notification_important</span></div><div><div class="flex flex-wrap items-center gap-2"><h4 class="font-headline text-sm font-bold text-on-surface">Peringatan Otomatis Jatuh Tempo H-2</h4><span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-tertiary text-on-tertiary font-semibold shadow-sm"><span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>Sistem Terotomasi</span></div><p class="text-xs text-on-surface-variant leading-relaxed mt-1">Transaksi <strong>#7</strong> (<strong>Putri Maharani</strong> - NIM: 2311102007) jatuh tempo dalam 2 hari (01/11/2026). Notifikasi SMS/WhatsApp pengingat telah terkirim otomatis ke pemustaka.</p></div></div><div class="flex items-center gap-2 flex-shrink-0 w-full md:w-auto justify-end"><button class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-surface-container-lowest text-tertiary hover:bg-surface-container text-xs font-semibold shadow-sm transition border border-outline-variant/30" onclick="alert('Notifikasi pengingat WhatsApp &amp; SMS berhasil dikirim ulang ke Putri Maharani (+62 812-3456-7890).')"><span class="material-symbols-outlined text-[16px]">send</span><span>Kirim Ulang Notifikasi</span></button></div></div>
+<!-- Filter Tabs and Search Toolbar -->
+<div class="bg-surface-container-low rounded-xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Filter Tabs -->
+<div class="flex flex-wrap items-center gap-1.5" id="statusFilterGroup">
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary text-on-primary shadow-sm transition" data-filter="all">
+          Semua Transaksi (8)
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition" data-filter="dipinjam">
+          Sedang Dipinjam (2)
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition" data-filter="kembali">
+          Sudah Kembali (6)
+        </button>
+<button class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition" data-filter="denda">
+          Terlambat &amp; Denda (3)
+        </button>
+</div>
+<!-- Quick Action Right -->
+<div class="flex items-center gap-3">
+<div class="relative w-full md:w-64">
+<span class="material-symbols-outlined absolute left-3 top-2 text-secondary text-[18px]">filter_list</span>
+<input class="w-full pl-9 pr-3 py-1.5 rounded-lg bg-surface-container text-xs text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/30" id="tableQuickSearch" placeholder="Filter NIM / Nama..." type="text">
+</div>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container text-xs font-semibold text-on-surface hover:bg-surface-container-high transition" id="toggleQuickFormBtn">
+<span class="material-symbols-outlined text-[16px]">edit_note</span>
+<span>Form Ringkas</span>
+</button>
+</div>
+</div>
+<!-- Quick Inline Form Card (Expandable/Collapsible) -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm hidden transition-all duration-300" id="quickFormSection">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<span class="p-1.5 rounded-lg bg-primary-fixed text-on-primary-fixed-variant material-symbols-outlined text-[20px]">assignment_add</span>
+<div>
+<h3 class="font-headline text-base font-bold text-on-surface">Pencatatan Peminjaman Cepat</h3>
+<p class="text-xs text-secondary">Input kilat loket sirkulasi langsung ke database peminjaman</p>
+</div>
+</div>
+<button class="text-secondary hover:text-on-surface p-1 rounded-lg" id="closeQuickFormBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="quickCirculationForm" onsubmit="event.preventDefault(); submitQuickTransaction();">
+<!-- Student NIM Field -->
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">NIM Mahasiswa</label>
+<div class="relative">
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-xs font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 appearance-none" required="">
+<option value="">Pilih Anggota Perpustakaan...</option>
+<option value="2211101234">2211101234 — Budi Santoso (TI)</option>
+<option value="2211101235">2211101235 — Siti Nurhaliza (SI)</option>
+<option value="2211202101">2211202101 — Ahmad Fauzi (TI)</option>
+<option value="2211303015">2211303015 — Dewi Lestari (MI)</option>
+<option value="2311101002">2311101002 — Rizky Pratama (IF)</option>
+<option value="2311102007">2311102007 — Putri Maharani (SI)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 pointer-events-none text-secondary text-[16px]">expand_more</span>
+</div>
+</div>
+<!-- Staff Field (Default: Rina Wulandini) -->
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Petugas Sirkulasi</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container text-xs text-on-surface-variant font-medium cursor-not-allowed" readonly="" type="text" value="Rina Wulandini (ID: 01)">
+</div>
+<!-- Loan & Due Date Field -->
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Tgl Pinjam &amp; Tempo (+7 Hari)</label>
+<div class="flex items-center gap-2">
+<input class="w-1/2 px-2.5 py-2 rounded-lg bg-surface-container-low text-xs font-semibold text-on-surface text-center" readonly="" type="text" value="30/10/2026">
+<span class="text-xs text-secondary font-bold">→</span>
+<input class="w-1/2 px-2.5 py-2 rounded-lg bg-primary-fixed/40 text-xs font-bold text-on-primary-fixed-variant text-center" readonly="" type="text" value="06/11/2026">
+</div>
+</div>
+<!-- Book Selection (Multi) -->
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Pilihan Buku (Multi ISBN)</label>
+<div class="relative">
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-xs font-medium text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 appearance-none" required="">
+<option value="">Pilih Judul Buku...</option>
+<option value="3">Pemrograman Web Modern (ID: 3)</option>
+<option value="7">Matematika Diskrit Lanjut (ID: 7)</option>
+<option value="9">Pengantar Ilmu Manajemen (ID: 9)</option>
+<option value="10">Sistem Informasi Korporat (ID: 10)</option>
+<option value="4">Struktur Data &amp; Algoritma (ID: 4)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 pointer-events-none text-secondary text-[16px]">expand_more</span>
+</div>
+</div>
+<div class="md:col-span-2 lg:col-span-4 flex items-center justify-between pt-2">
+<p class="text-[11px] text-secondary">
+            * Transaksi baru akan otomatis mengunci stok eksemplar buku dan mencatat log sirkulasi real-time.
+          </p>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container text-secondary hover:text-on-surface" type="reset">Reset</button>
+<button class="px-5 py-2 rounded-lg text-xs font-bold bg-primary text-on-primary hover:opacity-90 shadow-sm" type="submit">Simpan Transaksi</button>
+</div>
+</div>
+</form>
+</div>
+<!-- Main Circulation Records Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Header & Counter bar -->
+<div class="px-6 py-4 bg-surface-container-low/50 flex flex-wrap items-center justify-between gap-4">
+<div>
+<h2 class="font-headline text-base font-bold text-on-surface">Buku Register Peminjaman &amp; Pengembalian</h2>
+<p class="text-xs text-secondary">Integrasi tabel <code class="px-1 py-0.5 rounded bg-surface-container text-on-surface font-mono">peminjaman</code> dan <code class="px-1 py-0.5 rounded bg-surface-container text-on-surface font-mono">detail_peminjaman</code></p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="expandAllRows()">
+            Buka Semua Rincian
+          </button>
+<button class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="collapseAllRows()">
+            Tutup Semua
+          </button>
+</div>
+</div>
+<!-- Responsive Table View -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs" id="tableCirculation">
+<thead class="bg-surface-container text-secondary uppercase tracking-wider text-[11px] font-bold">
+<tr>
+<th class="py-3.5 pl-6 pr-2 w-12 text-center" scope="col">ID</th>
+<th class="py-3.5 px-4" scope="col">Peminjam / Mahasiswa</th>
+<th class="py-3.5 px-3" scope="col">Tgl Pinjam</th>
+<th class="py-3.5 px-3" scope="col">Jatuh Tempo</th>
+<th class="py-3.5 px-3" scope="col">Petugas</th>
+<th class="py-3.5 px-3" scope="col">Status</th>
+<th class="py-3.5 px-3" scope="col">Tgl Kembali</th>
+<th class="py-3.5 px-4 text-right" scope="col">Denda Terhitung</th>
+<th class="py-3.5 pl-2 pr-6 text-center w-28" scope="col">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container">
+<!-- ROW #1 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali denda">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #1
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Budi Santoso</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211101234</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">05/09/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">12/09/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Rina W.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Kembali
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">14/09/2026</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-block font-bold text-error bg-error-container/40 text-on-error-container px-2 py-0.5 rounded">
+                  Rp4.000
+                </span>
+<p class="text-[10px] text-error font-medium mt-0.5">2 buku • 2 hari</p>
+</td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-1')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #1 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-1">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner space-y-3">
+<div class="flex items-center justify-between text-xs font-bold text-secondary uppercase tracking-wider pb-2 border-b border-surface-container">
+<span>Rincian Buku Dipinjam (2 Item)</span>
+<span class="text-error font-semibold normal-case">Keterlambatan: 2 Hari (Denda Rp1.000/hari/buku)</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low flex justify-between items-center">
+<div>
+<p class="font-bold text-on-surface text-xs">Basis Data Terdistribusi</p>
+<p class="text-[11px] text-secondary">ID Buku: #01 • ISBN: 978-602-01</p>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-secondary">Dikembalikan: 14/09/2026</span>
+<p class="text-xs font-bold text-error">Denda: Rp2.000</p>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex justify-between items-center">
+<div>
+<p class="font-bold text-on-surface text-xs">Rekayasa Perangkat Lunak</p>
+<p class="text-[11px] text-secondary">ID Buku: #02 • ISBN: 978-602-02</p>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-secondary">Dikembalikan: 14/09/2026</span>
+<p class="text-xs font-bold text-error">Denda: Rp2.000</p>
+</div>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #2 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #2
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Siti Nurhaliza</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211101235</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">10/09/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">17/09/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Andi S.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Kembali (Tepat Waktu)
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">17/09/2026</td>
+<td class="py-4 px-4 text-right font-bold text-secondary">
+                Rp0
+              </td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-2')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #2 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-2">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner space-y-2">
+<div class="text-xs font-bold text-secondary uppercase tracking-wider pb-1 border-b border-surface-container">
+                    Rincian Buku Dipinjam (1 Item)
+                  </div>
+<div class="p-3 rounded-lg bg-surface-container-low flex justify-between items-center">
+<div>
+<p class="font-bold text-on-surface text-xs">Jaringan Komputer Lanjut</p>
+<p class="text-[11px] text-secondary">ID Buku: #05 • ISBN: 978-602-05</p>
+</div>
+<div class="text-right">
+<span class="text-[11px] font-semibold text-primary">Dikembalikan Tepat Waktu</span>
+<p class="text-xs font-bold text-secondary">Denda: Rp0</p>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #3 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali denda">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #3
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Ahmad Fauzi</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211202101</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">20/09/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">27/09/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Rina W.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Kembali
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">01/10/2026</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-block font-bold text-error bg-error-container/40 text-on-error-container px-2 py-0.5 rounded">
+                  Rp12.000
+                </span>
+<p class="text-[10px] text-error font-medium mt-0.5">3 buku • 4 hari</p>
+</td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-3')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #3 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-3">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner space-y-3">
+<div class="flex items-center justify-between text-xs font-bold text-secondary uppercase tracking-wider pb-2 border-b border-surface-container">
+<span>Rincian Buku Dipinjam (3 Item)</span>
+<span class="text-error font-semibold normal-case">Keterlambatan: 4 Hari x 3 Buku (Rp12.000) - Terbayar Lunas</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-bold text-on-surface text-xs">Arsitektur Komputer</p>
+<p class="text-[11px] text-secondary">ID: #06</p>
+<p class="text-xs font-bold text-error mt-1">Denda: Rp4.000</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-bold text-on-surface text-xs">Teori Bahasa &amp; Otomata</p>
+<p class="text-[11px] text-secondary">ID: #08</p>
+<p class="text-xs font-bold text-error mt-1">Denda: Rp4.000</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-bold text-on-surface text-xs">Kecerdasan Buatan</p>
+<p class="text-[11px] text-secondary">ID: #11</p>
+<p class="text-xs font-bold text-error mt-1">Denda: Rp4.000</p>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #4 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #4
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Dewi Lestari</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211303015</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">01/10/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">08/10/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Maya S.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Kembali (Tepat Waktu)
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">08/10/2026</td>
+<td class="py-4 px-4 text-right font-bold text-secondary">
+                Rp0
+              </td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-4')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #4 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-4">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider mb-2">Rincian Buku Dipinjam (1 Item)</p>
+<div class="p-3 rounded-lg bg-surface-container-low flex justify-between items-center">
+<div>
+<p class="font-bold text-on-surface text-xs">Metodologi Penelitian TI</p>
+<p class="text-[11px] text-secondary">ID Buku: #12</p>
+</div>
+<span class="text-xs font-semibold text-primary">Selesai • Bebas Denda</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #5 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali denda">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #5
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Rizky Pratama</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2311101002</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">10/10/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">17/10/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Andi S.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-surface-container text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                  Kembali
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">19/10/2026</td>
+<td class="py-4 px-4 text-right">
+<span class="inline-block font-bold text-error bg-error-container/40 text-on-error-container px-2 py-0.5 rounded">
+                  Rp4.000
+                </span>
+<p class="text-[10px] text-error font-medium mt-0.5">2 buku • 2 hari</p>
+</td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-5')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #5 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-5">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner space-y-2">
+<div class="text-xs font-bold text-secondary uppercase tracking-wider pb-1 border-b border-surface-container">
+                    Rincian Buku Dipinjam (2 Item) • Terlambat 2 hari
+                  </div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-bold text-on-surface text-xs">Algoritma &amp; Pemrograman C++</p>
+<p class="text-[11px] text-secondary">ID: #04</p>
+<p class="text-xs font-bold text-error mt-1">Denda: Rp2.000</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<p class="font-bold text-on-surface text-xs">Statistika Komputasi</p>
+<p class="text-[11px] text-secondary">ID: #14</p>
+<p class="text-xs font-bold text-error mt-1">Denda: Rp2.000</p>
+</div>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #6 -->
+<tr class="hover:bg-surface-container-low/40 transition group" data-category="kembali">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-secondary">
+                #6
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm">Budi Santoso</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211101234</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">15/10/2026</td>
+<td class="py-4 px-3 text-on-surface font-medium">22/10/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Rina W.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-primary-fixed text-on-primary-fixed-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Kembali (Tepat Waktu)
+                </span>
+</td>
+<td class="py-4 px-3 text-on-surface font-medium">22/10/2026</td>
+<td class="py-4 px-4 text-right font-bold text-secondary">
+                Rp0
+              </td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="p-1.5 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface-variant transition" onclick="toggleDetail('detail-6')" title="Lihat detail buku">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #6 -->
+<tr class="hidden bg-surface-container-low/60" id="detail-6">
+<td class="p-4 pl-12 pr-6" colspan="9">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-inner">
+<p class="text-xs font-bold text-secondary uppercase tracking-wider mb-2">Rincian Buku Dipinjam (1 Item)</p>
+<div class="p-3 rounded-lg bg-surface-container-low flex justify-between items-center">
+<div>
+<p class="font-bold text-on-surface text-xs">Cloud Computing &amp; DevOps</p>
+<p class="text-[11px] text-secondary">ID Buku: #15</p>
+</div>
+<span class="text-xs font-semibold text-primary">Selesai • Bebas Denda</span>
+</div>
+</div>
+</td>
+</tr>
+<!-- ROW #7 (ACTIVE LOAN) -->
+<tr class="hover:bg-primary/5 transition group bg-primary-fixed/10" data-category="dipinjam">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-primary">
+                #7
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm flex items-center gap-2">
+<span>Putri Maharani</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/20 text-primary">PINJAMAN AKTIF</span>
+</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2311102007</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-semibold">25/10/2026</td>
+<td class="py-4 px-3 text-error font-bold">01/11/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Hendra G.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-primary text-on-primary shadow-sm animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  DIPINJAM
+                </span>
+</td>
+<td class="py-4 px-3 text-secondary italic">Menunggu</td>
+<td class="py-4 px-4 text-right">
+<span class="text-secondary font-medium">-</span>
+</td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="px-2.5 py-1.5 rounded-lg bg-primary text-on-primary hover:opacity-90 font-semibold text-xs shadow-sm transition whitespace-nowrap" onclick="openReturnModal('Pinjam #7', 'Putri Maharani', 'Pemrograman Web (id 3), Matematika Diskrit (id 7)')">
+                  Proses Pengembalian
+                </button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #7 -->
+<tr class="bg-surface-container-low/40" id="detail-7"><td class="py-3 px-6 bg-surface-container-low/60" colspan="9"><div class="bg-surface-container-lowest px-4 py-3 rounded-lg border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-3"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">book</span><span class="text-xs font-bold text-on-surface">Buku Dipinjam:</span><div class="flex flex-wrap gap-2 text-xs"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-medium text-on-surface"><strong class="text-primary">Pemrograman Web</strong> (Rak 03-B, Eksemplar #3)</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-medium text-on-surface"><strong class="text-primary">Matematika Diskrit</strong> (Rak 01-A, Eksemplar #7)</span></div></div><div class="flex items-center gap-2 text-xs flex-shrink-0"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">Dalam Masa Pinjam</span><span class="text-secondary text-[11px]">• Tempo: 2 Hari Lagi</span></div></div></td></tr>
+<!-- ROW #8 (ACTIVE LOAN) -->
+<tr class="hover:bg-primary/5 transition group bg-primary-fixed/10" data-category="dipinjam">
+<td class="py-4 pl-6 pr-2 text-center font-bold text-primary">
+                #8
+              </td>
+<td class="py-4 px-4">
+<div class="font-bold text-on-surface text-sm flex items-center gap-2">
+<span>Dewi Lestari</span>
+<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/20 text-primary">PINJAMAN AKTIF</span>
+</div>
+<div class="text-secondary font-mono text-[11px]">NIM: 2211303015</div>
+</td>
+<td class="py-4 px-3 text-on-surface font-semibold">28/10/2026</td>
+<td class="py-4 px-3 text-error font-bold">04/11/2026</td>
+<td class="py-4 px-3 text-on-surface-variant font-medium">Lestari H.</td>
+<td class="py-4 px-3">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-primary text-on-primary shadow-sm animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                  DIPINJAM
+                </span>
+</td>
+<td class="py-4 px-3 text-secondary italic">Menunggu</td>
+<td class="py-4 px-4 text-right">
+<span class="text-secondary font-medium">-</span>
+</td>
+<td class="py-4 pl-2 pr-6 text-center">
+<button class="px-2.5 py-1.5 rounded-lg bg-primary text-on-primary hover:opacity-90 font-semibold text-xs shadow-sm transition whitespace-nowrap" onclick="openReturnModal('Pinjam #8', 'Dewi Lestari', 'Pengantar Manajemen (id 9), Sistem Informasi Manajemen (id 10)')">
+                  Proses Pengembalian
+                </button>
+</td>
+</tr>
+<!-- SUB-ROW / DETAIL #8 -->
+<tr class="bg-surface-container-low/40" id="detail-8"><td class="py-3 px-6 bg-surface-container-low/60" colspan="9"><div class="bg-surface-container-lowest px-4 py-3 rounded-lg border border-outline-variant/30 flex flex-col md:flex-row md:items-center justify-between gap-3"><div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[18px]">book</span><span class="text-xs font-bold text-on-surface">Buku Dipinjam:</span><div class="flex flex-wrap gap-2 text-xs"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-medium text-on-surface"><strong class="text-primary">Pengantar Manajemen</strong> (Rak 04-D, Eksemplar #9)</span><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-surface-container-low font-medium text-on-surface"><strong class="text-primary">Sistem Informasi Manajemen</strong> (Rak 02-C, Eksemplar #10)</span></div></div><div class="flex items-center gap-2 text-xs flex-shrink-0"><span class="px-2 py-0.5 rounded text-[11px] font-bold bg-primary/10 text-primary">Dalam Masa Pinjam</span><span class="text-secondary text-[11px]">• Tempo: 5 Hari Lagi</span></div></div></td></tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer Metadata -->
+<div class="p-4 bg-surface-container-low/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-secondary">
+<div class="flex items-center gap-2">
+<span>Menampilkan <strong>8 dari 8 transaksi</strong> tercatat</span>
+<span>•</span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+            2 Transaksi Aktif Berjalan
+          </span>
+</div>
+<div class="flex items-center gap-1 font-mono text-[11px]"><span>UIN Walisongo Server • Database Timestamp: 2026-10-30 09:42:18 WIB</span></div>
+</div>
+</div>
+</div>
+<!-- MODAL: Catat Peminjaman Baru -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm hidden p-4" id="newLoanModal">
+<div class="bg-surface-container-lowest rounded-2xl w-full max-w-xl p-6 shadow-2xl relative animate-in fade-in duration-200">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">bookmark_add</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface">Catat Transaksi Peminjaman Baru</h3>
+<p class="text-xs text-secondary">Registrasi peminjaman pustaka ke tabel peminjaman</p>
+</div>
+</div>
+<button class="p-1 rounded-lg text-secondary hover:text-on-surface" id="closeModalBtn">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="mt-5 space-y-4" onsubmit="event.preventDefault(); submitModalTransaction();">
+<!-- Anggota -->
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Identitas Anggota Peminjam</label>
+<div class="relative">
+<select class="w-full px-3 py-2.5 rounded-lg bg-surface-container-low text-xs font-semibold text-on-surface focus:ring-2 focus:ring-primary/40 focus:outline-none appearance-none" required="">
+<option value="">-- Ketik atau Pilih Mahasiswa / NIM --</option>
+<option value="2211101234">2211101234 - Budi Santoso</option>
+<option value="2211101235">2211101235 - Siti Nurhaliza</option>
+<option value="2211202101">2211202101 - Ahmad Fauzi</option>
+<option value="2211303015">2211303015 - Dewi Lestari</option>
+<option value="2311101002">2311101002 - Rizky Pratama</option>
+<option value="2311102007">2311102007 - Putri Maharani</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-secondary text-[18px]">expand_more</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Tanggal Pinjam</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-xs font-medium text-on-surface focus:outline-none" type="date" value="2026-10-30">
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Jatuh Tempo (+7 Hari)</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container text-xs font-bold text-on-surface-variant cursor-not-allowed" readonly="" type="date" value="2026-11-06">
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Petugas Jaga Loket</label>
+<input class="w-full px-3 py-2 rounded-lg bg-surface-container text-xs text-on-surface-variant font-medium cursor-not-allowed" readonly="" type="text" value="Rina Wulandini (@rina.w)">
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Koleksi Buku yang Dipinjam</label>
+<div class="space-y-2">
+<div class="flex items-center gap-2">
+<select class="w-full px-3 py-2 rounded-lg bg-surface-container-low text-xs text-on-surface focus:outline-none">
+<option>Pemrograman Web Modern (ISBN: 978-602-03) - Stok 3</option>
+<option>Matematika Diskrit Lanjut (ISBN: 978-602-07) - Stok 5</option>
+<option>Pengantar Ilmu Manajemen (ISBN: 978-602-09) - Stok 2</option>
+</select>
+<span class="material-symbols-outlined text-primary text-[20px]">check_circle</span>
+</div>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<button class="px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high text-on-surface" id="cancelModalBtn" type="button">Batal</button>
+<button class="px-5 py-2 rounded-lg text-xs font-bold bg-primary text-on-primary hover:opacity-90 shadow-sm" type="submit">Simpan &amp; Cetak Bukti</button>
+</div>
+</form>
+</div>
+</div>
+<!-- MODAL: Pemrosesan Pengembalian Buku Cepat -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm hidden p-4" id="returnProcessModal">
+<div class="bg-surface-container-lowest rounded-2xl w-full max-w-lg p-6 shadow-2xl relative">
+<div class="flex items-center justify-between pb-4 border-b border-surface-container">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">assignment_turned_in</span>
+</div>
+<div>
+<h3 class="font-headline text-lg font-bold text-on-surface">Verifikasi Pengembalian Buku</h3>
+<p class="text-xs text-secondary" id="modalReturnSub">Pencatatan aktual kembali &amp; kalkulasi denda</p>
+</div>
+</div>
+<button class="p-1 rounded-lg text-secondary hover:text-on-surface" onclick="closeReturnModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="mt-4 space-y-4">
+<div class="p-3.5 rounded-xl bg-surface-container-low space-y-1">
+<div class="flex justify-between text-xs">
+<span class="text-secondary font-medium">Transaksi:</span>
+<span class="font-bold text-on-surface" id="modalReturnId">Pinjam #7</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-secondary font-medium">Mahasiswa:</span>
+<span class="font-bold text-on-surface" id="modalReturnName">Putri Maharani</span>
+</div>
+<div class="flex justify-between text-xs">
+<span class="text-secondary font-medium">Daftar Buku:</span>
+<span class="font-semibold text-primary" id="modalReturnBooks">Pemrograman Web, Matematika Diskrit</span>
+</div>
+</div>
+<div class="p-3.5 rounded-xl bg-primary-fixed/20 space-y-2">
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-primary-fixed-variant font-medium">Status Keterlambatan:</span>
+<span class="font-bold text-primary">Tepat Waktu (0 Hari)</span>
+</div>
+<div class="flex items-center justify-between text-xs">
+<span class="text-on-primary-fixed-variant font-medium">Total Denda:</span>
+<span class="font-bold text-on-surface text-base">Rp0</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-wider text-secondary mb-1">Kondisi Fisik Buku</label>
+<div class="grid grid-cols-2 gap-2 text-xs">
+<label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary" name="condition" type="radio">
+<span class="font-medium text-on-surface">Baik &amp; Utuh</span>
+</label>
+<label class="flex items-center gap-2 p-2.5 rounded-lg bg-surface-container-low cursor-pointer">
+<input class="text-primary focus:ring-primary" name="condition" type="radio">
+<span class="font-medium text-on-surface">Rusak / Hilang</span>
+</label>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-container">
+<button class="px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high text-on-surface" onclick="closeReturnModal()" type="button">Batal</button>
+<button class="px-5 py-2 rounded-lg text-xs font-bold bg-primary text-on-primary hover:opacity-90 shadow-sm" onclick="confirmReturn()" type="button">Konfirmasi Pengembalian</button>
+</div>
+</div>
+</div>
+</div><div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm hidden p-4" id="logoutConfirmModal"><div class="bg-surface-container-lowest rounded-2xl w-full max-w-md p-6 shadow-2xl relative animate-in fade-in duration-200"><div class="flex items-center justify-between pb-4 border-b border-surface-container"><div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-error-container/40 flex items-center justify-center text-error"><span class="material-symbols-outlined text-[24px]">logout</span></div><div><h3 class="font-headline text-lg font-bold text-on-surface">Konfirmasi Logout</h3><p class="text-xs text-secondary">UNSYSAR - Perpustakaan UIN Walisongo</p></div></div><button class="p-1 rounded-lg text-secondary hover:text-on-surface" onclick="document.getElementById('logoutConfirmModal').classList.add('hidden')"><span class="material-symbols-outlined">close</span></button></div><div class="py-4 text-xs text-on-surface-variant leading-relaxed"><p>Apakah Anda yakin ingin mengakhiri sesi kerja sebagai <strong>Rina Wulandini (Petugas Sirkulasi)</strong>?</p><p class="mt-2 text-secondary">Pastikan seluruh transaksi sirkulasi dan denda buku aktif telah tersimpan dengan aman ke database perpustakaan.</p></div><div class="pt-4 flex items-center justify-end gap-3 border-t border-surface-container"><button class="px-4 py-2 rounded-lg text-xs font-semibold bg-surface-container hover:bg-surface-container-high text-on-surface transition" onclick="document.getElementById('logoutConfirmModal').classList.add('hidden')" type="button">Batal</button><button class="px-5 py-2 rounded-lg text-xs font-bold bg-error text-on-error hover:opacity-90 shadow-sm transition inline-flex items-center gap-1.5" onclick="alert('Anda telah berhasil keluar dari sistem UNSYSAR.'); window.location.href='../index.html';" type="button"><span class="material-symbols-outlined text-[16px]">power_settings_new</span><span>Ya, Logout</span></button></div></div></div>
+<!-- Inline Logic & Interactivity -->
+<script>
+    // Expand/Collapse Details
+    function toggleDetail(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+
+    function expandAllRows() {
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById('detail-' + i);
+        if (el) el.classList.remove('hidden');
+      }
+    }
+
+    function collapseAllRows() {
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById('detail-' + i);
+        if (el) el.classList.add('hidden');
+      }
+    }
+
+    // Modal Control
+    const btnOpenModal = document.getElementById('btnOpenModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const newLoanModal = document.getElementById('newLoanModal');
+
+    if (btnOpenModal && newLoanModal) {
+      btnOpenModal.addEventListener('click', () => newLoanModal.classList.remove('hidden'));
+    }
+    if (closeModalBtn && newLoanModal) {
+      closeModalBtn.addEventListener('click', () => newLoanModal.classList.add('hidden'));
+    }
+    if (cancelModalBtn && newLoanModal) {
+      cancelModalBtn.addEventListener('click', () => newLoanModal.classList.add('hidden'));
+    }
+
+    // Quick Form Toggle
+    const toggleQuickFormBtn = document.getElementById('toggleQuickFormBtn');
+    const closeQuickFormBtn = document.getElementById('closeQuickFormBtn');
+    const quickFormSection = document.getElementById('quickFormSection');
+
+    if (toggleQuickFormBtn && quickFormSection) {
+      toggleQuickFormBtn.addEventListener('click', () => {
+        quickFormSection.classList.toggle('hidden');
+        if (!quickFormSection.classList.contains('hidden')) {
+          quickFormSection.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+    if (closeQuickFormBtn && quickFormSection) {
+      closeQuickFormBtn.addEventListener('click', () => {
+        quickFormSection.classList.add('hidden');
+      });
+    }
+
+    // Return Modal Logic
+    const returnModal = document.getElementById('returnProcessModal');
+    function openReturnModal(id, name, books) {
+      document.getElementById('modalReturnId').innerText = id;
+      document.getElementById('modalReturnName').innerText = name;
+      document.getElementById('modalReturnBooks').innerText = books;
+      if (returnModal) returnModal.classList.remove('hidden');
+    }
+    function closeReturnModal() {
+      if (returnModal) returnModal.classList.add('hidden');
+    }
+    function confirmReturn() {
+      alert('Pengembalian buku berhasil diproses dan disimpan ke database.');
+      closeReturnModal();
+    }
+
+    function submitQuickTransaction() {
+      alert('Peminjaman kilat berhasil dicatat ke database perpustakaan.');
+      if (quickFormSection) quickFormSection.classList.add('hidden');
+    }
+
+    function submitModalTransaction() {
+      alert('Peminjaman baru telah dibuat dan dicatat!');
+      if (newLoanModal) newLoanModal.classList.add('hidden');
+    }
+
+    // Tab Filters
+    const filterButtons = document.querySelectorAll('#statusFilterGroup button');
+    const tableRows = document.querySelectorAll('#tableCirculation tbody tr:not([id^="detail-"])');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Active visual state
+        filterButtons.forEach(b => {
+          b.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-surface-container text-on-surface hover:bg-surface-container-high transition';
+        });
+        btn.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-primary text-on-primary shadow-sm transition';
+
+        const filter = btn.getAttribute('data-filter');
+        tableRows.forEach(row => {
+          const category = row.getAttribute('data-category') || '';
+          const rowId = row.querySelector('td')?.innerText.trim().replace('#', '');
+          const detailRow = document.getElementById('detail-' + rowId);
+
+          if (filter === 'all') {
+            row.style.display = '';
+          } else if (category.includes(filter)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+            if (detailRow) detailRow.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Quick Search filter
+    const searchInput = document.getElementById('tableQuickSearch');
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const query = e.target.value.toLowerCase();
+        tableRows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          const rowId = row.querySelector('td')?.innerText.trim().replace('#', '');
+          const detailRow = document.getElementById('detail-' + rowId);
+          if (text.includes(query)) {
+            row.style.display = '';
+          } else {
+            row.style.display = 'none';
+            if (detailRow) detailRow.classList.add('hidden');
+          }
+        });
+      });
+    }
+
+    // Quick Barcode Return Simulator
+    const btnQuickReturn = document.getElementById('btnQuickReturn');
+    if (btnQuickReturn) {
+      btnQuickReturn.addEventListener('click', () => {
+        const barcode = prompt('Arahkan scanner atau masukkan Barcode/ID Buku:', 'BK-003-WEB');
+        if (barcode) {
+          openReturnModal('Scan: ' + barcode, 'Putri Maharani (NIM: 2311102007)', 'Pemrograman Web (id 3)');
+        }
+      });
+    }
+  </script>
+</div></main></div>
+
+</body></html>
