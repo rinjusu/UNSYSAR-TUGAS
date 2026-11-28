@@ -77,7 +77,7 @@ CREATE TABLE buku_pengarang (
 CREATE TABLE peminjaman (
     id_peminjaman        SERIAL      PRIMARY KEY,
     nim                  VARCHAR(15) NOT NULL REFERENCES mahasiswa(nim),
-    id_petugas           INT         NOT NULL REFERENCES petugas(id_petugas),
+    id_petugas           INT         REFERENCES petugas(id_petugas), -- boleh NULL: booking mandiri mahasiswa belum diproses petugas
     tanggal_peminjaman   DATE        NOT NULL,
     tanggal_jatuh_tempo  DATE        NOT NULL,
     status               VARCHAR(20) NOT NULL DEFAULT 'Dipinjam'

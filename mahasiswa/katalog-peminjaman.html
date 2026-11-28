@@ -51,8 +51,8 @@
         </nav>
         <div class="flex items-center gap-4 shrink-0">
           <div class="hidden sm:flex flex-col text-right">
-            <span class="text-xs font-semibold text-on-surface">Putri Maharani</span
-            ><span class="text-[11px] text-on-surface-variant">NIM 2311102007</span>
+            <span class="text-xs font-semibold text-on-surface" data-user-name>Putri Maharani</span
+            ><span class="text-[11px] text-on-surface-variant" data-user-nim>NIM 2311102007</span>
           </div>
           <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0">
             <span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
@@ -77,12 +77,14 @@
               </div>
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h1 class="font-headline font-semibold text-base sm:text-lg text-on-surface leading-snug">Putri Maharani</h1>
+                  <h1 class="font-headline font-semibold text-base sm:text-lg text-on-surface leading-snug" data-user-name>
+                    Putri Maharani
+                  </h1>
                   <span class="text-xs px-2 py-0.5 rounded-full bg-primary-container/40 text-on-primary-fixed-variant font-medium"
                     >Aktif &amp; Bebas Pustaka</span
                   >
                 </div>
-                <p class="text-xs sm:text-sm text-on-surface-variant font-normal">
+                <p class="text-xs sm:text-sm text-on-surface-variant font-normal" data-user-line>
                   NIM: 2311102007 • Program Studi Sistem Informasi • Kampus 3
                 </p>
               </div>
@@ -137,42 +139,7 @@
                 <option value="Basis Data">Basis Data</option>
                 <option value="Pemrograman">Pemrograman</option>
                 <option value="Sistem Operasi">Sistem Operasi</option>
-                async function loadStudentCatalog() { const list = document.getElementById('catalogList'); try { const { data, error } =
-                await db .from('buku')
-                .select('id_buku,judul,stok_tersedia,lokasi_rak,kategori(nama_kategori),buku_pengarang(pengarang(nama_pengarang))')
-                .gt('stok_tersedia', 0) .order('judul'); if (error) throw error; list.replaceChildren(); const categories = new Set();
-                data.forEach(book => { const category = book.kategori?.nama_kategori || 'Tanpa Kategori'; const authors =
-                (book.buku_pengarang || []).map(link => link.pengarang?.nama_pengarang).filter(Boolean).join(', ') || 'Belum diisi';
-                categories.add(category); const card = document.createElement('article'); card.className = 'bg-surface-container-lowest
-                rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4
-                book-card'; card.dataset.category = category; const details = document.createElement('div'); details.className = 'flex
-                items-start gap-3.5'; details.innerHTML = '
-                <div class="w-12 h-14 bg-surface-container rounded-lg flex items-center justify-center text-primary shrink-0">
-                  <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                </div>
-                '; const text = document.createElement('div'); text.className = 'space-y-1'; const categoryLabel =
-                document.createElement('span'); categoryLabel.className = 'text-[11px] font-medium text-tertiary uppercase tracking-wider';
-                categoryLabel.textContent = category; const heading = document.createElement('h3'); heading.className = 'font-headline
-                font-semibold text-base text-on-surface leading-tight'; heading.textContent = book.judul; const author =
-                document.createElement('p'); author.className = 'text-xs text-on-surface-variant'; author.textContent = `Pengarang:
-                ${authors}`; const info = document.createElement('p'); info.className = 'text-xs text-primary font-medium pt-1';
-                info.textContent = `${book.stok_tersedia} eksemplar tersedia • ${book.lokasi_rak || 'Rak belum ditentukan'}`;
-                text.append(categoryLabel, heading, author, info); details.append(text); const actions = document.createElement('div');
-                actions.className = 'flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0'; const button =
-                document.createElement('button'); button.type = 'button'; button.className = 'w-full sm:w-auto px-4 py-2
-                bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors
-                inline-flex items-center justify-center gap-1.5'; button.innerHTML = '<span class="material-symbols-outlined text-[16px]"
-                  >bookmark_add</span
-                >
-                Pinjam Mandiri'; button.addEventListener('click', () => selectBook(book.id_buku, book.judul, authors, book.lokasi_rak ||
-                '-', `${book.stok_tersedia} tersedia`, book.stok_tersedia)); actions.append(button); card.append(details, actions);
-                list.append(card); }); const categorySelect = document.getElementById('categorySelect'); categorySelect.replaceChildren(new
-                Option('Semua Kategori', 'all')); [...categories].sort().forEach(category => categorySelect.add(new Option(category,
-                category))); const count = list.previousElementSibling?.querySelector('span'); if (count) count.textContent =
-                `${data.length} Judul Terdaftar`; filterKatalog(); } catch (error) { list.replaceChildren(); const message =
-                document.createElement('p'); message.className = 'rounded-lg bg-error-container p-4 text-sm text-on-error-container';
-                message.textContent = `Katalog gagal dimuat: ${error.message}`; list.append(message); } } window.addEventListener('load',
-                loadStudentCatalog, { once: true });
+
                 <option value="Jaringan Komputer">Jaringan Komputer</option>
                 <option value="Matematika">Matematika</option>
                 <option value="Bisnis">Bisnis</option>
@@ -202,190 +169,7 @@
             </div>
             <!-- List Kartu Koleksi Buku -->
             <div class="space-y-3" id="catalogList">
-              <!-- Buku 1 -->
-              <article
-                class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card"
-                data-category="Basis Data"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-12 h-14 bg-surface-container rounded-lg flex flex-col items-center justify-center text-primary shrink-0">
-                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                    <span class="text-[10px] font-bold mt-0.5 text-on-surface-variant">005.74</span>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider">Basis Data</span>
-                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight">Basis Data Relasional</h3>
-                    <p class="text-xs text-on-surface-variant">
-                      Pengarang: <span class="text-on-surface font-medium">Andi Kurniawan</span>
-                    </p>
-                    <div class="flex items-center gap-2 pt-1 text-xs">
-                      <span class="inline-flex items-center gap-1 text-primary font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 10 eksemplar tersedia
-                      </span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">Rak 005.74 (Lantai 2)</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                  <button
-                    class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
-                    onclick="selectBook('Basis Data Relasional', 'Andi Kurniawan', '005.74', '10 Tersedia')"
-                    type="button"
-                  >
-                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-                    Pinjam Mandiri
-                  </button>
-                </div>
-              </article>
-              <!-- Buku 2 -->
-              <article
-                class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card"
-                data-category="Basis Data"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-12 h-14 bg-surface-container rounded-lg flex flex-col items-center justify-center text-primary shrink-0">
-                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                    <span class="text-[10px] font-bold mt-0.5 text-on-surface-variant">005.75</span>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider">Basis Data</span>
-                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight">Konsep dan Implementasi Basis Data</h3>
-                    <p class="text-xs text-on-surface-variant">
-                      Pengarang: <span class="text-on-surface font-medium">Andi Kurniawan &amp; Sinta Dewi</span>
-                    </p>
-                    <div class="flex items-center gap-2 pt-1 text-xs">
-                      <span class="inline-flex items-center gap-1 text-primary font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 8 eksemplar tersedia
-                      </span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">Rak 005.75 (Lantai 2)</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                  <button
-                    class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
-                    onclick="selectBook('Konsep dan Implementasi Basis Data', 'Andi Kurniawan &amp; Sinta Dewi', '005.75', '8 Tersedia')"
-                    type="button"
-                  >
-                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-                    Pinjam Mandiri
-                  </button>
-                </div>
-              </article>
-              <!-- Buku 3 -->
-              <article
-                class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card"
-                data-category="Pemrograman"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-12 h-14 bg-surface-container rounded-lg flex flex-col items-center justify-center text-primary shrink-0">
-                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                    <span class="text-[10px] font-bold mt-0.5 text-on-surface-variant">005.13</span>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider">Pemrograman</span>
-                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight">
-                      Pemrograman Web dengan PHP dan MySQL
-                    </h3>
-                    <p class="text-xs text-on-surface-variant">Pengarang: <span class="text-on-surface font-medium">Sinta Dewi</span></p>
-                    <div class="flex items-center gap-2 pt-1 text-xs">
-                      <span class="inline-flex items-center gap-1 text-primary font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 11 Tersedia
-                      </span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">1 Sedang Dipinjam</span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">Rak 005.13</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                  <button
-                    class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
-                    onclick="selectBook('Pemrograman Web dengan PHP dan MySQL', 'Sinta Dewi', '005.13', '11 Tersedia')"
-                    type="button"
-                  >
-                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-                    Pinjam Mandiri
-                  </button>
-                </div>
-              </article>
-              <!-- Buku 4 -->
-              <article
-                class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card"
-                data-category="Sistem Operasi"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-12 h-14 bg-surface-container rounded-lg flex flex-col items-center justify-center text-primary shrink-0">
-                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                    <span class="text-[10px] font-bold mt-0.5 text-on-surface-variant">005.43</span>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider">Sistem Operasi</span>
-                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight">Sistem Operasi Modern</h3>
-                    <p class="text-xs text-on-surface-variant">
-                      Pengarang: <span class="text-on-surface font-medium">Agus Setiawan &amp; Bambang Prasetyo</span>
-                    </p>
-                    <div class="flex items-center gap-2 pt-1 text-xs">
-                      <span
-                        class="inline-flex items-center gap-1 text-on-error-container font-semibold px-2 py-0.5 rounded bg-error-container/60"
-                      >
-                        <span class="w-1.5 h-1.5 rounded-full bg-error"></span> 4 Eksemplar (Stok Menipis)
-                      </span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">Rak 005.43</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                  <button
-                    class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
-                    onclick="selectBook('Sistem Operasi Modern', 'Agus Setiawan &amp; Bambang Prasetyo', '005.43', '4 Eksemplar')"
-                    type="button"
-                  >
-                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-                    Pinjam Mandiri
-                  </button>
-                </div>
-              </article>
-              <!-- Buku 5 -->
-              <article
-                class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card"
-                data-category="Matematika"
-              >
-                <div class="flex items-start gap-3.5">
-                  <div class="w-12 h-14 bg-surface-container rounded-lg flex flex-col items-center justify-center text-primary shrink-0">
-                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
-                    <span class="text-[10px] font-bold mt-0.5 text-on-surface-variant">511.1</span>
-                  </div>
-                  <div class="space-y-1">
-                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider">Matematika</span>
-                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight">Matematika Diskrit</h3>
-                    <p class="text-xs text-on-surface-variant">Pengarang: <span class="text-on-surface font-medium">Yuni Astuti</span></p>
-                    <div class="flex items-center gap-2 pt-1 text-xs">
-                      <span class="inline-flex items-center gap-1 text-primary font-medium">
-                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 6 Tersedia
-                      </span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">1 Dipinjam</span>
-                      <span class="text-outline-variant">•</span>
-                      <span class="text-on-surface-variant">Rak 511.1 (Lantai 1)</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
-                  <button
-                    class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5"
-                    onclick="selectBook('Matematika Diskrit', 'Yuni Astuti', '511.1', '6 Tersedia')"
-                    type="button"
-                  >
-                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>
-                    Pinjam Mandiri
-                  </button>
-                </div>
-              </article>
+              <p class="text-xs text-on-surface-variant p-4">Memuat katalog dari database...</p>
             </div>
           </div>
           <!-- Kolom Kanan: Panel Form Booking & Konfirmasi Peminjaman (4 Kolom) -->
@@ -497,6 +281,83 @@
       </div>
       <script>
         let selectedBookId = null;
+        function resetSelection() {
+          document.getElementById("bookTitleDisplay").innerText = "Belum ada buku dipilih";
+          document.getElementById("bookAuthorDisplay").innerText = "Tekan tombol Pinjam Mandiri pada buku di daftar";
+          document.getElementById("bookRakTag").innerText = "Rak -";
+          document.getElementById("bookStockDisplay").innerText = "-";
+        }
+        document.addEventListener("DOMContentLoaded", resetSelection);
+
+        async function loadStudentCatalog() {
+          const list = document.getElementById("catalogList");
+          try {
+            const { data, error } = await db
+              .from("buku")
+              .select("id_buku,judul,stok_tersedia,lokasi_rak,kategori(nama_kategori),buku_pengarang(pengarang(nama_pengarang))")
+              .gt("stok_tersedia", 0)
+              .order("judul");
+            if (error) throw error;
+            list.replaceChildren();
+            const categories = new Set();
+            data.forEach((book) => {
+              const category = book.kategori?.nama_kategori || "Tanpa Kategori";
+              const authors =
+                (book.buku_pengarang || [])
+                  .map((link) => link.pengarang?.nama_pengarang)
+                  .filter(Boolean)
+                  .join(", ") || "Belum diisi";
+              categories.add(category);
+              const rak = book.lokasi_rak || "-";
+              const card = document.createElement("article");
+              card.className =
+                "bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow flex flex-col sm:flex-row sm:items-center justify-between gap-4 book-card";
+              card.dataset.category = category;
+              card.innerHTML = `
+                <div class="flex items-start gap-3.5">
+                  <div class="w-12 h-14 bg-surface-container rounded-lg flex items-center justify-center text-primary shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">menu_book</span>
+                  </div>
+                  <div class="space-y-1">
+                    <span class="text-[11px] font-medium text-tertiary uppercase tracking-wider"></span>
+                    <h3 class="font-headline font-semibold text-base text-on-surface leading-tight"></h3>
+                    <p class="text-xs text-on-surface-variant"></p>
+                    <p class="text-xs text-primary font-medium pt-1"></p>
+                  </div>
+                </div>
+                <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                  <button type="button" class="w-full sm:w-auto px-4 py-2 bg-surface-container text-primary hover:bg-primary hover:text-on-primary font-semibold text-xs rounded-lg transition-colors inline-flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">bookmark_add</span>Pinjam Mandiri
+                  </button>
+                </div>`;
+              // teks diisi lewat textContent supaya aman dari karakter khusus
+              const [cat, title, auth, info] = card.querySelectorAll("span.uppercase, h3, p");
+              cat.textContent = category;
+              title.textContent = book.judul;
+              auth.textContent = `Pengarang: ${authors}`;
+              info.textContent = `${book.stok_tersedia} eksemplar tersedia • ${rak === "-" ? "Rak belum ditentukan" : rak}`;
+              card
+                .querySelector("button")
+                .addEventListener("click", () =>
+                  selectBook(book.id_buku, book.judul, authors, rak, `${book.stok_tersedia} tersedia`, book.stok_tersedia),
+                );
+              list.append(card);
+            });
+            const categorySelect = document.getElementById("categorySelect");
+            categorySelect.replaceChildren(new Option("Semua Kategori", "all"));
+            [...categories].sort().forEach((c) => categorySelect.add(new Option(c, c)));
+            const count = list.previousElementSibling?.querySelector("span");
+            if (count) count.textContent = `${data.length} Judul Terdaftar`;
+            filterKatalog();
+          } catch (error) {
+            list.replaceChildren();
+            const message = document.createElement("p");
+            message.className = "rounded-lg bg-error-container p-4 text-sm text-on-error-container";
+            message.textContent = `Katalog gagal dimuat: ${error.message}`;
+            list.append(message);
+          }
+        }
+        window.addEventListener("load", loadStudentCatalog, { once: true });
 
         function selectBook(id, title, author, rak, stock, available) {
           selectedBookId = id;
@@ -515,8 +376,12 @@
         async function confirmBorrowing() {
           const title = document.getElementById("bookTitleDisplay").innerText;
           const user = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
-          if (!selectedBookId || !user?.nim) {
+          if (!user?.nim) {
             alert("Sesi mahasiswa tidak ditemukan. Silakan masuk kembali.");
+            return;
+          }
+          if (!selectedBookId) {
+            alert("Pilih buku dulu: tekan tombol Pinjam Mandiri pada buku yang diinginkan.");
             return;
           }
 
@@ -578,10 +443,10 @@
           document.getElementById("bookingCodeDisplay").innerText = transactionCode;
           const pickupText = document.getElementById("modalPickupText");
           if (locationVal === "locker") {
-            pickupText.innerText = "Silakan gunakan PIN 4910 pada Smart Locker 24 Jam Lobby Utama dalam kurun waktu 24 jam.";
+            const { data: me } = await db.from("mahasiswa").select("pin_loker").eq("nim", user.nim).maybeSingle();
+            pickupText.innerText = `Silakan gunakan PIN ${me?.pin_loker || "(belum diatur)"} pada Smart Locker 24 Jam Lobby Utama dalam kurun waktu 24 jam.`;
           } else {
-            pickupText.innerText =
-              "Silakan tunjukkan NIM 2311102007 di Meja Sirkulasi Kampus 3 (Lantai 1) sebelum batas waktu pengambilan.";
+            pickupText.innerText = `Silakan tunjukkan NIM ${user.nim} di Meja Sirkulasi Kampus 3 (Lantai 1) sebelum batas waktu pengambilan.`;
           }
 
           const modal = document.getElementById("bookingModal");
@@ -631,5 +496,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="../js/supabase-config.js"></script>
+    <script src="../js/mahasiswa-session.js"></script>
   </body>
 </html>
