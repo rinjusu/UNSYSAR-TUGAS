@@ -87,7 +87,7 @@
             <div class="flex items-center gap-3">
               <div class="px-4 py-2 rounded-xl bg-surface-container-low text-xs flex items-center gap-2 shadow-sm">
                 <span class="material-symbols-outlined text-primary text-[18px]">lock</span
-                ><span>Loker Tersedia: <strong class="text-on-surface" id="kpi-loker-tersedia">42 / 80</strong></span>
+                ><span>Loker Tersedia: <strong class="text-on-surface" id="kpi-loker-tersedia">— / —</strong></span>
               </div>
               <div class="px-4 py-2 rounded-xl bg-surface-container-low text-xs flex items-center gap-2 shadow-sm">
                 <span class="material-symbols-outlined text-secondary text-[18px]">schedule</span
@@ -96,7 +96,7 @@
             </div>
           </section>
           <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-            <div class="lg:col-span-7 bg-surface-container-low rounded-2xl p-6 shadow-sm flex flex-col gap-5 justify-between">
+            <div class="lg:col-span-7 bg-surface-container-low rounded-2xl p-6 shadow-sm flex flex-col gap-5 justify-start">
               <div class="flex flex-col gap-4">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold uppercase tracking-wider text-primary">Pindai Kartu Tanda Mahasiswa</span
@@ -133,22 +133,24 @@
                   />
                   <div>
                     <div class="flex items-center gap-2">
-                      <h4 class="font-headline text-lg font-bold text-on-surface" id="student-name">Putri Maharani</h4>
-                      <span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-bold"
+                      <h4 class="font-headline text-lg font-bold text-on-surface" id="student-name">Belum ada kartu dipindai</h4>
+                      <span
+                        class="hidden px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-[11px] font-bold"
+                        id="student-verified-badge"
                         >Terverifikasi</span
                       >
                     </div>
                     <p class="text-xs text-on-surface-variant mt-0.5" id="student-meta">
-                      NIM 2311102007 • Sistem Informasi (UIN Walisongo)
+                      Masukkan NIM mahasiswa lalu tekan Periksa.
                     </p>
                   </div>
                 </div>
                 <div class="bg-surface-container rounded-lg p-3 flex items-center justify-between text-xs">
                   <div class="flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary text-[18px]">login</span
-                    ><span class="font-medium text-on-surface" id="student-status-text">Tap Gerbang Masuk: 09:40 WIB</span>
+                    ><span class="font-medium text-on-surface" id="student-status-text">Menunggu pemindaian kartu...</span>
                   </div>
-                  <span class="text-[11px] font-semibold text-secondary" id="student-tap-time">Valid &amp; Aktif</span>
+                  <span class="text-[11px] font-semibold text-secondary" id="student-tap-time">-</span>
                 </div>
                 <div class="flex items-center justify-between gap-4 pt-1">
                   <div class="flex items-center gap-2.5">
@@ -156,11 +158,12 @@
                     ><span
                       class="px-3 py-1.5 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-bold text-base tracking-wide"
                       id="recommended-locker-badge"
-                      >L-05</span
+                      >-</span
                     >
                   </div>
                   <button
-                    class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-primary font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    class="px-5 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-on-primary font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary"
+                    disabled=""
                     id="btn-handover"
                     onclick="handoverLockerKey()"
                     type="button"
@@ -181,7 +184,7 @@
                   >
                 </div>
               </div>
-              <div class="grid grid-cols-4 gap-2" id="locker-grid">
+              <div class="grid grid-cols-4 gap-2 max-h-80 overflow-y-auto pr-1" id="locker-grid">
                 <button
                   type="button"
                   class="py-3.5 px-2 rounded-xl bg-primary-fixed hover:bg-primary-fixed-dim text-on-primary-fixed-variant font-bold text-sm flex flex-col items-center justify-center gap-1 transition-all cursor-pointer"
@@ -351,6 +354,26 @@
             let totalVisits = 0;
             let verifiedStudent = null;
 
+            function setText(id, value) {
+              const el = document.getElementById(id);
+              if (el) el.textContent = value;
+            }
+
+            function setHandoverEnabled(enabled) {
+              const btn = document.getElementById("btn-handover");
+              if (btn) btn.disabled = !enabled;
+            }
+
+            function resetStudentCard(message) {
+              verifiedStudent = null;
+              setText("student-name", "Belum ada kartu dipindai");
+              setText("student-meta", message || "Masukkan NIM mahasiswa lalu tekan Periksa.");
+              setText("student-tap-time", "-");
+              setText("student-status-text", "Menunggu pemindaian kartu...");
+              document.getElementById("student-verified-badge")?.classList.add("hidden");
+              setHandoverEnabled(false);
+            }
+
             async function loadLockerData() {
               const [lockerResult, accessResult, countResult] = await Promise.all([
                 db.from("loker").select("id_loker,is_occupied,nim").order("id_loker"),
@@ -366,7 +389,7 @@
                 const missingTable = error.code === "PGRST205" || /could not find the table .* in the schema cache/i.test(error.message);
                 alert(
                   missingTable
-                    ? "Supabase sudah terhubung, tetapi tabel loker belum dibuat. Jalankan isi file supabase-migration.sql di Supabase Dashboard > SQL Editor, lalu muat ulang halaman."
+                    ? "Supabase sudah terhubung, tetapi tabel loker belum dibuat. Jalankan isi file supabase.sql di Supabase Dashboard > SQL Editor, lalu muat ulang halaman."
                     : `Data loker gagal dimuat: ${error.message}`,
                 );
                 return;
@@ -375,14 +398,18 @@
               totalOccupied = lockers.filter((locker) => locker.occupied).length;
               totalVisits = countResult.count || 0;
               selectedLockerId = lockers.find((locker) => !locker.occupied)?.id || "-";
-              document.getElementById("kpi-loker-terisi").textContent = totalOccupied;
-              document.getElementById("kpi-loker-tersedia").textContent = `${lockers.length - totalOccupied} / ${lockers.length}`;
-              document.getElementById("kpi-loker-persen").textContent = `${Math.round((totalOccupied / lockers.length) * 100)}%`;
-              document.getElementById("kpi-kunjungan").textContent = totalVisits;
-              document.getElementById("recommended-locker-badge").textContent = selectedLockerId;
+              setText("kpi-loker-tersedia", `${lockers.length - totalOccupied} / ${lockers.length}`);
+              setText("recommended-locker-badge", selectedLockerId);
               renderLockers();
               const logBody = document.getElementById("log-table-body");
               logBody.replaceChildren();
+              if (!accessResult.data.length) {
+                const row = logBody.insertRow();
+                const cell = row.insertCell();
+                cell.colSpan = 5;
+                cell.className = "py-6 px-4 text-center text-xs text-secondary";
+                cell.textContent = "Belum ada aktivitas presensi atau serah-terima kunci.";
+              }
               accessResult.data.forEach((access) => {
                 const row = logBody.insertRow();
                 const values = [
@@ -444,27 +471,34 @@
             };
 
             function verifyStudent(nim) {
-              if (!nim) return;
+              if (!nim) {
+                resetStudentCard("Masukkan NIM mahasiswa lalu tekan Periksa.");
+                return;
+              }
+              setText("student-name", "Memeriksa...");
+              setText("student-meta", `NIM ${nim}`);
+              setText("student-tap-time", "-");
+              setText("student-status-text", "Menghubungi database...");
+              setHandoverEnabled(false);
               db.from("mahasiswa")
                 .select("nim,nama,program_studi,status_akun")
                 .eq("nim", nim)
                 .maybeSingle()
                 .then(({ data, error }) => {
                   if (error || !data) {
-                    verifiedStudent = null;
-                    document.getElementById("student-name").textContent = error ? "Gagal memeriksa mahasiswa" : "NIM tidak terdaftar";
-                    document.getElementById("student-meta").textContent = error?.message || nim;
-                    document.getElementById("student-tap-time").textContent = "-";
-                    document.getElementById("student-status-text").textContent = "Periksa NIM dan koneksi database.";
+                    resetStudentCard(error ? `Gagal memeriksa: ${error.message}` : `NIM ${nim} tidak terdaftar.`);
+                    setText("student-name", error ? "Gagal memeriksa mahasiswa" : "NIM tidak terdaftar");
                     return;
                   }
                   verifiedStudent = data;
                   const now = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-                  document.getElementById("student-name").textContent = data.nama;
-                  document.getElementById("student-meta").textContent = `NIM ${data.nim} • ${data.program_studi}`;
-                  document.getElementById("student-tap-time").textContent = `${now} WIB`;
-                  document.getElementById("student-status-text").textContent =
-                    data.status_akun === "Aktif" ? "Mahasiswa aktif dan siap menerima loker." : "Status akun mahasiswa tidak aktif.";
+                  const active = data.status_akun === "Aktif";
+                  setText("student-name", data.nama);
+                  setText("student-meta", `NIM ${data.nim} • ${data.program_studi}`);
+                  setText("student-tap-time", `${now} WIB`);
+                  setText("student-status-text", active ? "Mahasiswa aktif dan siap menerima loker." : "Status akun mahasiswa tidak aktif.");
+                  document.getElementById("student-verified-badge")?.classList.toggle("hidden", !active);
+                  setHandoverEnabled(active && Boolean(lockers.find((l) => l.id === selectedLockerId && !l.occupied)));
                 });
             }
 
@@ -510,14 +544,9 @@
               totalOccupied += 1;
               totalVisits += 1;
 
-              document.getElementById("kpi-loker-terisi").textContent = totalOccupied;
-              document.getElementById("kpi-loker-tersedia").textContent = `${80 - totalOccupied} Loker`;
-              const pct = Math.round((totalOccupied / 80) * 100);
-              document.getElementById("kpi-loker-persen").textContent = `${pct}%`;
-              document.getElementById("kpi-kunjungan").textContent = totalVisits;
+              setText("kpi-loker-tersedia", `${lockers.length - totalOccupied} / ${lockers.length}`);
 
               const name = verifiedStudent.nama;
-              const metaParts = document.getElementById("student-meta").textContent.split("\u2022");
               const nim = verifiedStudent.nim;
               const program_studi = verifiedStudent.program_studi;
               const tapTime = document.getElementById("student-tap-time").textContent;
@@ -546,8 +575,17 @@
 
               const nextAvailable = lockers.find((l) => !l.occupied);
               selectedLockerId = nextAvailable ? nextAvailable.id : "-";
-              document.getElementById("recommended-locker-badge").textContent = selectedLockerId;
+              setText("recommended-locker-badge", selectedLockerId);
               renderLockers();
+
+              resetStudentCard(`Kunci ${targetLocker.id} diserahkan ke ${name}. Pindai kartu berikutnya.`);
+              setText("student-name", "Serah-terima selesai");
+              setText("student-status-text", "Siap memindai kartu berikutnya.");
+              const nimInput = document.getElementById("nim-input");
+              if (nimInput) {
+                nimInput.value = "";
+                nimInput.focus();
+              }
             };
 
             window.addEventListener("load", loadLockerData, { once: true });
