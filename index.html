@@ -98,44 +98,6 @@
                   <span>Petugas &amp; Staf</span>
                 </button>
               </div>
-              <!-- Fast Demo Credentials Pill Section -->
-              <div class="bg-surface-container-low rounded-lg p-3 flex flex-col gap-2">
-                <div class="flex items-center justify-between">
-                  <span class="text-[11px] font-label font-bold uppercase tracking-wider text-secondary flex items-center gap-1">
-                    <span class="material-symbols-outlined text-[14px]">bolt</span>
-                    Isi Cepat Akun Demo (One-Click Fill)
-                  </span>
-                  <span class="text-[10px] text-on-surface-variant font-label">Klik untuk simulasi</span>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <button
-                    class="group text-left p-2.5 rounded-DEFAULT bg-surface-container-lowest hover:bg-primary-fixed/20 transition-all flex items-center justify-between"
-                    onclick="fillDemo('mahasiswa')"
-                    type="button"
-                  >
-                    <div class="min-w-0 pr-2">
-                      <p class="text-xs font-bold text-on-surface group-hover:text-primary truncate">Putri Maharani</p>
-                      <p class="text-[11px] text-on-surface-variant truncate">NIM: 2311102007 (SI)</p>
-                    </div>
-                    <span class="material-symbols-outlined text-primary text-[18px] group-hover:translate-x-0.5 transition-transform"
-                      >login</span
-                    >
-                  </button>
-                  <button
-                    class="group text-left p-2.5 rounded-DEFAULT bg-surface-container-lowest hover:bg-tertiary-fixed/30 transition-all flex items-center justify-between"
-                    onclick="fillDemo('petugas')"
-                    type="button"
-                  >
-                    <div class="min-w-0 pr-2">
-                      <p class="text-xs font-bold text-on-surface group-hover:text-tertiary truncate">Rina Wulandini</p>
-                      <p class="text-[11px] text-on-surface-variant truncate">Staf: rina.w (Sirkulasi)</p>
-                    </div>
-                    <span class="material-symbols-outlined text-tertiary text-[18px] group-hover:translate-x-0.5 transition-transform"
-                      >badge</span
-                    >
-                  </button>
-                </div>
-              </div>
               <!-- Interactive Form -->
               <form class="flex flex-col gap-4" id="portal-form" onsubmit="handleLoginSubmit(event)">
                 <!-- Identifier Input Field -->
@@ -220,33 +182,6 @@
                   <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
                 </button>
               </form>
-              <!-- Divider with label -->
-              <div class="relative flex items-center justify-center my-1">
-                <div class="w-full h-px bg-surface-container-highest"></div>
-                <span
-                  class="absolute bg-surface-container-lowest px-3 text-[11px] font-label font-semibold text-on-surface-variant uppercase tracking-wider"
-                >
-                  atau verifikasi fisik
-                </span>
-              </div>
-              <!-- NFC / RFID Smart Scan Simulation Button -->
-              <button
-                class="w-full py-3 px-4 rounded-lg bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container transition-all flex items-center justify-between text-xs font-label font-bold active:scale-[0.99]"
-                id="btn-rfid-scan"
-                onclick="simulateCardScan()"
-                type="button"
-              >
-                <div class="flex items-center gap-2.5">
-                  <span class="w-8 h-8 rounded-full bg-surface-container-lowest flex items-center justify-center text-primary">
-                    <span class="material-symbols-outlined text-[20px]">contactless</span>
-                  </span>
-                  <div class="text-left">
-                    <p class="font-bold">Simulasi Single-Scan Tap KTM / Kartu Pegawai</p>
-                    <p class="text-[10px] font-normal text-on-secondary-variant">Dekatkan kartu RFID ke scanner terminal perpustakaan</p>
-                  </div>
-                </div>
-                <span class="material-symbols-outlined text-[18px]">sensors</span>
-              </button>
               <!-- Feedback Notification Banner (Dynamic State) -->
               <div class="hidden rounded-lg p-3 text-xs font-label items-center gap-2.5 transition-all" id="status-toast">
                 <span class="material-symbols-outlined text-[18px]" id="toast-icon"></span>
@@ -270,7 +205,7 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <span class="material-symbols-outlined text-[14px] text-primary">dns</span>
-                <span>Prototipe Sirkulasi Mandiri</span>
+                <span>Sistem Sirkulasi Mandiri</span>
               </div>
             </div>
           </div>
@@ -329,23 +264,6 @@
             }
           }
 
-          function fillDemo(type) {
-            const inputId = document.getElementById("input-identifier");
-            const inputPwd = document.getElementById("input-password");
-
-            if (type === "mahasiswa") {
-              switchRole("mahasiswa");
-              inputId.value = "2311102007";
-              inputPwd.value = "mhs123";
-              showToast("Kredensial Mahasiswa Demo (Putri Maharani) berhasil diisi.", "success");
-            } else {
-              switchRole("petugas");
-              inputId.value = "rina.w";
-              inputPwd.value = "admin123";
-              showToast("Kredensial Petugas Demo (Rina Wulandini) berhasil diisi.", "info");
-            }
-          }
-
           function togglePasswordVisibility() {
             const pwdInput = document.getElementById("input-password");
             const eyeIcon = document.getElementById("pwd-eye-icon");
@@ -356,20 +274,6 @@
               pwdInput.type = "password";
               eyeIcon.innerText = "visibility";
             }
-          }
-
-          function simulateCardScan() {
-            const btn = document.getElementById("btn-rfid-scan");
-            btn.classList.add("animate-pulse", "bg-primary-fixed");
-            showToast("Memindai frekuensi NFC/RFID dari KTM fisik...", "info");
-
-            setTimeout(() => {
-              btn.classList.remove("animate-pulse", "bg-primary-fixed");
-              switchRole("mahasiswa");
-              document.getElementById("input-identifier").value = "2311102007";
-              document.getElementById("input-password").value = "mhs123";
-              showToast("KTM Terdeteksi: Putri Maharani (NIM: 2311102007). Mengarahkan ke dasbor peminjaman...", "success");
-            }, 1000);
           }
 
           async function handleLoginSubmit(event) {
