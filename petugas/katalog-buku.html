@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <script src="../js/session.js"></script>
     <script>
-      try {
-        if (sessionStorage.getItem("unsysar_role") !== "petugas") {
-          location.replace("../index.html");
-        }
-      } catch (e) {}
+      UnsysarSession.require("petugas", "../index.html");
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Katalog Buku – UNSYSAR</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -430,7 +428,7 @@
                   Batal</button
                 ><button
                   class="px-4 py-2 rounded-xl bg-error text-on-error font-semibold text-xs hover:brightness-110 shadow-sm transition-all cursor-pointer"
-                  onclick="closeModal('logoutModal'); alert('Anda berhasil keluar dari sistem.'); window.location.href='../index.html';"
+                  onclick="closeModal('logoutModal'); UnsysarSession.clear('petugas'); alert('Anda berhasil keluar dari sistem.'); window.location.href='../index.html';"
                   type="button"
                 >
                   Ya, Logout

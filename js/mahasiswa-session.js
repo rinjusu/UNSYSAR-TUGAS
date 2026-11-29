@@ -2,7 +2,7 @@
 (function () {
   let user = null;
   try {
-    user = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
+    user = window.UnsysarSession ? UnsysarSession.get("mahasiswa") : null;
   } catch (e) {}
   if (!user || !user.nim) return; // pesan "sesi tidak ditemukan" ditangani halaman masing-masing
   const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);

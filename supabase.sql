@@ -186,3 +186,68 @@ INSERT INTO detail_peminjaman (id_peminjaman, id_buku, tanggal_pengembalian_aktu
 (6,6,'2026-10-21',0),
 (7,3,NULL,0),(7,7,NULL,0),
 (8,9,NULL,0),(8,10,NULL,0);
+
+-- =====================================================================
+-- 6. AKUN & ALUR DEMO
+--    Petugas   : rina.w / admin123
+--    Mahasiswa : 2311102007 / mhs123  (juga: 2211101234, 2211101235, dst.)
+--    Sesi login per peran disimpan terpisah, jadi petugas dan mahasiswa
+--    bisa login bersamaan di satu browser.
+-- =====================================================================
+
+CREATE INDEX IF NOT EXISTS idx_peminjaman_nim       ON peminjaman(nim);
+CREATE INDEX IF NOT EXISTS idx_detail_peminjaman    ON detail_peminjaman(id_peminjaman);
+CREATE INDEX IF NOT EXISTS idx_akses_loker_nim      ON akses_loker(nim);
+CREATE INDEX IF NOT EXISTS idx_akses_loker_waktu    ON akses_loker(waktu_akses DESC);
+
+-- ---------------------------------------------------------------------
+-- reset_demo_data(): kembalikan transaksi, stok, dan loker ke kondisi
+-- awal tanpa menghapus data master. Jalankan sebelum presentasi:
+--     SELECT reset_demo_data();
+-- ---------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION reset_demo_data()
+RETURNS void
+LANGUAGE plpgsql
+AS $$
+BEGIN
+    TRUNCATE akses_loker, detail_peminjaman, peminjaman RESTART IDENTITY CASCADE;
+
+    UPDATE loker
+       SET is_occupied = FALSE,
+           nim = NULL,
+           updated_at = NOW();
+
+    UPDATE buku SET stok_tersedia = jumlah_stok;
+
+    INSERT INTO peminjaman
+        (id_peminjaman, nim, id_petugas, tanggal_peminjaman, tanggal_jatuh_tempo,
+         status, kode_transaksi, tanggal_kembali, denda)
+    VALUES
+        (1,'2211101234',1,'2026-09-05','2026-09-12','Kembali', 'TR-2026-001','2026-09-14',4000),
+        (2,'2211101235',2,'2026-09-10','2026-09-17','Kembali', 'TR-2026-002','2026-09-16',0),
+        (3,'2211202101',1,'2026-09-20','2026-09-27','Kembali', 'TR-2026-003','2026-10-01',12000),
+        (4,'2211303015',3,'2026-10-01','2026-10-08','Kembali', 'TR-2026-004','2026-10-08',0),
+        (5,'2311101002',2,'2026-10-10','2026-10-17','Kembali', 'TR-2026-005','2026-10-19',4000),
+        (6,'2211101234',1,'2026-10-15','2026-10-22','Kembali', 'TR-2026-006','2026-10-21',0),
+        (7,'2311102007',4,'2026-10-25','2026-11-01','Dipinjam','TR-2026-007',NULL,0),
+        (8,'2211303015',5,'2026-10-28','2026-11-04','Dipinjam','TR-2026-008',NULL,0);
+
+    INSERT INTO detail_peminjaman
+        (id_peminjaman, id_buku, tanggal_pengembalian_aktual, jumlah_denda)
+    VALUES
+        (1,1,'2026-09-14',2000),(1,7,'2026-09-14',2000),
+        (2,1,'2026-09-16',0),
+        (3,2,'2026-10-01',4000),(3,7,'2026-10-01',4000),(3,9,'2026-10-01',4000),
+        (4,4,'2026-10-07',0),(4,8,'2026-10-08',0),
+        (5,1,'2026-10-19',2000),(5,10,'2026-10-19',2000),
+        (6,6,'2026-10-21',0),
+        (7,3,NULL,0),(7,7,NULL,0),
+        (8,9,NULL,0),(8,10,NULL,0);
+
+    PERFORM setval(pg_get_serial_sequence('peminjaman', 'id_peminjaman'), 8, true);
+    PERFORM setval(pg_get_serial_sequence('detail_peminjaman', 'id_detail'), 15, true);
+
+    -- Buku yang masih dipinjam pada data awal: 3, 7, 9, 10.
+    UPDATE buku SET stok_tersedia = jumlah_stok - 1 WHERE id_buku IN (3, 7, 9, 10);
+END;
+$$;

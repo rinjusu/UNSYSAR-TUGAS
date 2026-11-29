@@ -1,12 +1,9 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <script src="../js/session.js"></script>
     <script>
-      try {
-        if (sessionStorage.getItem("unsysar_role") !== "mahasiswa") {
-          location.replace("../index.html");
-        }
-      } catch (e) {}
+      UnsysarSession.require("mahasiswa", "../index.html");
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -61,6 +58,7 @@
             class="inline-flex items-center justify-center px-3.5 py-1.5 rounded-lg text-xs font-semibold text-on-surface-variant bg-surface-container hover:bg-surface-container-high hover:text-on-surface transition-colors"
             data-path="login"
             href="../index.html"
+            onclick="UnsysarSession.clear('mahasiswa')"
             >Keluar</a
           >
         </div>
@@ -335,7 +333,7 @@
         }
 
         async function loadMemberLoans() {
-          const user = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
+          const user = UnsysarSession.get("mahasiswa");
           const activeList = document.getElementById("activeLoanList");
           const historyBody = document.getElementById("loanHistoryBody");
           if (!user?.nim) {

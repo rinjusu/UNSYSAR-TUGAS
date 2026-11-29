@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <script src="../js/session.js"></script>
     <script>
-      try {
-        if (sessionStorage.getItem("unsysar_role") !== "petugas") {
-          location.replace("../index.html");
-        }
-      } catch (e) {}
+      UnsysarSession.require("petugas", "../index.html");
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sirkulasi & Peminjaman – UNSYSAR</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -623,7 +621,7 @@
                   Batal</button
                 ><button
                   class="px-5 py-2 rounded-lg text-xs font-bold bg-error text-on-error hover:opacity-90 shadow-sm transition inline-flex items-center gap-1.5"
-                  onclick="alert('Anda telah berhasil keluar dari sistem UNSYSAR.'); window.location.href='../index.html';"
+                  onclick="UnsysarSession.clear('petugas'); alert('Anda telah berhasil keluar dari sistem UNSYSAR.'); window.location.href='../index.html';"
                   type="button"
                 >
                   <span class="material-symbols-outlined text-[16px]">power_settings_new</span><span>Ya, Logout</span>
@@ -786,7 +784,7 @@
               const due = new Date(now);
               due.setDate(due.getDate() + 7);
               const dateValue = (value) => value.toISOString().slice(0, 10);
-              const staff = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
+              const staff = UnsysarSession.get("petugas");
               const code = `TR-${now.getFullYear()}-${Date.now().toString().slice(-6)}`;
               const { data: loan, error: loanError } = await db
                 .from("peminjaman")
@@ -888,7 +886,7 @@
 
               const body = document.querySelector("#tableCirculation tbody");
               body.replaceChildren();
-              const currentStaff = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
+              const currentStaff = UnsysarSession.get("petugas");
               loansResult.data.forEach((loan) => {
                 const books = loan.detail_peminjaman.map((item) => item.buku?.judul).filter(Boolean);
                 const row = body.insertRow();

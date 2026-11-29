@@ -1,11 +1,7 @@
 <!doctype html>
 <html lang="id">
   <head>
-    <script>
-      try {
-        sessionStorage.removeItem("unsysar_role");
-      } catch (e) {}
-    </script>
+    <script src="js/session.js"></script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>Login - UNSYSAR Perpustakaan UIN Walisongo</title>
@@ -330,10 +326,7 @@
             showToast(`Login Berhasil! Selamat datang, ${displayName}.`, "success");
 
             setTimeout(() => {
-              try {
-                sessionStorage.setItem("unsysar_role", currentRole);
-                sessionStorage.setItem("unsysar_user", JSON.stringify(userData));
-              } catch (e) {}
+              UnsysarSession.set(currentRole, userData);
               window.location.href = currentRole === "mahasiswa" ? "mahasiswa/katalog-peminjaman.html" : "petugas/dashboard.html";
             }, 800);
           }

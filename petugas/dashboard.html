@@ -1,15 +1,13 @@
 <!doctype html>
 <html lang="id">
   <head>
+    <script src="../js/session.js"></script>
     <script>
-      try {
-        if (sessionStorage.getItem("unsysar_role") !== "petugas") {
-          location.replace("../index.html");
-        }
-      } catch (e) {}
+      UnsysarSession.require("petugas", "../index.html");
     </script>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Dashboard Petugas – UNSYSAR</title>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin href="https://fonts.gstatic.com" rel="preconnect" />
     <link
@@ -508,7 +506,7 @@
                   Batal</button
                 ><button
                   class="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-error hover:bg-error/90 text-on-error text-xs font-bold transition-all shadow-sm"
-                  onclick="alert('Berhasil logout. Mengarahkan ke halaman login UNSYSAR...'); window.location.href='../index.html';"
+                  onclick="UnsysarSession.clear('petugas'); alert('Berhasil logout. Mengarahkan ke halaman login UNSYSAR...'); window.location.href='../index.html';"
                   type="button"
                 >
                   <span class="material-symbols-outlined text-[16px]">logout</span><span>Ya, Logout</span>
@@ -633,7 +631,7 @@
         const due = new Date(today);
         due.setDate(due.getDate() + 7);
         const asDate = (value) => value.toISOString().slice(0, 10);
-        const user = JSON.parse(sessionStorage.getItem("unsysar_user") || "null");
+        const user = UnsysarSession.get("petugas");
         const code = `TR-${today.getFullYear()}-${Date.now().toString().slice(-6)}`;
         const { data: loan, error: loanError } = await db
           .from("peminjaman")
